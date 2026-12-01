@@ -1,15 +1,49 @@
 {
-  "name": "Weekly Awraad",
-  "short_name": "Weekly Awraad",
-  "description": "The Weekly Awraad of the ʿAlawī Ḥusaynī Ninowī Zāwiyah as living text — Arabic, transliteration and translation, readable offline.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "theme_color": "#0e4d36",
-  "background_color": "#f3ead8",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
+ "id": "./",
+ "name": "Weekly Awraad",
+ "short_name": "Awraad",
+ "description": "The weekly awrād of the zāwiya, carved by hand and lit by the reader's hour.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#E6DACA",
+ "theme_color": "#E6DACA",
+ "user_preferences": {
+  "color_scheme_dark": {
+   "background_color": "#100F0D",
+   "theme_color": "#100F0D"
+  }
+ },
+ "lang": "en",
+ "dir": "auto",
+ "categories": [
+  "books",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
 }
