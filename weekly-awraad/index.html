@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel=preload href="fonts/KFGQPC-Uthmanic-Script-HAFS.woff2" as=font type="font/woff2" crossorigin><script>try{var p=JSON.parse(localStorage.getItem("raqq_prefs_v1"));if(p&&p.theme&&p.theme!=="auto")document.documentElement.setAttribute("data-theme",p.theme)}catch(e){}</script><style>html{background:#E6DACA}html[data-theme=dark]{background:#100F0D}@media (prefers-color-scheme:dark){html:not([data-theme=light]){background:#100F0D}}.veil{position:fixed;inset:0;z-index:100;background:#E6DACA;display:flex;align-items:center;justify-content:center;color:#907040}html[data-theme=dark] .veil{background:#100F0D;color:#C49E48}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .veil{background:#100F0D;color:#C49E48}}.veil-mark{width:48px;height:48px;opacity:0;animation:veil-in .6s ease forwards .2s,veil-wait 2.6s ease-in-out 1.4s infinite}@keyframes veil-in{from{opacity:0;transform:scale(.8) rotate(-10deg)}to{opacity:1;transform:none}}@keyframes veil-wait{0%,100%{opacity:1}50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.veil-mark{animation:veil-in .01s forwards}}</style><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel=preload href="fonts/KFGQPC-Uthmanic-Script-HAFS.woff2" as=font type="font/woff2" crossorigin><script>try{var p=JSON.parse(localStorage.getItem("raqq_prefs_v1"));if(p&&p.theme&&p.theme!=="auto")document.documentElement.setAttribute("data-theme",p.theme)}catch(e){}</script><style>html{background:#E6DACA}html[data-theme=dark]{background:#100F0D}@media (prefers-color-scheme:dark){html:not([data-theme=light]){background:#100F0D}}.veil{position:fixed;inset:0;z-index:100;background:#E6DACA;display:flex;align-items:center;justify-content:center;color:#907040}html[data-theme=dark] .veil{background:#100F0D;color:#C49E48}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .veil{background:#100F0D;color:#C49E48}}.veil-mark{width:80px;height:80px}.vd{animation:vd .7s cubic-bezier(.4,0,.2,1) forwards}.vd1,.vd2{stroke-dasharray:224;stroke-dashoffset:224}.vd2{animation-delay:.1s}.vd3{stroke-dasharray:128;stroke-dashoffset:128;animation-delay:.2s}.vd4{stroke-dasharray:63;stroke-dashoffset:63;animation-delay:.28s}.veil-dot{opacity:0;animation:vdot .25s ease forwards .45s}@keyframes vd{to{stroke-dashoffset:0}}@keyframes vdot{to{opacity:1}}@media (prefers-reduced-motion:reduce){.vd,.veil-dot{animation-duration:.01s;animation-delay:0s}}</style><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#E6DACA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#100F0D" media="(prefers-color-scheme: dark)">
@@ -10,14 +10,15 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 </head><body>
-<!-- Page-load veil -->
+<!-- Page-load veil: the threshold -->
 <div class="veil" id="veil">
   <svg class="veil-mark" viewBox="0 0 100 100" aria-hidden="true">
     <g transform="translate(50,50)" stroke="currentColor" fill="none">
-      <rect x="-22" y="-22" width="44" height="44" stroke-width="0.8"/>
-      <rect x="-22" y="-22" width="44" height="44" stroke-width="0.8" transform="rotate(45)"/>
-      <circle r="8" stroke-width="0.6"/>
-      <circle r="2" fill="currentColor"/>
+      <rect x="-28" y="-28" width="56" height="56" stroke-width="0.6" class="vd vd1"/>
+      <rect x="-28" y="-28" width="56" height="56" stroke-width="0.6" transform="rotate(45)" class="vd vd2"/>
+      <rect x="-16" y="-16" width="32" height="32" stroke-width="0.4" transform="rotate(22.5)" class="vd vd3"/>
+      <circle r="10" stroke-width="0.5" class="vd vd4"/>
+      <circle r="2.5" fill="currentColor" class="veil-dot"/>
     </g>
   </svg>
 </div>
@@ -529,8 +530,7 @@ body::before {
   100% { opacity: 0; }
 }
 .veil-mark {
-  width: 48px; height: 48px; color: var(--gold);
-  opacity: 0; animation: veil-in 0.6s ease forwards 0.2s;
+  width: 80px; height: 80px; color: var(--gold);
 }
 @keyframes veil-in {
   from { opacity: 0; transform: scale(0.8) rotate(-10deg); }
@@ -2035,7 +2035,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   <p class="tariqah">Shādhilī · Rifāʿī · Qādirī</p>
   <h1 class="main-title">Weekly Awraad</h1>
   <p class="main-subtitle" lang="ar" dir="rtl">الْأَوْرَادُ الْأُسْبُوعِيَّةُ<span class="zw-pre" aria-hidden="true"><svg viewBox="0 -2136 10782 3072" style="width:6.054em"><use href="#zt105" x="150" y="-1240"/><use href="#zt313" x="0"/><use href="#zt287" x="812" y="-875"/><use href="#zt382" x="772"/><use href="#zt106" x="1430" y="60"/><use href="#zt557" x="1355"/><use href="#zt378" x="2305"/><use href="#zt105" x="3083" y="-890"/><use href="#zt312" x="3058"/><use href="#zt251" x="3926" y="-950"/><use href="#zt334" x="3641"/><use href="#zt105" x="4541" y="-1840"/><use href="#zt251" x="5276" y="-1575"/><use href="#zt385" x="4541"/><use href="#zt65" x="5749"/><use href="#zt105" x="6634" y="-1040"/><use href="#zt73" x="6559"/><use href="#zt65" x="7314"/><use href="#zt104" x="7764" y="-850"/><use href="#zt75" x="7614"/><use href="#zt251" x="8599" y="-900"/><use href="#zt98" x="8414"/><use href="#zt104" x="9214" y="-1850"/><use href="#zt251" x="9949" y="-1575"/><use href="#zt385" x="9214"/><use href="#zt65" x="10422"/></svg></span></p>
-</header><script>(function () { var v = document.getElementById("veil"); if (!v) return; function lift() { if (!v.isConnected || v.classList.contains("lifted")) return; v.classList.add("lifted"); setTimeout(function () { if (v.parentNode) v.remove(); }, 1200); } var f = ["300 2em \"Cormorant Garamond\"", "400 1em \"Source Sans 3\"", "400 2em \"KFGQPC Uthmanic Script HAFS\""]; var ready = document.fonts && document.fonts.load ? Promise.all(f.map(function (x) { return document.fonts.load(x).catch(function () {}); })) : Promise.resolve(); Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(lift); })();</script>
+</header><script>(function () { var v = document.getElementById("veil"); if (!v) return; function lift() { if (!v.isConnected || v.classList.contains("lifted")) return; v.classList.add("lifted"); setTimeout(function () { if (v.parentNode) v.remove(); }, 1200); } var f = ["300 2em \"Cormorant Garamond\"", "400 1em \"Source Sans 3\"", "400 2em \"KFGQPC Uthmanic Script HAFS\""]; var ready = document.fonts && document.fonts.load ? Promise.all(f.map(function (x) { return document.fonts.load(x).catch(function () {}); })) : Promise.resolve(); var drawn = new Promise(function (r) { setTimeout(r, 1000); }); Promise.all([Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]), drawn]).then(lift); })();</script>
 
 <!-- Table of contents -->
 <nav class="toc" aria-label="Contents">
