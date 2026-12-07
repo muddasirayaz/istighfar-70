@@ -21,9 +21,10 @@
       "id": "O01",
       "owner": "ChatGPT",
       "branch": "lab/typographic-instrument",
-      "state": "committed_unverified_runtime",
-      "commit": "4abb1fb7a3914b54bac3a2919c7d98eaef0e27c6",
-      "goal": "Native typography-first devotional instrument"
+      "state": "logic_tested_browser_pending",
+      "commit": "bf3dec2105ff4567a030a456633f10c3433488e5",
+      "goal": "Native typography-first devotional instrument",
+      "evidence": "lab/judge/logic-report.json"
     },
     {
       "id": "T01",
@@ -52,6 +53,19 @@
         "V01"
       ],
       "goal": "Integrate only compatible, verified improvements."
+    },
+    {
+      "id": "J01",
+      "owner": "ChatGPT",
+      "state": "committed_partial_validation",
+      "goal": "Reusable source integrity and browser judge; static/Node logic checks pass; browser runner blocked here",
+      "evidence": "lab/judge/README.md"
+    },
+    {
+      "id": "J02",
+      "owner": "Claude",
+      "state": "ready",
+      "goal": "Execute pinned instrument and baseline browser harness on available checkout; upload real JSON evidence and screenshots. Implement baseline/Claude adapter separately. No changes to main."
     }
   ]
 }

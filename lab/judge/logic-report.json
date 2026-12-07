@@ -1,0 +1,50 @@
+{
+  "candidate": "bf3dec2105ff4567a030a456633f10c3433488e5",
+  "blob": "e6092abb7d98c777cb1b1bf3146248d8092cc2d4",
+  "engine": "v22.16.0",
+  "scope": "Exact inline JavaScript, deterministic mock DOM/storage/clock; not browser/layout/font/accessibility proof",
+  "checks": [
+    {
+      "name": "three independent counters and exact targets",
+      "pass": true
+    },
+    {
+      "name": "100 cap and undo",
+      "pass": true
+    },
+    {
+      "name": "reload count persistence",
+      "pass": true
+    },
+    {
+      "name": "cancel reset and confirm",
+      "pass": true
+    },
+    {
+      "name": "reading mode state persists",
+      "pass": true
+    },
+    {
+      "name": "type scale bounded",
+      "pass": true
+    },
+    {
+      "name": "semantic position state and fresh reload anchor",
+      "pass": true
+    },
+    {
+      "name": "180 second wall-clock completion after mode change",
+      "pass": true
+    },
+    {
+      "name": "timer cancellation",
+      "pass": true
+    }
+  ],
+  "staticNegativeControls": {
+    "diacriticMutationRejected": true,
+    "counterMutationRejected": true,
+    "baselineMutationRejected": true
+  },
+  "browserStatus": "blocked: ERR_BLOCKED_BY_ADMINISTRATOR for localhost and file navigation; CI run not observed"
+}

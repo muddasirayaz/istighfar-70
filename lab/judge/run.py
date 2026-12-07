@@ -144,6 +144,14 @@ try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInp
             r=page.locator('[data-id="tahlil"]').evaluate("e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,y:innerHeight*.25}}")
             require(r["top"]<=r["y"]+3 and r["bottom"]>=r["y"]-3,repr(r))
         check("semantic_resume",position)
+        def mode_anchor():
+            page.locator('[data-id="tahlil"]').evaluate("e=>scrollBy(0,e.getBoundingClientRect().top+e.clientHeight*.35-innerHeight*.25)")
+            page.wait_for_timeout(350)
+            page.locator('[data-mode="recitation"]').click()
+            rr=page.locator('[data-id="tahlil"]').evaluate("e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,y:innerHeight*.25}}")
+            require(rr["top"]<=rr["y"]+3 and rr["bottom"]>=rr["y"]-3,repr(rr))
+        check("mode_switch_keeps_reading_anchor",mode_anchor)
+        page.locator('[data-mode="practice"]').click()
         def timer():
             page.clock.install()
             page.locator("#muraq-btn").click();require(page.locator("#muraq-time").inner_text()=="3:00")
