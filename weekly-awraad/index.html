@@ -1650,6 +1650,43 @@ html.zw-moving .section-num, html.zw-moving .muraqabah-btn::before, html.zw-movi
 #s3 { content-visibility: auto; contain-intrinsic-size: auto 500px auto 11800px; }
 #s5 { content-visibility: auto; contain-intrinsic-size: auto 500px auto 9600px; }
 #s6 { content-visibility: auto; contain-intrinsic-size: auto 500px auto 60000px; }
+
+/* ── Forced-colors mode (Windows High Contrast): decorative elements that rely on color alone
+   become invisible when the UA forces its own palette.  Surfaces that carry meaning (tashbih beads,
+   toolbar controls, section ornaments, the reading bar) get system-color outlines so they remain
+   perceptible; purely decorative layers (dust, flare, sheen) are hidden outright. ── */
+@media (forced-colors: active) {
+  .tashbih-dot { forced-color-adjust: none; background: Canvas !important; border: 2px solid ButtonText !important; box-shadow: none !important; }
+  .tashbih-dot.lit { background: Highlight !important; border-color: Highlight !important; }
+  .tashbih-strand::before { background: ButtonText !important; }
+  .tb svg, .tb path { fill: ButtonText; stroke: ButtonText; }
+  .read-progress { background: Highlight !important; }
+  .read-progress::after { display: none; }
+  .section-num { color: CanvasText !important; }
+  .section-eyebrow { color: CanvasText !important; }
+  .section-break .sb-line, .section-break .sb-diamond { stroke: CanvasText !important; }
+  .tariqa-rosette .zw-half, .tariqa-rosette .zw-core { fill: CanvasText !important; stroke: CanvasText !important; }
+  .tariqa-rosette .zw-sheen, .dust-mote, .zw-breath::before, .zw-breath.flare::after { display: none !important; }
+  .muraqabah-btn { border: 2px solid ButtonText !important; color: ButtonText !important; }
+  .muraqabah-btn.running, .muraqabah-btn.zw-done { border-color: Highlight !important; color: Highlight !important; }
+  .toc-list a { color: LinkText !important; }
+  .toc-list a[aria-current="true"] { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* ── High-contrast preference: thicker borders, deeper separators, bolder structure for readers
+   who set prefers-contrast: more (macOS Increase Contrast, GNOME High Contrast). ── */
+@media (prefers-contrast: more) {
+  .tashbih-dot { border-width: 1.5px; border-color: var(--ink); }
+  .tashbih-dot.lit { border-width: 2px; }
+  .tashbih-strand::before { height: 1.5px; background: var(--ink); opacity: .6; }
+  .section-break .sb-line { stroke-width: 0.8; stroke-opacity: 1; }
+  .section-break .sb-diamond { stroke-width: 1; }
+  .toolbar { border-bottom-width: 2px; }
+  .toc-list a { text-decoration-thickness: 2px; }
+  .muraqabah-btn { border-width: 2px; }
+  .section-head { border-bottom: 1px solid var(--ruling); padding-bottom: 1rem; }
+  .read-progress { opacity: 1; }
+}
 /* Tasbih — the draped strand: flat beads in the book's ink, counted beads in its gold, the madder tassel of its ruling */
 :root { --bead: #5E4A36; --bead-edge: rgba(40,28,16,.5); --cord: rgba(110,86,58,.75); --tassel: #B25A46; }
 :root[data-theme="dark"] { --bead: #7E6A52; --bead-edge: rgba(0,0,0,.55); --cord: rgba(196,158,72,.4); --tassel: #A85744; }
@@ -2038,10 +2075,10 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 
 <!-- Daily Wird -->
 <div id="reading">
-<section id="daily-wird" class="section reveal">
+<section id="daily-wird" aria-labelledby="daily-wird-title" class="section reveal">
   <div class="section-head">
     <span class="section-eyebrow">Daily Practice</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">الْوِرْدُ الْيَوْمِيُّ</h2>
+    <h2 id="daily-wird-title" class="section-title-ar" lang="ar" dir="rtl">الْوِرْدُ الْيَوْمِيُّ</h2>
     <p class="section-title-en">The Daily Wird</p>
     <p class="section-meta">After Fajr &amp; after Maghrib / ʿIshāʾ</p>
   </div>
@@ -2098,11 +2135,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   </svg>
 
 <!-- Section 1: Opening Silsilah -->
-<section id="s1" class="section reveal">
+<section id="s1" aria-labelledby="s1-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">I</span>
     <span class="section-eyebrow">Weekly Awraad · Section One</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">السِّلْسِلَةُ</h2>
+    <h2 id="s1-title" class="section-title-ar" lang="ar" dir="rtl">السِّلْسِلَةُ</h2>
     <p class="section-title-en">The Opening Silsilah</p>
     <p class="section-meta"><span class="zw-nw">v3.1 pp. 4–11</span> · Chain of dedications with <span class="zw-nw">al-Fātiḥah</span></p>
   </div>
@@ -2177,11 +2214,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 </svg>
 
 <!-- Section 2: The Sevens of Al-Khidr -->
-<section id="s2" class="section reveal">
+<section id="s2" aria-labelledby="s2-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">II</span>
     <span class="section-eyebrow">Weekly Awraad · Section Two</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">الْمُسَبَّعَاتُ الْخِضْرِيَّةُ</h2>
+    <h2 id="s2-title" class="section-title-ar" lang="ar" dir="rtl">الْمُسَبَّعَاتُ الْخِضْرِيَّةُ</h2>
     <p class="section-title-en">The Sevens of al-Khiḍr</p>
     <p class="section-meta">Trilingual <span class="zw-nw">pp. 1–15</span> · <span class="zw-nw">v3.1 pp. 12–19</span> · The Ten Sevens of <span class="zw-nw">al-Khiḍr</span> عليه السلام</p>
   </div>
@@ -2403,11 +2440,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 </svg>
 
 <!-- Section 3: Prayers of Shaykh ad-Dardir -->
-<section id="s3" class="section reveal">
+<section id="s3" aria-labelledby="s3-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">III</span>
     <span class="section-eyebrow">Weekly Awraad · Section Three</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">صَلَوَاتُ الشَّيْخِ الدَّرْدِيرِ</h2>
+    <h2 id="s3-title" class="section-title-ar" lang="ar" dir="rtl">صَلَوَاتُ الشَّيْخِ الدَّرْدِيرِ</h2>
     <p class="section-title-en">Prayers of Shaykh ad-Dardīr</p>
     <p class="section-meta"><span class="zw-nw">Pages 16–33</span> · Ṣalawāt upon the Prophet ﷺ</p>
   </div>
@@ -2621,11 +2658,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 </svg>
 
 <!-- Section 4: Asma' al-Husna -->
-<section id="s4" class="section reveal">
+<section id="s4" aria-labelledby="s4-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">IV</span>
     <span class="section-eyebrow">Weekly Awraad · Section Four</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">قَصِيدَةُ الْأَسْمَاءِ الْحُسْنَىٰ</h2>
+    <h2 id="s4-title" class="section-title-ar" lang="ar" dir="rtl">قَصِيدَةُ الْأَسْمَاءِ الْحُسْنَىٰ</h2>
     <p class="section-title-en">Asmāʾ al-Ḥusnā</p>
     <p class="section-meta"><span class="zw-nw">Pages 34–36</span> · The <span class="zw-nw">Ninety-Nine</span> Beautiful Names</p>
   </div>
@@ -2713,11 +2750,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 </svg>
 
 <!-- Section 5: The Manzumah -->
-<section id="s5" class="section reveal">
+<section id="s5" aria-labelledby="s5-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">V</span>
     <span class="section-eyebrow">Weekly Awraad · Section Five</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">الْمَنْظُومَةُ</h2>
+    <h2 id="s5-title" class="section-title-ar" lang="ar" dir="rtl">الْمَنْظُومَةُ</h2>
     <p class="section-title-en">The Manẓūmah</p>
         <p class="section-meta">Trilingual <span class="zw-nw">pp. 37–53</span> · Devotional couplets invoking the Divine Names</p>
   </div>
@@ -3197,11 +3234,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 </svg>
 
 <!-- Section 6: Closing Du'a -->
-<section id="s6" class="section reveal">
+<section id="s6" aria-labelledby="s6-title" class="section reveal">
   <div class="section-head">
     <span class="section-num">VI</span>
     <span class="section-eyebrow">Weekly Awraad · Section Six</span>
-    <h2 class="section-title-ar" lang="ar" dir="rtl">الدُّعَاءُ الْخِتَامِيُّ</h2>
+    <h2 id="s6-title" class="section-title-ar" lang="ar" dir="rtl">الدُّعَاءُ الْخِتَامِيُّ</h2>
     <p class="section-title-en">The Closing Duʿāʾ</p>
     <p class="section-meta"><span class="zw-nw">Pages 54–62</span> · Final salutations and supplication</p>
   </div>
@@ -4352,6 +4389,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   // ── Active section tracking in toolbar ──
   var sectionLabel = document.getElementById('toolbarSection');
   if (sectionLabel) {
+    var tocLinks = document.querySelectorAll('.toc-list a[href]');
     var sectionObs = new IntersectionObserver(function(entries) {
       entries.forEach(function(e) {
         if (e.isIntersecting) {
@@ -4360,6 +4398,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
             sectionLabel.textContent = title.textContent;
             sectionLabel.classList.add('active');
           }
+          var href = '#' + e.target.id;
+          tocLinks.forEach(function(a) { a.getAttribute('href') === href ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
         }
       });
     }, { threshold: 0, rootMargin: '-30% 0px -60% 0px' });

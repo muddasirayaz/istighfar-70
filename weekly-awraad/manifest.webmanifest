@@ -45,5 +45,25 @@
    "type": "image/svg+xml",
    "purpose": "any"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Daily Wird",
+   "short_name": "Wird",
+   "url": "./#daily-wird",
+   "description": "Jump to the daily wird after Fajr & Maghrib"
+  },
+  {
+   "name": "Misbaha",
+   "short_name": "Tasbīḥ",
+   "url": "./#daily-wird",
+   "description": "Open the tasbīḥ counter"
+  },
+  {
+   "name": "Murāqabah",
+   "short_name": "Silence",
+   "url": "./#s1",
+   "description": "Begin the timed murāqabah"
+  }
  ]
 }
