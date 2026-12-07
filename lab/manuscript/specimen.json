@@ -1,0 +1,22 @@
+{
+ "eyebrow": "Daily Practice",
+ "title_ar": "الْوِرْدُ الْيَوْمِيُّ",
+ "title_en": "The Daily Wird",
+ "meta": "After Fajr &amp; after Maghrib / ʿIshāʾ",
+ "istighfar.ar": "أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ",
+ "istighfar.translit": "Astaghfiru <span class=\"zw-nw\">Allāha al-ʿAẓīm</span>",
+ "istighfar.transl": "I seek forgiveness of Allah, <span class=\"zw-nw\">the Magnificent</span>",
+ "istighfar.target": "100",
+ "tahlil.ar": "لَا إِلَٰهَ إِلَّا ٱللَّهُ",
+ "tahlil.translit": "Lā ilāha <span class=\"zw-nw\">illā Allāh</span>",
+ "tahlil.transl": "There is no god <span class=\"zw-nw\">but Allah</span>",
+ "tahlil.target": "100",
+ "salawat.ar": "اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ ٱلنُّورِ وَآلِهِ وَصَحْبِهِ وَسَلِّمْ",
+ "salawat.translit": "Allāhumma ṣalli ʿalā Sayyidinā Muḥammadin al-Nūr wa ālihi wa ṣaḥbihi <span class=\"zw-nw\">wa sallim</span>",
+ "salawat.transl": "O Allah, send blessings upon our Master Muḥammad, the Light, and upon his family and companions, and grant <span class=\"zw-nw\">them peace</span>",
+ "salawat.target": "100",
+ "m.label": "Murāqabah",
+ "m.desc": "Three minutes of silence after completing the Wird, with presence of heart",
+ "silence.seconds": "180",
+ "BASELINE": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd · weekly-awraad/index.html blob e5f67b5aa30757c0f604fd4f13ea0a20714db4ef"
+}

@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" data-light="day" data-optics="lit" data-face="probe" data-layers="ar tr tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F0E6D1">
+<title>LAB · Living Manuscript — The Daily Wird (experimental specimen)</title>
+<!-- Lab challenger C01 (lab/living-manuscript). Experimental. Not the edition. Source text cut byte-for-byte from {{BASELINE}}
+     by lab/manuscript/assemble.py; the words are live text, never images, never canvas. -->
+<script>
+/* before first paint: the reader's light, optics, size and layers, and this browser's known answer about the Madinah hand */
+(function () {
+  var d = document.documentElement, K = 'lab-lm:v1:';
+  function g(k) { try { return JSON.parse(localStorage.getItem(K + k)); } catch (e) { return null; } }
+  var p = g('prefs') || {}, L = p.light || 'auto';
+  if (L === 'auto') {
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, h = new Date().getHours();
+    L = dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : 'dusk';
+  }
+  if (!/^(dawn|day|dusk|night)$/.test(L)) L = 'day';
+  d.setAttribute('data-light', L);
+  d.setAttribute('data-optics', p.optics === 'plain' ? 'plain' : 'lit');
+  var s = +p.scale; if (s >= 0.8 && s <= 1.7) d.style.setProperty('--scale', s);
+  var ly = p.layers || {}, on = [];
+  if (ly.ar !== false) on.push('ar'); if (ly.tr !== false) on.push('tr'); if (ly.tl !== false) on.push('tl');
+  d.setAttribute('data-layers', on.length ? on.join(' ') : 'ar tr tl');
+  var f = g('face'), face = 'probe';
+  if (f && f.ua === navigator.userAgent && f.v === 1 && /^(madinah|amiri)$/.test(f.face)) face = f.face;
+  d.setAttribute('data-face', face);
+  if (face !== 'amiri') {
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
+    l.href = 'fonts/KFGQPC-Uthmanic-Script-HAFS.woff2'; document.head.appendChild(l);
+  }
+})();
+</script>
+<style>
+/* ── the book's own type, served beside it (fonts/README.txt); rules copied verbatim from the baseline ── */
+{{FONTFACES}}
+
+/* ── light: the same pigments under four illuminants (lab/manuscript/palette.py; WCAG contrast asserted for every role) ── */
+{{PALETTE}}
+
+:root {
+  --scale: 1;
+  --ff-ar: 'Amiri', serif;
+  --ff-disp: 'Cormorant Garamond', 'Iowan Old Style', Garamond, serif;
+  --ff-ui: 'Source Sans 3', -apple-system, system-ui, sans-serif;
+  --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
+  --dock-h: 3.75rem;
+  --desk: var(--paper-2);
+  --hair: color-mix(in srgb, var(--rule) 22%, transparent);
+  --gesso: color-mix(in srgb, var(--gold) 26%, transparent);
+  --press: color-mix(in srgb, var(--ink) 6%, transparent);
+  --lamp-shade: rgba(40, 24, 8, .11);
+  --lamp-glow: rgba(255, 246, 226, .10);
+  --veil: rgba(22, 14, 6, .56);
+  color-scheme: light;
+}
+[data-light=night] { color-scheme: dark; --lamp-shade: rgba(0, 0, 6, .30); --lamp-glow: rgba(255, 196, 110, .05); --veil: rgba(0, 0, 4, .62); }
+html[data-face=madinah] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', 'Amiri', serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--desk); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--ff-disp); line-height: 1.5; min-height: 100vh; min-height: 100dvh; }
+button { font: inherit; color: inherit; }
+.zw-nw { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .7rem 1rem; background: var(--ink); color: var(--paper); font: 600 .85rem var(--ff-ui); text-decoration: none; }
+.skip:focus { top: calc(.5rem + var(--safe-t)); }
+
+/* ── the lab flag: this is a specimen, not the edition ── */
+.lab-flag { margin: 0; padding: calc(.55rem + var(--safe-t)) calc(1rem + var(--safe-r)) .55rem calc(1rem + var(--safe-l)); text-align: center;
+  background: var(--ink); color: var(--paper); font: 600 .7rem/1.45 var(--ff-ui); letter-spacing: .06em; }
+.lab-flag a { color: inherit; text-underline-offset: .2em; }
+.lab-flag b { letter-spacing: .16em; }
+
+/* ── the folio: a sheet of laid paper (or, by night, indigo parchment) that moves with the words; the light never moves ── */
+.folio { position: relative; max-width: 40rem; margin: 0 auto; min-height: 100vh; background-color: var(--paper);
+  padding: 1rem calc(clamp(1.1rem, 5vw, 3.25rem) + var(--safe-r)) calc(var(--dock-h) + var(--safe-b) + 3.5rem) calc(clamp(1.1rem, 5vw, 3.25rem) + var(--safe-l)); }
+[data-optics=lit] .folio { background-image: var(--grain, none); background-blend-mode: soft-light; background-size: 240px 240px; }
+@media (min-width: 900px) {
+  .folio { margin: 2.5rem auto 3rem; min-height: 0; border-radius: 2px; box-shadow: 0 0 0 1px var(--hair); padding-bottom: 3.5rem; }
+  [data-optics=lit] .folio { box-shadow: 0 0 0 1px var(--hair), var(--sheet-shadow, 0 18px 40px -22px rgba(30,18,6,.45)); }
+}
+.lamp, .veil { position: fixed; inset: 0; pointer-events: none; will-change: opacity; }
+.lamp { z-index: 5; display: none;
+  background: radial-gradient(130% 95% at var(--lamp-x, 50%) var(--lamp-y, 0%), var(--lamp-glow) 0%, transparent 42%, var(--lamp-shade) 100%); }
+[data-optics=lit] .lamp { display: block; }
+.veil { z-index: 6; background: var(--veil); opacity: 0; transition: opacity 4s ease; }
+.in-silence .veil { opacity: 1; transition: opacity 9s ease; }
+.no-fade .veil { transition: none !important; }
+
+/* ── the heading ── */
+#daily-wird .section-head { text-align: center; padding: 2.2rem 0 1.6rem; }
+.section-eyebrow, .muraqabah-label { display: block; margin: 0; font: 600 .72rem/1.2 var(--ff-ui); letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+.section-title-ar { margin: .55rem 0 0; font-family: var(--ff-ar); font-weight: 400; font-size: calc(2.75rem * var(--scale)); line-height: 1.85; color: var(--gold); }
+[data-optics=lit] .section-title-ar { filter: drop-shadow(var(--relief-x) var(--relief-y) 0 var(--relief-c)); }
+.section-title-en { margin: 0; font: italic 400 calc(1.4rem * var(--scale))/1.3 var(--ff-disp); color: var(--ink-soft); }
+.section-meta { margin: .55rem 0 0; font: 400 .9rem/1.45 var(--ff-ui); color: var(--ink-soft); }
+#daily-wird .section-head::after { content: ''; display: block; width: 9rem; height: 12px; margin: 1.3rem auto 0;
+  background: radial-gradient(circle, var(--red) 0 2.2px, transparent 2.7px) center / 12px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left center / 43% .75px no-repeat, linear-gradient(var(--gold), var(--gold)) right center / 43% .75px no-repeat; }
+
+/* ── the three dhikr, each inside a jadwal: ink hairline · gilt band · ink hairline. The band is laid in gesso and gilded as
+      it is counted, beginning where the Arabic line begins (top right) and closing on itself at one hundred. ── */
+#daily-wird .wird-entry { position: relative; margin-top: 2.4rem; padding: 1.55rem 1.2rem .25rem; scroll-margin-top: 1.5rem; scroll-margin-bottom: calc(var(--dock-h) + 2rem); }
+#daily-wird .section-head + .wird-entry { margin-top: 1.2rem; }
+.jadwal { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: block; }
+.jadwal .hair { fill: none; stroke: var(--rule); stroke-width: .75; opacity: .55; }
+.jadwal .gesso { fill: none; stroke: var(--gesso); stroke-width: 3; opacity: .8; }
+.jadwal .gild, .jadwal .gild-sh { fill: none; stroke-width: 3; stroke-linecap: butt; stroke-linejoin: miter; stroke-dasharray: 100 100;
+  stroke-dashoffset: var(--off, 100); transition: stroke-dashoffset .38s cubic-bezier(.2,.75,.25,1); }
+.jadwal .gild { stroke: var(--gold); }
+.jadwal .gild-sh { stroke: var(--relief-c); display: none; }
+[data-optics=lit] .jadwal .gild { stroke: var(--gild-paint); }
+[data-optics=lit] .jadwal .gild-sh { display: inline; }
+.jadwal .prick { stroke: var(--rule); stroke-width: .9; opacity: .3; transition: stroke .3s, opacity .3s; }
+.jadwal .prick.lit { stroke: var(--gold); stroke-width: 1.4; opacity: 1; }
+.jadwal .seal { opacity: 0; transition: opacity .8s ease .2s; }
+.jadwal .seal circle:first-child { fill: var(--red); }
+.jadwal .seal circle + circle { fill: none; stroke: var(--gold); stroke-width: 1; }
+.done > .jadwal .seal, .lectern.done .jadwal .seal { opacity: 1; }
+.jadwal stop.g0 { stop-color: var(--gold); } .jadwal stop.g1 { stop-color: var(--gold-hi); } .jadwal stop.g2 { stop-color: var(--gold); }
+.jadwal stop.g3 { stop-color: color-mix(in srgb, var(--gold) 78%, var(--rule)); }
+
+.wird-text { text-align: center; }
+.ar { text-wrap: balance; margin: 0; font-family: var(--ff-ar); font-weight: 400; font-size: calc(2.05rem * var(--scale)); line-height: 2.05; color: var(--ink); }
+.translit { text-wrap: balance; margin: .1rem 0 0; font: italic 400 calc(1.16rem * var(--scale))/1.45 var(--ff-disp); color: var(--ink-soft); }
+.transl { text-wrap: pretty; margin: .4rem 0 0; font: 400 calc(1.09rem * var(--scale))/1.5 var(--ff-disp); color: var(--ink-soft); }
+html:not([data-layers~=ar]) .wird-text .ar, html:not([data-layers~=tr]) .wird-text .translit, html:not([data-layers~=tl]) .wird-text .transl { display: none; }
+/* while the Madinah hand is being asked whether it draws truly here, the Arabic keeps its place but shows nothing (still read aloud) */
+html[data-face=probe] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', 'Amiri', serif; }
+html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step-end; filter: none !important; }   /* shown regardless after 3.4 s, even if the script never runs */
+@keyframes lm-hold { from { color: transparent; -webkit-text-fill-color: transparent; } }
+
+#daily-wird .tashbih-wird { display: flex; width: calc(100% + .9rem); margin: 1.1rem -.45rem 0; border-top: .75px solid var(--hair) !important; min-height: 5.25rem; align-items: center; justify-content: center; gap: .55rem; padding: .3rem .5rem .5rem;
+  background: transparent; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: background-color .12s; }
+.tashbih-wird:active, .tashbih-wird.pressed { background: var(--press); }
+.tashbih-wird .n { font: 500 2.55rem/1 var(--ff-disp); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); min-width: 2.1ch; text-align: right; }
+.tashbih-wird .of { font: 400 .82rem/1.25 var(--ff-ui); color: var(--ink-soft); text-align: left; }
+.tashbih-wird .of b { display: block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .66rem; }
+.wird-entry.done .tashbih-wird .n { color: var(--red); }
+#daily-wird .aux { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 .2rem; margin-top: .45rem; }
+.aux button { min-height: 44px; min-width: 44px; padding: 0 .75rem; background: none; border: 0; cursor: pointer;
+  font: 600 .68rem var(--ff-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--ink-soft); touch-action: manipulation; }
+.aux button[disabled] { opacity: .38; cursor: default; }
+.aux .since { font: 400 .74rem var(--ff-ui); color: var(--ink-soft); padding: 0 .5rem; }
+.aux .dot { color: var(--gold); }
+
+/* ── murāqabah ── */
+#daily-wird .muraqabah { position: relative; z-index: 7; text-align: center; margin: 3.2rem 0 0; padding: 0 0 .5rem; }
+.muraqabah-desc { margin: .7rem auto 0; max-width: 24rem; font: italic 400 calc(1.12rem * var(--scale))/1.5 var(--ff-disp); color: var(--ink-soft); }
+.m-wrap { position: relative; display: inline-block; margin-top: 1.4rem; }
+.muraqabah-btn { position: relative; z-index: 1; min-width: 11rem; min-height: 3.25rem; padding: .7rem 1.5rem; border-radius: 999px; cursor: pointer;
+  background: var(--paper); border: .75px solid var(--gold); color: var(--ink); font: 600 .78rem var(--ff-ui); letter-spacing: .16em; text-transform: uppercase; }
+.m-ring { position: absolute; left: -11px; top: -11px; width: calc(100% + 22px); height: calc(100% + 22px); overflow: visible; pointer-events: none; opacity: 0; transition: opacity 1s; will-change: transform, opacity; contain: strict; }
+/* the ring is its own layer and moves one step a second: the silence repaints a ring, never the page */
+.m-ring path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: var(--off, 100); }
+.m-ring path.track { stroke: var(--gesso); transition: none; stroke-dasharray: none; }
+.in-silence .m-ring { opacity: 1; }
+.in-silence .muraqabah-time { display: table; margin-left: auto; margin-right: auto; padding: .15rem .8rem; border-radius: 999px; background: var(--paper); color: var(--ink); }
+.muraqabah-time { min-height: 1.5em; margin: .9rem 0 0; font-variant-numeric: tabular-nums; font: 400 .85rem var(--ff-ui); color: var(--ink-soft); }
+.muraqabah-btn.complete { border-color: var(--red); color: var(--red); }
+
+/* ── colophon ── */
+.colophon { margin: 3.5rem 0 0; padding-top: 1.2rem; border-top: .75px solid var(--hair); font: 400 .78rem/1.6 var(--ff-ui); color: var(--ink-soft); }
+.colophon p { margin: 0 0 .45rem; }
+.colophon b { font-weight: 600; }
+
+/* ── the dock: where the hand rests (bottom on a phone, the outer margin on a wide screen) ── */
+.dock { will-change: transform; contain: layout paint; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .5rem;
+  min-height: calc(var(--dock-h) + var(--safe-b)); padding: .35rem calc(.6rem + var(--safe-r)) calc(.35rem + var(--safe-b)) calc(.6rem + var(--safe-l));
+  background: var(--paper-2); border-top: .75px solid var(--hair); font-family: var(--ff-ui); }
+.rail { flex: 1; display: flex; gap: .35rem; min-width: 0; }
+.rail a { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: .3rem; padding: 0 .3rem;
+  color: var(--ink-soft); text-decoration: none; font: 600 .66rem/1 var(--ff-ui); letter-spacing: .06em; touch-action: manipulation; }
+.rail .bar { position: relative; height: 3px; background: var(--gesso); overflow: hidden; }
+.rail .bar i { will-change: transform; position: absolute; inset: 0; background: var(--gold); transform-origin: 100% 50%; transform: scaleX(var(--f, 0)); transition: transform .38s cubic-bezier(.2,.75,.25,1); }
+.rail .lbl { display: flex; justify-content: space-between; gap: .3rem; white-space: nowrap; overflow: hidden; }
+.rail .lbl span:first-child { overflow: hidden; text-overflow: clip; }
+@media (max-width: 479px) { .rail .rn { display: none; } }
+.rail .sil .bar i { background: var(--ink-soft); }
+.in-silence .rail .sil { color: var(--gold); }
+.rail a.done { color: var(--red); }
+.dock-btn { min-height: 44px; min-width: 48px; padding: 0 .8rem; border: .75px solid var(--hair); border-radius: 999px; background: var(--paper); cursor: pointer;
+  font: 600 .7rem var(--ff-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); touch-action: manipulation; white-space: nowrap; }
+.dock-btn.anew { border-color: var(--gold); }
+.dock-btn.set { font: 500 1.05rem var(--ff-disp); letter-spacing: 0; text-transform: none; }
+
+@media (min-width: 1180px) {
+  .dock { left: auto; right: calc(2rem + var(--safe-r)); bottom: auto; top: 50%; transform: translateY(-50%); width: 12.5rem; flex-direction: column; align-items: stretch;
+    gap: .9rem; padding: 1rem; border: 0; background: transparent; min-height: 0; }
+  .rail { flex-direction: column; gap: .6rem; }
+  .rail a { font-size: .72rem; }
+  .folio { padding-bottom: 3.5rem; }
+}
+
+/* ── the lectern: one dhikr, the whole screen to count on; the screen's own edge is its jadwal ── */
+dialog { color: var(--ink); }
+.lectern { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); overflow: hidden; }
+.lectern::backdrop { background: var(--paper); }
+[data-optics=lit] .lectern { background-image: var(--grain, none); background-blend-mode: soft-light; background-size: 240px 240px; }
+.lec { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: auto 1fr auto;
+  padding: calc(1.75rem + var(--safe-t)) calc(1.75rem + var(--safe-r)) calc(1.75rem + var(--safe-b)) calc(1.75rem + var(--safe-l)); }
+.lec-frame-host { position: absolute; inset: calc(.55rem + var(--safe-t)) calc(.55rem + var(--safe-r)) calc(.55rem + var(--safe-b)) calc(.55rem + var(--safe-l)); pointer-events: none; }
+.lec-top, .lec-bot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-family: var(--ff-ui); }
+.lec-step { font: 600 .7rem var(--ff-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); padding-left: .6rem; }
+.lec-surface { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lec-surface:focus-visible { outline: none; }
+.lectern:has(.lec-surface:focus-visible) .lec-n { outline: 1.5px solid var(--ink-soft); outline-offset: .3em; border-radius: 3px; }
+.lec-surface.pressed { background: var(--press); }
+.lec-body { position: relative; z-index: 1; align-self: center; text-align: center; pointer-events: none; padding: 0 .4rem; }
+.lec-body .ar { font-size: calc(clamp(2.5rem, 11.5vw, 5rem) * var(--scale)); line-height: 2; }
+.lec-body .translit { font-size: calc(clamp(1.15rem, 4.4vw, 1.6rem) * var(--scale)); }
+.lec-body .transl { font-size: calc(clamp(1.05rem, 4vw, 1.4rem) * var(--scale)); max-width: 30rem; margin-left: auto; margin-right: auto; }
+.lec-n { display: inline-block; min-width: 2ch; margin-top: 1.4rem; font: 500 clamp(3.4rem, 15vw, 5.6rem)/1 var(--ff-disp); font-variant-numeric: lining-nums tabular-nums; }
+.lec-of { display: block; margin-top: .4rem; font: 400 .85rem var(--ff-ui); color: var(--ink-soft); }
+.lectern.done .lec-n { color: var(--red); }
+.lec-btn { pointer-events: auto; position: relative; z-index: 2; min-height: 44px; min-width: 44px; padding: 0 1rem; border-radius: 999px; border: .75px solid var(--hair);
+  background: var(--paper); cursor: pointer; font: 600 .72rem var(--ff-ui); letter-spacing: .12em; text-transform: uppercase; touch-action: manipulation; }
+.lec-next { border-color: var(--gold); }
+@media (max-height: 520px) { .lec-body .ar { font-size: calc(2rem * var(--scale)); line-height: 1.8; } .lec-n { margin-top: .5rem; font-size: 3rem; } .lec-body .transl { display: none; } }
+
+/* ── settings sheet ── */
+.sheet { width: min(32rem, 100%); max-height: 88vh; margin: auto auto 0; padding: 0; border: 0; border-radius: 14px 14px 0 0; background: var(--paper); box-shadow: 0 -12px 40px rgba(0,0,0,.22); }
+.sheet::backdrop { background: rgba(10, 6, 2, .38); }
+@media (min-width: 700px) { .sheet { margin: auto; border-radius: 10px; } }
+.sheet form { padding: 1.1rem 1.25rem calc(1.25rem + var(--safe-b)); font-family: var(--ff-ui); font-size: .92rem; }
+.sheet h2 { margin: 0 0 .6rem; font: italic 500 1.35rem var(--ff-disp); }
+.sheet fieldset { border: 0; border-top: .75px solid var(--hair); margin: 0; padding: .75rem 0 .6rem; }
+.sheet legend { padding: 0 0 .35rem; font: 600 .68rem var(--ff-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--red); float: left; width: 100%; }
+.opts { clear: both; display: flex; flex-wrap: wrap; gap: .4rem; }
+.opts label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .8rem; border: .75px solid var(--hair); border-radius: 999px; cursor: pointer; }
+.opts input { accent-color: var(--ink); width: 1.05rem; height: 1.05rem; margin: 0; }
+.opts label:has(input:checked) { border-color: var(--gold); background: var(--press); }
+.size { clear: both; display: flex; align-items: center; gap: .6rem; }
+.size output { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.sheet .row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .8rem; }
+.sheet .note { clear: both; margin: .45rem 0 0; font-size: .8rem; color: var(--ink-soft); }
+.sheet button { min-height: 44px; padding: 0 1rem; border-radius: 999px; border: .75px solid var(--hair); background: var(--paper); cursor: pointer;
+  font: 600 .72rem var(--ff-ui); letter-spacing: .12em; text-transform: uppercase; }
+
+/* ── toast ── */
+.toast { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--dock-h) + var(--safe-b) + .9rem); transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem);
+  display: flex; align-items: center; gap: .8rem; padding: .35rem .4rem .35rem 1rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 400 .86rem var(--ff-ui); }
+.toast[hidden] { display: none; }
+.toast button { min-height: 40px; padding: 0 .9rem; border-radius: 999px; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; font: 600 .72rem var(--ff-ui); letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 1180px) { .toast { bottom: calc(1.5rem + var(--safe-b)); } }
+
+/* ── motion, contrast, print ── */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } :not(.ar):not(.title-ar) { animation: none !important; } .in-silence .veil, .veil { transition: none !important; } }
+@media (forced-colors: active) {
+  .lamp, .veil, .jadwal .gild-sh { display: none !important; }
+  .section-title-ar, .ar { filter: none !important; }
+  .jadwal .gild { stroke: Highlight !important; } .jadwal .hair, .jadwal .prick { stroke: CanvasText; fill: none; } .jadwal .gesso { stroke: GrayText; }
+  .rail .bar i { background: Highlight; forced-color-adjust: none; }
+}
+@media print {
+  .dock, .lamp, .veil, .lab-flag, .aux, .toast, .m-ring, .muraqabah-time, .muraqabah-btn, .tashbih-wird, .skip { display: none !important; }
+  .folio { background: #fff !important; box-shadow: none !important; margin: 0; padding: 0; }
+  html { background: #fff; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#wird">Skip to the Wird</a>
+<p class="lab-flag" role="note"><b>LAB SPECIMEN</b> · Living Manuscript (C01) · experimental, not the edition · <a href="index.html">Open the edition</a></p>
+<div class="lamp" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<main class="folio" id="wird" tabindex="-1">
+  <h1 class="sr">Weekly Awraad · The Daily Wird — Living Manuscript lab specimen</h1>
+<!-- ═══ the source: byte-for-byte the Daily Wird section of the pinned baseline (assemble.py); nothing below changes its words ═══ -->
+{{SECTION}}
+<!-- ═══ end of source ═══ -->
+  <footer class="colophon">
+    <p id="c-face">Arabic: asking this browser whether it draws the Madinah hand truly…</p>
+    <p id="c-optics"></p>
+    <p id="c-store"></p>
+    <p>Lab challenger C01 on <b>lab/living-manuscript</b>. Text cut from the pinned baseline by script and verified on every test run. Not the published edition; not deployed.</p>
+  </footer>
+</main>
+
+<nav class="dock" aria-label="The Wird">
+  <div class="rail"></div>
+  <button type="button" class="dock-btn anew" hidden>Begin anew</button>
+  <button type="button" class="dock-btn set" aria-haspopup="dialog" aria-label="Reading: layers, size, light and optics">Aa</button>
+</nav>
+
+<dialog class="lectern" id="lectern" aria-label="Lectern">
+  <div class="lec-frame-host"></div>
+  <div class="lec">
+    <div class="lec-top"><span class="lec-step"></span><button type="button" class="lec-btn lec-close">Close</button></div>
+    <div class="lec-body"><div class="wird-text lec-words"></div><span class="lec-n" aria-hidden="true">0</span><span class="lec-of" aria-hidden="true"></span></div>
+    <div class="lec-bot"><button type="button" class="lec-btn lec-undo">Undo</button><button type="button" class="lec-btn lec-next" hidden></button></div>
+  </div>
+  <button type="button" class="lec-surface" autofocus></button>
+</dialog>
+
+<dialog class="sheet" id="settings" aria-labelledby="set-h">
+  <form method="dialog">
+    <h2 id="set-h">Reading</h2>
+    <fieldset><legend>Show</legend><div class="opts">
+      <label><input type="checkbox" name="ar" checked> Arabic</label>
+      <label><input type="checkbox" name="tr" checked> Transliteration</label>
+      <label><input type="checkbox" name="tl" checked> Translation</label></div></fieldset>
+    <fieldset><legend>Size</legend><div class="size">
+      <button type="button" class="sz" data-d="-1" aria-label="Smaller text">A−</button><output name="szout" aria-live="polite">100%</output><button type="button" class="sz" data-d="1" aria-label="Larger text">A+</button></div></fieldset>
+    <fieldset><legend>Light</legend><div class="opts">
+      <label><input type="radio" name="light" value="auto"> By the hour</label>
+      <label><input type="radio" name="light" value="dawn"> Dawn</label>
+      <label><input type="radio" name="light" value="day"> Day</label>
+      <label><input type="radio" name="light" value="dusk"> Dusk</label>
+      <label><input type="radio" name="light" value="night"> Night</label></div>
+      <p class="note">The same paper, ink, gold and red, seen under the light of the hour. Night is gold on indigo.</p></fieldset>
+    <fieldset><legend>Optics</legend><div class="opts">
+      <label><input type="radio" name="optics" value="lit"> Material &amp; light</label>
+      <label><input type="radio" name="optics" value="plain"> Plain type</label></div>
+      <p class="note">Either way the words are live text: only the paper, the light and the gilding change.</p></fieldset>
+    <fieldset><legend>Touch</legend><div class="opts"><label><input type="checkbox" name="haptics" checked> Haptics where the device allows</label></div></fieldset>
+    <div class="row"><button type="button" class="anew-all">Begin the Wird anew</button><button value="close">Done</button></div>
+  </form>
+</dialog>
+
+<div class="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<div class="sr" aria-live="polite" id="live"></div>
+<label class="sr" aria-hidden="true" id="hap"><input type="checkbox" switch tabindex="-1"></label>
+
+<script>
+(function () {
+  'use strict';
+  var d = document.documentElement, K = 'lab-lm:v1:', NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  /* ── store: this device's localStorage, or memory if the browser refuses it (said so, once, plainly) ── */
+  var mem = {}, persistent = true, warned = false;
+  try { localStorage.setItem(K + 't', '1'); localStorage.removeItem(K + 't'); } catch (e) { persistent = false; }
+  function get(k) { var v = null; try { v = persistent ? localStorage.getItem(K + k) : mem[k]; } catch (e) { v = mem[k]; } if (v == null) return null; try { return JSON.parse(v); } catch (e) { return null; } }
+  function put(k, o) { var s = JSON.stringify(o); mem[k] = s; if (!persistent) return false;
+    try { localStorage.setItem(K + k, s); return true; } catch (e) { persistent = false; storeNote(); if (!warned) { warned = true; toast('This browser stopped keeping counts; they last while this page is open.'); } return false; } }
+  function storeNote() { $('#c-store').textContent = persistent ? 'Counts and the silence are kept on this device only (nothing leaves it).'
+    : 'This browser is not keeping anything (private browsing or storage blocked): counts last only while this page is open.'; }
+
+  var live = $('#live'), liveT = 0;
+  function say(msg) { clearTimeout(liveT); live.textContent = ''; liveT = setTimeout(function () { live.textContent = msg; }, 60); }
+
+  /* ── prefs ── */
+  var prefs = Object.assign({ light: 'auto', optics: 'lit', scale: 1, layers: { ar: true, tr: true, tl: true }, haptics: true }, get('prefs') || {});
+  if (!prefs.layers || typeof prefs.layers !== 'object') prefs.layers = { ar: true, tr: true, tl: true };
+  function savePrefs() { put('prefs', prefs); }
+
+  /* ── light: where the lamp stands and what it does to the paper; only the fixed sheet of light and the folio's own tiles change ── */
+  var LIGHTS = { dawn: [20, 28], day: [90, 55], dusk: [160, 22], night: [230, 35] }, grainCache = {};
+  function hourLight() { var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, h = new Date().getHours();
+    return dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : 'dusk'; }
+  function grain(name) {
+    if (grainCache[name]) return grainCache[name];
+    var a = LIGHTS[name], night = name === 'night', k = night ? .5 : .72, el = a[1] * Math.PI / 180, base = Math.sin(el);
+    var b = (0.5 - k * base).toFixed(3);
+    /* laid paper by day: fibres lit by the hour's lamp, laid lines every 4 px and chain lines every 120 px; by night parchment mottle */
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>" +
+      "<feTurbulence type='fractalNoise' baseFrequency='" + (night ? '.022 .03' : '.62 .9') + "' numOctaves='" + (night ? 4 : 3) + "' seed='" + (night ? 11 : 4) + "' stitchTiles='stitch'/>" +
+      "<feDiffuseLighting surfaceScale='" + (night ? 1.6 : .9) + "' diffuseConstant='1' lighting-color='#fff'><feDistantLight azimuth='" + (360 - a[0]) + "' elevation='" + a[1] + "'/></feDiffuseLighting>" +
+      "<feComponentTransfer><feFuncR type='linear' slope='" + k + "' intercept='" + b + "'/><feFuncG type='linear' slope='" + k + "' intercept='" + b + "'/><feFuncB type='linear' slope='" + k + "' intercept='" + b + "'/></feComponentTransfer>" +
+      "</filter><rect width='240' height='240' filter='url(#f)'/>" +
+      (night ? '' : "<g fill='#000' fill-opacity='.022'>" + (function () { var s = ''; for (var y = 1; y < 240; y += 4) s += "<rect y='" + y + "' width='240' height='1'/>"; return s; })() + "</g><g fill='#000' fill-opacity='.03'><rect x='59' width='2' height='240'/><rect x='179' width='2' height='240'/></g>") +
+      "</svg>";
+    return (grainCache[name] = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  }
+  var curLight = null;
+  function applyLight() {
+    var name = prefs.light === 'auto' ? hourLight() : prefs.light; if (!LIGHTS[name]) name = 'day';
+    var a = LIGHTS[name], az = a[0] * Math.PI / 180, el = a[1] * Math.PI / 180, dx = Math.cos(az), dy = -Math.sin(az);
+    d.setAttribute('data-light', name);
+    var s = d.style, r = 0.75 + (1 - Math.sin(el)) * 0.6;                                   // a lower lamp throws a longer shadow
+    s.setProperty('--grain', grain(name));
+    s.setProperty('--lamp-x', (50 + dx * 46).toFixed(1) + '%'); s.setProperty('--lamp-y', (50 + dy * 62).toFixed(1) + '%');
+    s.setProperty('--relief-x', (-dx * r).toFixed(2) + 'px'); s.setProperty('--relief-y', (-dy * r).toFixed(2) + 'px');
+    s.setProperty('--relief-c', name === 'night' ? 'rgba(0,0,0,.55)' : 'rgba(60,38,10,.30)');
+    s.setProperty('--sheet-shadow', (-dx * 10).toFixed(1) + 'px ' + (-dy * 10 + 14).toFixed(1) + 'px 42px -20px ' + (name === 'night' ? 'rgba(0,0,0,.7)' : 'rgba(40,24,8,.42)'));
+    var m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', getComputedStyle(d).getPropertyValue('--paper-2').trim() || '#F0E6D1');
+    frames.forEach(function (f) { f.light(dx, dy); });
+    if (curLight !== name) { curLight = name; optNote(); }
+  }
+  function optNote() { $('#c-optics').textContent = prefs.optics === 'lit'
+      ? 'Optics: material & light. Paper, lamp and gilding are drawn around the live text under ' + curLight + ' light; only what is raised (the gold) casts a shadow. The words are never images.'
+      : 'Optics: plain type. The same live text with no paper, light or relief.'; }
+
+  /* ── the jadwal: one drawing for a panel or for the lectern's whole screen ── */
+  var frames = [], gid = 0;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function Frame(host, o) {
+    var I = o.inset || 4.5, id = 'gl' + (++gid);
+    var svg = el('svg', { 'class': 'jadwal', 'aria-hidden': 'true', focusable: 'false' });
+    var defs = el('defs', {}, svg), grad = el('linearGradient', { id: id, gradientUnits: 'objectBoundingBox' }, defs);
+    [[0, 'g0'], [.3, 'g1'], [.55, 'g2'], [1, 'g3']].forEach(function (s) { el('stop', { offset: s[0], 'class': s[1] }, grad); });
+    var outer = el('path', { 'class': 'hair' }, svg), inner = el('path', { 'class': 'hair' }, svg), gesso = el('path', { 'class': 'gesso' }, svg);
+    var sh = el('path', { 'class': 'gild-sh', pathLength: 100 }, svg), gild = el('path', { 'class': 'gild', pathLength: 100 }, svg);
+    var pk = el('g', {}, svg), pricks = [];
+    for (var i = 1; i < 10; i++) pricks.push(el('line', { 'class': 'prick' }, pk));
+    var seal = el('g', { 'class': 'seal' }, svg); el('circle', { r: 3.1 }, seal); el('circle', { r: 5.4 }, seal);
+    svg.style.setProperty('--gild-paint', 'url(#' + id + ')');
+    host.insertBefore(svg, host.firstChild);
+    var W = 0, H = 0, frac = 0;
+    function rp(i) { return 'M' + (W - i) + ' ' + i + 'H' + i + 'V' + (H - i) + 'H' + (W - i) + 'Z'; }
+    function at(f, i) { var w = W - 2 * i, h = H - 2 * i, s = f * 2 * (w + h);           // a point on the band and its outward normal
+      if (s <= w) return [W - i - s, i, 0, -1]; s -= w; if (s <= h) return [i, i + s, -1, 0]; s -= h; if (s <= w) return [i + s, H - i, 0, 1]; s -= w; return [W - i, H - i - s, 1, 0]; }
+    function layout() {
+      W = Math.round(host.clientWidth); H = Math.round(host.clientHeight); if (!W || !H) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      outer.setAttribute('d', rp(.5)); inner.setAttribute('d', rp(I * 2 - .5)); gesso.setAttribute('d', rp(I)); gild.setAttribute('d', rp(I));
+      sh.setAttribute('d', rp(I)); pricks.forEach(function (p, k) { var q = at((k + 1) / 10, I), a = I + 2, b = I + (o.tick || 6);
+        p.setAttribute('x1', (q[0] + q[2] * a).toFixed(1)); p.setAttribute('y1', (q[1] + q[3] * a).toFixed(1)); p.setAttribute('x2', (q[0] + q[2] * b).toFixed(1)); p.setAttribute('y2', (q[1] + q[3] * b).toFixed(1)); });
+      seal.setAttribute('transform', 'translate(' + (W - I) + ' ' + I + ')');
+    }
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(host); else addEventListener('resize', layout);
+    layout();
+    var api = {
+      set: function (n, t) { frac = Math.max(0, Math.min(1, n / t)); var off = (100 - frac * 100).toFixed(3);
+        gild.style.setProperty('--off', frac >= 1 ? 0 : off); sh.style.setProperty('--off', frac >= 1 ? 0 : off);
+        gild.style.strokeDasharray = sh.style.strokeDasharray = frac >= 1 ? 'none' : '';
+        pricks.forEach(function (p, k) { p.classList.toggle('lit', n >= (k + 1) * t / 10); }); },
+      light: function (dx, dy) {
+        grad.setAttribute('x1', (.5 + dx * .5).toFixed(3)); grad.setAttribute('y1', (.5 + dy * .5).toFixed(3));
+        grad.setAttribute('x2', (.5 - dx * .5).toFixed(3)); grad.setAttribute('y2', (.5 - dy * .5).toFixed(3));
+        sh.setAttribute('transform', 'translate(' + (-dx * .9).toFixed(2) + ' ' + (-dy * .9).toFixed(2) + ')'); },
+      layout: layout
+    };
+    frames.push(api); return api;
+  }
+
+  /* ── the Madinah hand, asked before it is shown. Canvas is used only to ask, never to draw the page: every mark must be inked,
+        every dot drawn, and no letter moved by its marks; a browser that fails is given Amiri, and the colophon says why. ── */
+  var FACE = "'KFGQPC Uthmanic Script HAFS'";
+  var PAIRS = [['أستغفر', 'أَسْتَغْفِرُ'], ['ٱلله', 'ٱللَّهَ'], ['ٱلعظيم', 'ٱلْعَظِيمَ'], ['سيدنا', 'سَيِّدِنَا'], ['محمد', 'مُحَمَّدٍ'], ['صل', 'صَلِّ'], ['وسلم', 'وَسَلِّمْ'], ['ٱلنور', 'ٱلنُّورِ']];
+  var DOTS = [['ثثث', 'ببب'], ['شش', 'سس'], ['تتت', 'ٮٮٮ'], ['سَيِّدِنَا', 'سَٮِّدِٮَا']];          // one skeleton, more dots: the first must carry more ink
+  var faceInfo = null;
+  function probe() {
+    var r = { ok: false, sure: true, why: '', m: {} };
+    try {
+      if (!document.fonts || !document.fonts.check('48px ' + FACE, 'ٱللَّهُ')) { r.sure = false; r.why = 'the Madinah font had not arrived'; return r; }
+      var lines = $$('#daily-wird .wird-text .ar').map(function (p) { return p.textContent; });
+      var span = document.createElement('span'); span.setAttribute('aria-hidden', 'true');
+      span.style.cssText = 'position:absolute;left:-99999px;top:0;white-space:nowrap;font:400 48px ' + FACE + ';direction:rtl;letter-spacing:0;word-spacing:0';
+      document.body.appendChild(span);
+      var c = document.createElement('canvas'), S = 420, Hh = 180; c.width = S; c.height = Hh;
+      var x = c.getContext('2d', { willReadFrequently: true });
+      if (!x || !x.getImageData) { span.remove(); r.why = 'this browser cannot be asked (no canvas)'; return r; }
+      x.font = '400 48px ' + FACE; x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
+      var gap = 0;
+      lines.forEach(function (t) { span.textContent = t; var dw = span.getBoundingClientRect().width, cw = x.measureText(t).width; gap = Math.max(gap, Math.abs(dw - cw) / Math.max(1, dw)); });
+      span.remove(); r.m.width = +(gap * 100).toFixed(2);
+      if (gap > 0.02) { r.why = 'the page and the probe set the line ' + r.m.width + '% apart'; return r; }
+      function ink(t) { x.clearRect(0, 0, S, Hh); x.fillText(t, S - 24, 112); var a = x.getImageData(0, 0, S, Hh).data, n = 0, m = new Uint8Array(a.length >> 2);
+        for (var q = 3, j = 0; q < a.length; q += 4, j++) { m[j] = a[q]; if (a[q] > 96) n++; } return { n: n, m: m }; }
+      var minMark = 9, minHold = 1, sum = 0, minDot = 9, worst = '';
+      PAIRS.forEach(function (p) { var A = ink(p[0]), B = ink(p[1]), n = 0, k = 0;
+        for (var j = 0; j < A.m.length; j++) if (A.m[j] > 128) { n++; if (B.m[j] > 64) k++; }
+        var hold = n ? k / n : 0, mark = A.n ? B.n / A.n : 0; sum += hold;
+        if (hold < minHold) minHold = hold; if (mark < minMark) { minMark = mark; worst = p[1]; } });
+      DOTS.forEach(function (p) { var A = ink(p[0]), B = ink(p[1]); var ratio = B.n ? A.n / B.n : 0; if (ratio < minDot) minDot = ratio; });
+      r.m.marks = +((minMark - 1) * 100).toFixed(1); r.m.hold = +(minHold * 100).toFixed(1); r.m.holdMean = +(sum / PAIRS.length * 100).toFixed(1); r.m.dots = +((minDot - 1) * 100).toFixed(1);
+      if (minMark < 1.03) { r.why = 'its vowel marks are not drawn (' + worst + ': +' + r.m.marks + '% ink)'; return r; }
+      if (minDot < 1.04) { r.why = 'its letter dots are not drawn (+' + r.m.dots + '% ink)'; return r; }
+      if (minHold < 0.7 || sum / PAIRS.length < 0.9) { r.why = 'its marks move the letters (' + r.m.hold + '% held)'; return r; }
+      r.ok = true; return r;
+    } catch (e) { r.why = 'the probe failed (' + (e && e.message) + ')'; return r; }
+  }
+  function setFace(face, info) {
+    faceInfo = info; d.setAttribute('data-face', face); var m = info && info.m, el = $('#c-face');
+    if (face === 'madinah') el.textContent = 'Arabic: set in the Madinah hand (KFGQPC Uthmanic Script HAFS, the font file unchanged), because this browser drew every mark and dot of it in place' +
+      (m && m.marks != null ? ' (marks +' + m.marks + '% ink, dots +' + m.dots + '%, letters held ' + m.hold + '%).' : '.');
+    else el.textContent = 'Arabic: set in Amiri. The Madinah hand is withheld in this browser because ' + ((info && info.why) || 'it could not be confirmed') + '. The words are the same either way.';
+    frames.forEach(function (f) { f.layout(); });
+  }
+  function settleFace(face, info) { if (!placeOn) { setFace(face, info); requestAnimationFrame(placeStart); } else keepPlace(function () { setFace(face, info); }); }
+  function runProbe() {
+    var start = d.getAttribute('data-face'), settled = start !== 'probe', timer = 0;
+    if (!settled) timer = setTimeout(function () { if (d.getAttribute('data-face') === 'probe') { settled = true; settleFace('amiri', { why: 'the Madinah font was slow to arrive (it will be asked again next time)' }); } }, 2600);
+    var ask = function () {
+      var r = probe(); clearTimeout(timer);
+      if (r.sure) put('face', { ua: navigator.userAgent, v: 1, face: r.ok ? 'madinah' : 'amiri', why: r.why, m: r.m, at: Date.now() });
+      var face = r.ok ? 'madinah' : 'amiri';
+      if (!settled || d.getAttribute('data-face') === 'probe') { settled = true; settleFace(face, r); }
+      else if (d.getAttribute('data-face') === face) settleFace(face, r);
+      else if (r.sure && !r.ok) settleFace('amiri', r);                                   // a cached yes that is now a no is undone at once
+      d.setAttribute('data-probe', JSON.stringify({ ok: r.ok, sure: r.sure, why: r.why, m: r.m }));
+      if (!placeOn) requestAnimationFrame(placeStart);
+    };
+    if (!document.fonts || !document.fonts.load) { clearTimeout(timer); settleFace('amiri', { why: 'it cannot report its fonts' }); return; }
+    document.fonts.load('48px ' + FACE, 'ٱللَّهُ').then(ask, ask);
+  }
+
+  /* ── counting ── */
+  /* the source's own buttons carry the key and the target; the count is read from them, never typed here */
+  var NAMES = { istighfar: 'Istighfār', tahlil: 'Tahlīl', salawat: 'Ṣalawāt' };
+  var list = $$('#daily-wird .wird-entry').map(function (li, i) {
+    var btn = $('.tashbih-wird', li), key = btn.getAttribute('data-key'), target = parseInt(btn.getAttribute('data-target'), 10);
+    if (!key || !(target > 0) || String(target) !== btn.getAttribute('data-target')) throw new Error('source counter unreadable');
+    var name = NAMES[key] || key;
+    btn.innerHTML = '<span class="n">0</span><span class="of"><b>Count</b>of ' + target + '</span>';
+    var aux = document.createElement('div'); aux.className = 'aux';
+    aux.innerHTML = '<button type="button" class="undo">Undo</button><span class="dot" aria-hidden="true">·</span><button type="button" class="reset">Reset</button>' +
+      '<span class="dot" aria-hidden="true">·</span><button type="button" class="open">Lectern</button><span class="since"></span>';
+    li.parentNode.insertBefore(aux, li.nextSibling);
+    var x = { li: li, i: i, key: key, name: name, target: target, btn: btn, num: $('.n', btn), undo: $('.undo', aux), reset: $('.reset', aux), open: $('.open', aux), since: $('.since', aux), words: $('.wird-text', li) };
+    x.undo.setAttribute('aria-label', 'Undo one ' + name); x.reset.setAttribute('aria-label', 'Reset ' + name); x.open.setAttribute('aria-label', 'Lectern: ' + name + ' full screen');
+    x.frame = Frame(li, { inset: 4.5 });
+    return x;
+  });
+  var byKey = {}; list.forEach(function (x) { byKey[x.key] = x; });
+  function clean(o) { var r = {}; list.forEach(function (x) { var c = o && o[x.key], n = c && typeof c.n === 'number' && isFinite(c.n) ? Math.max(0, Math.min(x.target, Math.floor(c.n))) : 0;
+    r[x.key] = { n: n, t0: n && c && c.t0 ? +c.t0 : null, t: c && c.t ? +c.t : null }; }); return r; }
+  var counts = clean(get('counts'));
+  function hhmm(t) { var z = new Date(t); return z.getHours() + ':' + ('0' + z.getMinutes()).slice(-2); }
+  function setN(x, n) { n = Math.max(0, Math.min(x.target, n)); var c = counts[x.key]; if (c.n === n) return false;
+    c.n = n; c.t = Date.now(); if (!n) c.t0 = null; else if (!c.t0) c.t0 = c.t; put('counts', counts); render(x); return true; }
+  function render(x) {
+    var n = counts[x.key].n, t = x.target, done = n >= t, c = counts[x.key];
+    x.num.textContent = n; x.li.classList.toggle('done', done);
+    x.btn.setAttribute('aria-label', 'Count ' + x.name + ', ' + n + ' of ' + t + (done ? ', complete' : ''));
+    x.frame.set(n, t); x.undo.disabled = !n; x.reset.disabled = !n;
+    x.since.textContent = c.t0 && n ? '· begun ' + hhmm(c.t0) : '';
+    if (x.rail) { x.rail.style.setProperty('--f', (n / t).toFixed(4)); x.railN.textContent = n; x.rail.classList.toggle('done', done);
+      x.rail.setAttribute('aria-label', x.name + ', ' + n + ' of ' + t + (done ? ', complete' : '') + '. Go to it.'); }
+    if (lec.x === x) lecRender();
+    anewCheck();
+  }
+  function inc(x) {
+    var c = counts[x.key];
+    if (c.n >= x.target) { haptic('done'); say(x.name + ' is complete: ' + x.target + ' of ' + x.target + '. Undo or Reset to change it.'); return; }
+    setN(x, c.n + 1); var n = c.n;
+    haptic(n === x.target ? 'complete' : n % 10 === 0 ? 'decade' : 'tap');
+    if (n === x.target) { var nx = list[x.i + 1]; say(x.name + ' complete, ' + n + ' of ' + n + '. ' + (nx ? 'Next: ' + nx.name + '.' : 'All three are complete. Next: the silence.')); }
+    else if (n % 25 === 0) say(x.name + ' ' + n + ' of ' + x.target + '.');
+  }
+  function undo(x) { if (setN(x, counts[x.key].n - 1)) say(x.name + ' ' + counts[x.key].n + ' of ' + x.target + '.'); }
+  function reset(x) { var prev = JSON.parse(JSON.stringify(counts[x.key])); if (!prev.n) return;
+    setN(x, 0); toast(x.name + ' reset from ' + prev.n + '.', function () { counts[x.key] = prev; put('counts', counts); render(x); say(x.name + ' restored to ' + prev.n + '.'); }); }
+  function anewAll() { var snap = JSON.parse(JSON.stringify(counts)); if (!list.some(function (x) { return snap[x.key].n; })) { toast('All three are already at zero.'); return; }
+    list.forEach(function (x) { counts[x.key] = { n: 0, t0: null, t: Date.now() }; }); put('counts', counts); list.forEach(render);
+    toast('The Wird begins anew.', function () { counts = snap; put('counts', counts); list.forEach(render); say('Counts restored.'); }); }
+  function anewCheck() { var last = 0, any = false; list.forEach(function (x) { var c = counts[x.key]; if (c.n) { any = true; last = Math.max(last, c.t || 0); } });
+    $('.dock .anew').hidden = !(any && Date.now() - last > 3 * 3600e3); }
+
+  /* a count is a tap, not a scroll, a swipe, a long rest of the thumb or a palm: such a gesture is let go (keyboard always counts) */
+  function guard(btn, fire) {
+    var g = null;
+    btn.addEventListener('pointerdown', function (e) { if (g && g.on) { g.multi = true; return; } g = { x: e.clientX, y: e.clientY, t: e.timeStamp, on: true, bad: false, multi: false }; btn.classList.add('pressed'); });
+    btn.addEventListener('pointermove', function (e) { if (g && g.on && Math.abs(e.clientX - g.x) + Math.abs(e.clientY - g.y) > 22) { g.bad = true; btn.classList.remove('pressed'); } });
+    btn.addEventListener('pointerup', function (e) { if (g) { g.on = false; if (e.timeStamp - g.t > 1500 || g.multi) g.bad = true; } btn.classList.remove('pressed'); });
+    btn.addEventListener('pointercancel', function () { if (g) { g.bad = true; g.on = false; } btn.classList.remove('pressed'); });
+    btn.addEventListener('pointerleave', function () { btn.classList.remove('pressed'); });
+    btn.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.repeat) e.preventDefault(); });
+    btn.addEventListener('click', function (e) { var q = g; g = null; if (e.detail !== 0 && q && q.bad) return; fire(); });
+  }
+
+  /* ── haptics: Vibration API where it exists; on iPhone the system switch's own tick; nothing otherwise ── */
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)), hap = $('#hap');
+  function haptic(kind) {
+    if (!prefs.haptics) return;
+    var pat = kind === 'complete' ? [18, 70, 18] : kind === 'decade' ? 16 : kind === 'done' ? [6, 50, 6] : 9;
+    try { if (navigator.vibrate) { navigator.vibrate(pat); return; } } catch (e) {}
+    if (IOS) { try { hap.click(); if (typeof pat !== 'number') setTimeout(function () { hap.click(); }, 90); } catch (e) {} }
+  }
+
+  /* ── screen kept awake while counting at the lectern or sitting in silence ── */
+  var wl = null, wantWake = false;
+  function wake(on) { wantWake = on;
+    if (on && !wl && 'wakeLock' in navigator && document.visibilityState === 'visible')
+      navigator.wakeLock.request('screen').then(function (s) { wl = s; s.addEventListener('release', function () { wl = null; }); if (!wantWake) s.release().catch(function () {}); }).catch(function () {});
+    if (!on && wl) { wl.release().catch(function () {}); wl = null; } }
+  function wakeSync() { wake(!!(lec.open || sil.running)); }
+
+  /* ── toast with undo ── */
+  var tEl = $('.toast'), tT = 0, tUndo = null;
+  function toast(msg, fn) { $('span', tEl).textContent = msg; tUndo = fn || null; $('button', tEl).hidden = !fn; tEl.hidden = false; clearTimeout(tT); tT = setTimeout(hideToast, 7000); }
+  function hideToast() { tEl.hidden = true; tUndo = null; }
+  $('button', tEl).addEventListener('click', function () { var f = tUndo; hideToast(); if (f) f(); });
+
+  /* ── the lectern ── */
+  var lec = { dlg: $('#lectern'), open: false, x: null }, lecFrame = Frame($('.lec-frame-host', lec.dlg), { inset: 6, tick: 9 });
+  var lSurface = $('.lec-surface', lec.dlg), lWords = $('.lec-words', lec.dlg), lN = $('.lec-n', lec.dlg), lOf = $('.lec-of', lec.dlg),
+      lStep = $('.lec-step', lec.dlg), lNext = $('.lec-next', lec.dlg), lUndo = $('.lec-undo', lec.dlg);
+  function lecShow(x) {
+    lec.x = x; lWords.textContent = '';
+    $$('p', x.words).forEach(function (p) { lWords.appendChild(p.cloneNode(true)); });
+    lStep.textContent = (x.i + 1) + ' of ' + list.length + ' · ' + x.name; lecRender();
+  }
+  function lecRender() {
+    var x = lec.x; if (!x) return; var n = counts[x.key].n, t = x.target, done = n >= t, nx = list[x.i + 1];
+    lN.textContent = n; lOf.textContent = 'of ' + t; lec.dlg.classList.toggle('done', done); lecFrame.set(n, t); lUndo.disabled = !n;
+    lSurface.setAttribute('aria-label', 'Count ' + x.name + ', ' + n + ' of ' + t + (done ? ', complete' : '') + '. Tap anywhere.');
+    lNext.hidden = !done; lNext.textContent = nx ? 'Continue · ' + nx.name : 'Begin the silence';
+  }
+  function lecOpen(x) { lecShow(x); if (!lec.dlg.open) { lec.dlg.showModal(); } lec.open = true; lSurface.focus(); lecFrame.layout(); wakeSync(); }
+  /* closing returns the hand to the same dhikr's counter, synchronously (not on the dialog's later close event) */
+  function lecAfter() { if (!lec.open) return; var x = lec.x; lec.open = false; wakeSync(); if (x) { x.btn.focus({ preventScroll: true }); x.li.scrollIntoView({ block: 'nearest' }); } }
+  function lecClose() { if (lec.dlg.open) lec.dlg.close(); lecAfter(); }
+  lec.dlg.addEventListener('cancel', function (e) { e.preventDefault(); lecClose(); });
+  lec.dlg.addEventListener('close', lecAfter);
+  guard(lSurface, function () { if (lec.x) inc(lec.x); });
+  lUndo.addEventListener('click', function () { if (lec.x) undo(lec.x); lSurface.focus(); });
+  $('.lec-close', lec.dlg).addEventListener('click', lecClose);
+  lNext.addEventListener('click', function () { var nx = list[lec.x.i + 1]; if (nx) { lecShow(nx); lSurface.focus(); } else { lecClose(); toSilence(true); } });
+  lec.dlg.addEventListener('keydown', function (e) {
+    if ((e.key === 'Backspace' || e.key === 'u' || e.key === 'U') && lec.x) { e.preventDefault(); undo(lec.x); }
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && lec.x && !lNext.hidden) { e.preventDefault(); lNext.click(); }
+  });
+
+  /* ── the dock's rail: three gilt threads, one per dhikr ── */
+  var rail = $('.rail');
+  list.forEach(function (x) {
+    var a = document.createElement('a'); a.href = '#daily-wird';
+    a.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span></span><span class="rn">0</span></span>';
+    $('.lbl span', a).textContent = x.name; rail.appendChild(a); x.rail = a; x.railN = $('.rn', a);
+    a.addEventListener('click', function (e) { e.preventDefault(); x.li.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' }); x.btn.focus({ preventScroll: true }); });
+  });
+  var silA = document.createElement('a'); silA.href = '#muraqabah'; silA.className = 'sil';
+  silA.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span>Silence</span><span class="rn"></span></span>'; rail.appendChild(silA);
+  silA.addEventListener('click', function (e) { e.preventDefault(); toSilence(false); });
+
+  list.forEach(function (x) {
+    guard(x.btn, function () { inc(x); });
+    x.undo.addEventListener('click', function () { undo(x); });
+    x.reset.addEventListener('click', function () { reset(x); });
+    x.open.addEventListener('click', function () { lecOpen(x); });
+    render(x);
+  });
+  $('.dock .anew').addEventListener('click', anewAll);
+  addEventListener('storage', function (e) { if (e.key === K + 'counts') { counts = clean(get('counts')); list.forEach(render); }
+    if (e.key === K + 'silence') silLoad(); });
+
+  /* ── murāqabah: three minutes by the clock (a sleeping screen cannot stretch them); the lamp is lowered, nothing ticks;
+        no bell; at the end the light returns and the button says so. A reload or a locked phone resumes it where it stands. ── */
+  /* the length of the silence is read from the source's own clock face (3:00), not typed here */
+  var sec = $('#daily-wird .muraqabah'), sBtn = $('#muraq-btn'), sState = $('#muraq-time'), IDLE = sState.textContent.trim(),
+      mt = /^(\d+):([0-5]\d)$/.exec(IDLE), SPAN = mt ? (+mt[1] * 60 + +mt[2]) * 1000 : 0;
+  sec.id = 'muraqabah'; sState.setAttribute('role', 'status'); sBtn.setAttribute('aria-describedby', 'muraq-time');
+  var wrap = document.createElement('span'); wrap.className = 'm-wrap'; sBtn.parentNode.insertBefore(wrap, sBtn); wrap.appendChild(sBtn);
+  wrap.insertAdjacentHTML('beforeend', '<svg class="m-ring" aria-hidden="true" focusable="false"><path class="track"/><path class="hand" pathLength="100"/></svg>');
+  var sSvg = $('.m-ring', wrap), sRing = $('.m-ring .hand', wrap);
+  function ringLayout() { var W = sBtn.offsetWidth + 22, H = sBtn.offsetHeight + 22; if (!W || !H) return; var r = H / 2 - 1.5, m = W / 2;
+    sSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var dd = 'M' + m + ' 1.5H' + (W - 1.5 - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (W - 1.5 - r) + ' ' + (H - 1.5) + 'H' + (1.5 + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (1.5 + r) + ' 1.5Z';
+    $('.track', sSvg).setAttribute('d', dd); sRing.setAttribute('d', dd); }
+  if (window.ResizeObserver) new ResizeObserver(ringLayout).observe(sBtn); ringLayout();
+  if (!SPAN) { sBtn.disabled = true; sState.textContent = 'The length of the silence could not be read from the source, so it is not offered.'; }
+  function silRail(f, label) { silA.style.setProperty('--f', f.toFixed(4)); silA.setAttribute('aria-label', label); silA.classList.toggle('done', f >= 1); }
+  var sil = { running: false, rec: null, iv: 0, back: 0 };
+  function silStart() { var now = Date.now(); sil.rec = { start: now, end: now + SPAN }; put('silence', sil.rec); silEnter(false); say('Silence begun. It ends at ' + hhmm(sil.rec.end) + '.'); }
+  function silEnter(resumed) {
+    sil.running = true; clearTimeout(sil.back);
+    if (resumed) { d.classList.add('no-fade'); requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove('no-fade'); }); }); }
+    d.classList.add('in-silence'); sBtn.textContent = 'End silence'; sBtn.classList.remove('complete');
+    sState.textContent = (resumed ? 'Silence resumed · ' : 'Silence · ') + 'until ' + hhmm(sil.rec.end);
+    wakeSync(); clearInterval(sil.iv); sil.iv = setInterval(silTick, 1000); silTick();
+  }
+  function silTick() { if (!sil.running) return; var left = sil.rec.end - Date.now();
+    var f = Math.max(0, Math.min(1, left / SPAN)); sRing.style.setProperty('--off', (f * 100).toFixed(2));
+    silRail(1 - f, 'Silence, in progress until ' + hhmm(sil.rec.end) + '. Go to it.');
+    if (left <= 0) silFinish(true); }
+  function silFinish(natural, away) {
+    clearInterval(sil.iv); sil.running = false; d.classList.remove('in-silence'); wakeSync();
+    silRail(natural ? 1 : 0, natural ? 'Silence, complete. Go to it.' : 'Silence, three minutes. Go to it.');
+    if (natural) {
+      sil.rec.done = true; put('silence', sil.rec); sBtn.textContent = 'Complete'; sBtn.classList.add('complete');
+      sState.textContent = (away ? 'The silence was completed while you were away · ' : 'Silence complete · ') + hhmm(sil.rec.end);
+      if (!away) { haptic('complete'); say('The three minutes of silence are complete.'); }
+      sil.back = setTimeout(function () { if (!sil.running) { sBtn.textContent = 'Begin Silence'; sBtn.classList.remove('complete'); } }, 10000);
+    } else { sil.rec = null; put('silence', null); sBtn.textContent = 'Begin Silence'; sBtn.classList.remove('complete'); sState.textContent = IDLE; say('Silence ended early.'); }
+  }
+  function silLoad() {
+    var r = get('silence'); if (!r || !(r.end > 0) || !(r.end - r.start === SPAN)) { if (sil.running) silFinish(false); sil.rec = null; return; }
+    sil.rec = r;
+    if (r.done) { if (Date.now() - r.end < 6 * 3600e3 && !sil.running) sState.textContent = 'Last silence complete · ' + hhmm(r.end); return; }
+    if (Date.now() < r.end) { if (!sil.running) silEnter(true); } else silFinish(true, true);
+  }
+  sBtn.addEventListener('click', function () { if (sil.running) silFinish(false); else silStart(); });
+  function toSilence(start) { sec.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' }); sBtn.focus({ preventScroll: true }); if (start && !sil.running) silStart(); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { wakeSync(); silTick(); if (prefs.light === 'auto') applyLight(); } });
+
+  /* ── the reader's place: kept by what is being read (the heading, a dhikr, the silence) and how far into it, not by pixels,
+        so it survives a relaunch, a new size, another face or hidden layers. A link or hash wins over the kept place. ── */
+  function anchors() { return $$('#daily-wird .section-head, #daily-wird .wird-entry, #daily-wird .muraqabah'); }
+  function keyOf(e) { return e.getAttribute('data-id') || (e.classList.contains('section-head') ? 'heading' : 'silence'); }
+  function capture() { var y = innerHeight * .25, all = anchors(), best = all[0], r = best.getBoundingClientRect();
+    all.forEach(function (e) { var q = e.getBoundingClientRect(); if (q.top <= y) { best = e; r = q; } });
+    return { key: keyOf(best), f: +Math.max(0, Math.min(1, (y - r.top) / Math.max(1, r.height))).toFixed(4) }; }
+  function restore(a) { if (!a) return; var e = anchors().filter(function (x) { return keyOf(x) === a.key; })[0]; if (!e) return;
+    var r = e.getBoundingClientRect(); window.scrollBy(0, Math.round(r.top + r.height * a.f - innerHeight * .25)); }
+  var place = get('place'), placeT = 0, placeOn = false;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function placeStart() { if (placeOn) return; placeOn = true; if (!location.hash && place && place.key) restore(place);
+    addEventListener('scroll', function () { clearTimeout(placeT); placeT = setTimeout(function () { if (!lec.open) put('place', capture()); }, 220); }, { passive: true }); }
+  function keepPlace(fn) { var a = capture(); fn(); restore(a); put('place', capture()); }
+
+  /* ── settings ── */
+  var dlg = $('#settings'), form = $('form', dlg);
+  function syncForm() {
+    form.ar.checked = prefs.layers.ar !== false; form.tr.checked = prefs.layers.tr !== false; form.tl.checked = prefs.layers.tl !== false;
+    $$('input[name=light]', form).forEach(function (i) { i.checked = i.value === prefs.light; });
+    $$('input[name=optics]', form).forEach(function (i) { i.checked = i.value === prefs.optics; });
+    form.haptics.checked = !!prefs.haptics; form.szout.value = Math.round(prefs.scale * 100) + '%';
+    var on = ['ar', 'tr', 'tl'].filter(function (k) { return form[k].checked; }); ['ar', 'tr', 'tl'].forEach(function (k) { form[k].disabled = on.length === 1 && form[k].checked; });
+  }
+  function applyPrefs() {
+    var on = ['ar', 'tr', 'tl'].filter(function (k) { return prefs.layers[k] !== false; }); d.setAttribute('data-layers', (on.length ? on : ['ar', 'tr', 'tl']).join(' '));
+    d.style.setProperty('--scale', prefs.scale); d.setAttribute('data-optics', prefs.optics === 'plain' ? 'plain' : 'lit'); applyLight(); optNote();
+  }
+  form.addEventListener('change', function (e) { var t = e.target;
+    if (/^(ar|tr|tl)$/.test(t.name)) prefs.layers[t.name] = t.checked;
+    else if (t.name === 'light') prefs.light = t.value; else if (t.name === 'optics') prefs.optics = t.value; else if (t.name === 'haptics') prefs.haptics = t.checked;
+    savePrefs(); keepPlace(applyPrefs); syncForm(); });
+  $$('.sz', form).forEach(function (b) { b.addEventListener('click', function () {
+    prefs.scale = Math.max(0.85, Math.min(1.6, Math.round((prefs.scale + (+b.dataset.d) * 0.075) * 1000) / 1000)); savePrefs(); keepPlace(applyPrefs); syncForm(); }); });
+  $('.anew-all', form).addEventListener('click', function () { dlg.close(); anewAll(); });
+  $('.dock .set').addEventListener('click', function () { syncForm(); dlg.showModal(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* ── begin ── */
+  silRail(0, 'Silence, three minutes. Go to it.'); storeNote(); applyPrefs(); silLoad(); runProbe(); anewCheck();
+  setInterval(function () { if (prefs.light === 'auto') applyLight(); anewCheck(); }, 300000);
+  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { if (prefs.light === 'auto') applyLight(); }); }
+  window.__lm = { counts: function () { return JSON.parse(JSON.stringify(counts)); }, face: function () { return faceInfo; }, silence: function () { return sil.rec && JSON.parse(JSON.stringify(sil.rec)); }, SPAN: SPAN };
+})();
+</script>
+</body>
+</html>

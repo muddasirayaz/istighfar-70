@@ -1,0 +1,50 @@
+{
+ "dawn": {
+  "paper": "#EAE3D3",
+  "paper2": "#E1D7C3",
+  "ink": "#221A12",
+  "inkSoft": "#483C2E",
+  "gold": "#916E2E",
+  "goldHi": "#E4CC86",
+  "red": "#A5311F",
+  "rule": "#2A2017",
+  "az": 20,
+  "el": 28
+ },
+ "day": {
+  "paper": "#F0E6D1",
+  "paper2": "#E7DAC1",
+  "ink": "#231A12",
+  "inkSoft": "#4A3D2D",
+  "gold": "#95702D",
+  "goldHi": "#EACF85",
+  "red": "#A9321F",
+  "rule": "#2B2117",
+  "az": 90,
+  "el": 55
+ },
+ "dusk": {
+  "paper": "#F9E1C3",
+  "paper2": "#F0D5B4",
+  "ink": "#251910",
+  "inkSoft": "#4E3B2A",
+  "gold": "#9A6D2A",
+  "goldHi": "#F3CB7B",
+  "red": "#AF311C",
+  "rule": "#2D2014",
+  "az": 160,
+  "el": 22
+ },
+ "night": {
+  "paper": "#141826",
+  "paper2": "#0F121E",
+  "ink": "#EFC377",
+  "inkSoft": "#CFB58D",
+  "gold": "#D5A24D",
+  "goldHi": "#FFD98E",
+  "red": "#E66E55",
+  "rule": "#EFC377",
+  "az": 230,
+  "el": 35
+ }
+}

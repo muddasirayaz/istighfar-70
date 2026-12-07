@@ -1,0 +1,33 @@
+--- /home/claude/awraad-relay/lab/judge/run.py	2026-12-07 14:37:09.679399061 -0500
++++ run.py	2026-12-07 14:40:35.488041839 -0500
+@@ -160,6 +160,10 @@
+             page.locator("#muraq-btn").click();page.locator("#muraq-btn").click();require(page.locator("#muraq-time").inner_text()=="3:00")
+             page.locator('[data-mode="practice"]').click()
+         check("timer_completion_cancel_and_mode_switch",timer)
++    elif adapter in ADAPTERS:
++        # separately implemented adapters (lab/judge/adapters/<name>.py); same check/require/screenshot contract as above
++        ADAPTERS[adapter](page=page,context=context,check=check,require=require,overflow=overflow,screenshot=screenshot,
++                          url=cand_url+"/"+candidate_path,out=out,engine=engine,viewport=(w,h),checks=checks)
+     else:
+         checks.append({"name":"candidate_interaction_adapter","pass":False,"detail":"No adapter; cannot certify counters, timers or resume"})
+     def dark():
+@@ -182,10 +186,18 @@
+     context.close()
+     return {"engine":engine,"browser_version":browser.version,"viewport":[w,h],"checks":checks,"baseline_errors":baseline_errors,"baseline_http":baseline_http,"baseline_outside":baseline_outside,"lab_performance_observation":metrics}
+ 
++def _load_adapters():
++    import importlib.util
++    found={}
++    for f in sorted((pathlib.Path(__file__).parent/"adapters").glob("*.py")):
++        spec=importlib.util.spec_from_file_location("adapter_"+f.stem,f);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
++        if hasattr(m,"run"):found[f.stem]=m.run
++    return found
++ADAPTERS=_load_adapters()
+ def main():
+     global candidate_path
+     p=argparse.ArgumentParser();p.add_argument("--baseline",type=pathlib.Path,required=True);p.add_argument("--candidate",type=pathlib.Path,required=True)
+-    p.add_argument("--path",default="weekly-awraad/lab-instrument.html");p.add_argument("--adapter",choices=["instrument","none"],default="instrument")
++    p.add_argument("--path",default="weekly-awraad/lab-instrument.html");p.add_argument("--adapter",choices=["instrument","none"]+sorted(ADAPTERS),default="instrument")
+     p.add_argument("--out",type=pathlib.Path,required=True);p.add_argument("--browser",choices=["chromium","firefox","webkit","all"],default="all")
+     p.add_argument("--static-only",action="store_true");p.add_argument("--axe",type=pathlib.Path);p.add_argument("--chromium-executable")
+     args=p.parse_args();candidate_path=args.path;args.out.mkdir(parents=True,exist_ok=True)
