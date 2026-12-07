@@ -520,13 +520,13 @@ body::before {
   display: flex; align-items: center; justify-content: center;
 }
 .veil.lifted {
-  animation: veil-iris 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: veil-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   pointer-events: none;
+  will-change: opacity;
 }
-@keyframes veil-iris {
-  0% { clip-path: circle(150% at 50% 50%); opacity: 1; }
-  60% { clip-path: circle(20% at 50% 50%); opacity: 0.5; }
-  100% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+@keyframes veil-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 .veil-mark {
   width: 48px; height: 48px; color: var(--gold);
@@ -1998,7 +1998,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   <p class="tariqah">Shādhilī · Rifāʿī · Qādirī</p>
   <h1 class="main-title">Weekly Awraad</h1>
   <p class="main-subtitle" lang="ar" dir="rtl">الْأَوْرَادُ الْأُسْبُوعِيَّةُ<span class="zw-pre" aria-hidden="true"><svg viewBox="0 -2136 10782 3072" style="width:6.054em"><use href="#zt105" x="150" y="-1240"/><use href="#zt313" x="0"/><use href="#zt287" x="812" y="-875"/><use href="#zt382" x="772"/><use href="#zt106" x="1430" y="60"/><use href="#zt557" x="1355"/><use href="#zt378" x="2305"/><use href="#zt105" x="3083" y="-890"/><use href="#zt312" x="3058"/><use href="#zt251" x="3926" y="-950"/><use href="#zt334" x="3641"/><use href="#zt105" x="4541" y="-1840"/><use href="#zt251" x="5276" y="-1575"/><use href="#zt385" x="4541"/><use href="#zt65" x="5749"/><use href="#zt105" x="6634" y="-1040"/><use href="#zt73" x="6559"/><use href="#zt65" x="7314"/><use href="#zt104" x="7764" y="-850"/><use href="#zt75" x="7614"/><use href="#zt251" x="8599" y="-900"/><use href="#zt98" x="8414"/><use href="#zt104" x="9214" y="-1850"/><use href="#zt251" x="9949" y="-1575"/><use href="#zt385" x="9214"/><use href="#zt65" x="10422"/></svg></span></p>
-</header><script>(function () { var v = document.getElementById("veil"); if (!v) return; function lift() { if (!v.isConnected || v.classList.contains("lifted")) return; v.classList.add("lifted"); setTimeout(function () { if (v.parentNode) v.remove(); }, 1800); } var f = ["300 2em \"Cormorant Garamond\"", "400 1em \"Source Sans 3\"", "400 2em \"KFGQPC Uthmanic Script HAFS\""]; var ready = document.fonts && document.fonts.load ? Promise.all(f.map(function (x) { return document.fonts.load(x).catch(function () {}); })) : Promise.resolve(); Promise.race([ready, new Promise(function (r) { setTimeout(r, Math.max(0, 1600 - performance.now())); })]).then(lift); })();</script>
+</header><script>(function () { var v = document.getElementById("veil"); if (!v) return; function lift() { if (!v.isConnected || v.classList.contains("lifted")) return; v.classList.add("lifted"); setTimeout(function () { if (v.parentNode) v.remove(); }, 1200); } var f = ["300 2em \"Cormorant Garamond\"", "400 1em \"Source Sans 3\"", "400 2em \"KFGQPC Uthmanic Script HAFS\""]; var ready = document.fonts && document.fonts.load ? Promise.all(f.map(function (x) { return document.fonts.load(x).catch(function () {}); })) : Promise.resolve(); Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(lift); })();</script>
 
 <!-- Table of contents -->
 <nav class="toc" aria-label="Contents">
@@ -5228,7 +5228,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     // the table comes compressed (qr/glyphs.bin, gzip) and is opened here, whatever the server does with its encoding; a browser
     // without DecompressionStream, or a server that has already opened it, takes the plain copy
     var plain = function () { return fetch('qr/glyphs.json').then(function (r) { return r.ok ? r.json() : null; }); };
-    (false ? fetch('qr/glyphs.bin').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); }).catch(plain) : plain()).then(function (Q) {
+    (window.DecompressionStream ? fetch('qr/glyphs.bin').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); }).catch(plain) : plain()).then(function (Q) {
       if (!Q || Q.v !== 2 || HAND_STARTED) throw new Error('no table');
       HAND_Q = Q; handQInstall();
       var why0 = handWhy;                                                            // the probe's own face and words, now through the outlines
