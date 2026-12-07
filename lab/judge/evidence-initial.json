@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-07",
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "originalCandidate": "4abb1fb7a3914b54bac3a2919c7d98eaef0e27c6",
+  "revisedCandidate": "bf3dec2105ff4567a030a456633f10c3433488e5",
+  "verified": {
+    "originalSourceExact": true,
+    "originalBlobPreserved": true,
+    "threeTargets": [
+      100,
+      100,
+      100
+    ],
+    "languageBlocks": {
+      "ar": 3,
+      "translit": 3,
+      "transl": 3
+    },
+    "timerConfigured180Seconds": true,
+    "revisedSourceExact": true,
+    "revisedReadbackExact": true
+  },
+  "falsified": [
+    "No explicit semantic position persistence in initial candidate",
+    "Timer hidden by understanding mode in initial candidate"
+  ],
+  "patch": "Position anchor, restore on reopen and reflow, keep timer reachable; cap uses aria-disabled to preserve focus. Runtime unverified.",
+  "status": "static_inspection_only",
+  "limitations": [
+    "Browser execution pending",
+    "No independent visual evaluation"
+  ]
+}
