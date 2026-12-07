@@ -3786,7 +3786,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       ringWrap.appendChild(svg);
 
       var label = document.createElement('div');
-      label.className = 'tashbih-ring-label';
+      label.className = 'tashbih-ring-label'; label.setAttribute('role', 'status'); label.setAttribute('aria-live', 'polite');
       label.textContent = c;
       ringWrap.appendChild(label);
 
