@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "coordinator": "ChatGPT",
+  "tasks": [
+    {
+      "id": "C01",
+      "owner": "Claude",
+      "branch": "lab/living-manuscript",
+      "state": "ready",
+      "goal": "Material/optical challenger: independently build a working daily specimen; no dependence on GPU/canvas for text; compare native typesetting vs optical overlay."
+    },
+    {
+      "id": "G01",
+      "owner": "Gemini",
+      "branch": "lab/digital-sanctuary",
+      "state": "ready",
+      "goal": "Architectural challenger: build spatial threshold and calm reading layout, mobile-first and desktop art direction; no decorative dependence; use exact same specimen."
+    },
+    {
+      "id": "O01",
+      "owner": "ChatGPT",
+      "branch": "lab/typographic-instrument",
+      "state": "committed_unverified_runtime",
+      "commit": "4abb1fb7a3914b54bac3a2919c7d98eaef0e27c6",
+      "goal": "Native typography-first devotional instrument"
+    },
+    {
+      "id": "T01",
+      "owner": "unassigned",
+      "branch": "lab/temporal-architecture",
+      "state": "queued",
+      "goal": "Time-centered challenger; compare ritual navigation without gamification."
+    },
+    {
+      "id": "V01",
+      "owner": "independent reviewer",
+      "state": "queued",
+      "depends": [
+        "C01",
+        "G01",
+        "O01"
+      ],
+      "goal": "Run blind comparison of functional prototypes against baseline; run platform gates."
+    },
+    {
+      "id": "S01",
+      "owner": "coordinator",
+      "branch": "lab/synthesis",
+      "state": "blocked",
+      "depends": [
+        "V01"
+      ],
+      "goal": "Integrate only compatible, verified improvements."
+    }
+  ]
+}

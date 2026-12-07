@@ -1,0 +1,2 @@
+# Failures and open risks
+No comparative experiments have been falsified yet. Known risk: main is unprotected. No preview publishing configured. No runtime tests executed on the instrument. Do not call branches full products. No independent judge evidence. Drive access verified for ChatGPT; Gemini not yet verified. The existing text's equivalence to the original source edition has not been independently verified. No paid external tools assumed.

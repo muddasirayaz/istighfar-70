@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "unmeasured",
+  "gates": {
+    "sourceExact": true,
+    "coreTasksAllPlatforms": "required",
+    "noCriticalAccessibilityIssues": "required",
+    "noCounterErrors": "required",
+    "noProductionMutation": "required"
+  },
+  "proposedWeights": {
+    "design": 40,
+    "usability": 30,
+    "creativity": 20,
+    "content": 10
+  },
+  "results": {
+    "baseline": null,
+    "manuscript": null,
+    "sanctuary": null,
+    "instrument": null
+  },
+  "evidenceRequired": [
+    "commit SHA",
+    "device/browser versions",
+    "screenshots",
+    "task results",
+    "source comparison",
+    "reviewer feedback",
+    "known limitations"
+  ]
+}
