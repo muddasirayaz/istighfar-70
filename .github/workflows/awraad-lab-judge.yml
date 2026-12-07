@@ -1,0 +1,41 @@
+name: Awraad laboratory judge
+on:
+  push:
+    branches: ['lab/relay']
+    paths: ['lab/judge/**', '.github/workflows/awraad-lab-judge.yml']
+permissions:
+  contents: read
+concurrency:
+  group: awraad-lab-judge
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git worktree add --detach "${RUNNER_TEMP}/baseline" 98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd
+          git worktree add --detach "${RUNNER_TEMP}/instrument" bf3dec2105ff4567a030a456633f10c3433488e5
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+          npm install --prefix "${RUNNER_TEMP}/axe" --no-save --ignore-scripts axe-core@4.10.3
+      - run: |
+          python lab/judge/run.py --baseline "${RUNNER_TEMP}/baseline" --candidate "${RUNNER_TEMP}/instrument" --browser ${{ matrix.browser }} --axe "${RUNNER_TEMP}/axe/node_modules/axe-core/axe.min.js" --out "${RUNNER_TEMP}/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awraad-evidence-${{ matrix.browser }}
+          path: ${{ runner.temp }}/evidence/
+          retention-days: 7
+          if-no-files-found: warn
