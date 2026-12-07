@@ -1,0 +1,61 @@
+{
+  "scope": "Pure state transition executed in JS isolate; CLI/git integration not exercised",
+  "tests": [
+    {
+      "name": "claim pins source and isolated branch",
+      "pass": true
+    },
+    {
+      "name": "active lease blocks second claim",
+      "pass": true
+    },
+    {
+      "name": "dependency gate rejects premature downstream",
+      "pass": true
+    },
+    {
+      "name": "checkpoint records resumable commit",
+      "pass": true
+    },
+    {
+      "name": "expired lease takeover resumes last checkpoint on new branch",
+      "pass": true
+    },
+    {
+      "name": "old worker cannot publish ledger checkpoint after takeover",
+      "pass": true
+    },
+    {
+      "name": "expired worker cannot checkpoint before reassign",
+      "pass": true
+    },
+    {
+      "name": "yield preserves checkpoint and frees task",
+      "pass": true
+    },
+    {
+      "name": "finish requires review, dependency remains blocked",
+      "pass": true
+    },
+    {
+      "name": "accepted dependency pins exact downstream commit",
+      "pass": true
+    },
+    {
+      "name": "reject returns packet to ready with evidence",
+      "pass": true
+    },
+    {
+      "name": "wrong branch or missing evidence rejected",
+      "pass": true
+    },
+    {
+      "name": "token reuse rejected across packets",
+      "pass": true
+    },
+    {
+      "name": "source state unchanged by pure transition",
+      "pass": true
+    }
+  ]
+}

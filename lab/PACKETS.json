@@ -1,0 +1,180 @@
+{
+  "schema": 2,
+  "leaseMs": 1500000,
+  "workBudgetMinutes": 15,
+  "checkpointReserveMinutes": 5,
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "packets": [
+    {
+      "id": "C01A",
+      "preferred": "Claude",
+      "fallback": [
+        "Gemini",
+        "ChatGPT",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Recover any interrupted manuscript work, then produce a minimal independently designed Daily Wird manuscript specimen. Do not inspect other challengers before first checkpoint.",
+      "acceptance": "Separate functional HTML file, exact section, three counters and 180s timer; checkpoint even if styling incomplete.",
+      "depends": [],
+      "attempts": []
+    },
+    {
+      "id": "C01B",
+      "preferred": "Claude",
+      "fallback": [
+        "Gemini",
+        "ChatGPT",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Refine material/illumination hypothesis without dependence on canvas for accessible text.",
+      "acceptance": "One coherent light model, explicit fallback, preserved source; visual evidence where runner available.",
+      "depends": [
+        "C01A"
+      ],
+      "baseFrom": "C01A",
+      "attempts": []
+    },
+    {
+      "id": "C01C",
+      "preferred": "Codex",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Run manuscript interaction, accessibility and source gates; fix one highest-priority defect.",
+      "acceptance": "Report actual pass/fail with commit and next action; no untested claims.",
+      "depends": [
+        "C01B"
+      ],
+      "baseFrom": "C01B",
+      "attempts": []
+    },
+    {
+      "id": "G01A",
+      "preferred": "Gemini",
+      "fallback": [
+        "Claude",
+        "ChatGPT",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Build independent spatial sanctuary Daily Wird specimen.",
+      "acceptance": "Separate functional HTML, exact source, three counters and timer. No inspection of other challenger visual designs before checkpoint.",
+      "depends": [],
+      "attempts": []
+    },
+    {
+      "id": "G01B",
+      "preferred": "Gemini",
+      "fallback": [
+        "Claude",
+        "ChatGPT",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Refine spatial composition at phone/tablet/desktop; one measured improvement.",
+      "acceptance": "Responsive evidence or explicit runner blocker.",
+      "depends": [
+        "G01A"
+      ],
+      "baseFrom": "G01A",
+      "attempts": []
+    },
+    {
+      "id": "G01C",
+      "preferred": "Codex",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Test sanctuary and address highest-priority regression.",
+      "acceptance": "Actual evidence, test outcome and next action.",
+      "depends": [
+        "G01B"
+      ],
+      "baseFrom": "G01B",
+      "attempts": []
+    },
+    {
+      "id": "J02A",
+      "preferred": "Codex",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "state": "ready",
+      "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
+      "goal": "Run existing pinned instrument/browser judge, starting with one browser and viewport matrix. Claude is optional fallback, not required.",
+      "acceptance": "JSON report and actual screenshots or precise environment blocker; no production changes.",
+      "depends": [],
+      "attempts": []
+    },
+    {
+      "id": "J02B",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
+      "goal": "Correct one verified instrument browser failure; repeat relevant gate.",
+      "acceptance": "Reproduced failure, minimal patch, test evidence.",
+      "depends": [
+        "J02A"
+      ],
+      "baseFrom": "J02A",
+      "attempts": []
+    },
+    {
+      "id": "V01A",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Compare eligible challenger evidence with baseline; request independent human visual review.",
+      "acceptance": "Blind evidence table; missing evidence remains missing.",
+      "depends": [
+        "C01C",
+        "G01C",
+        "J02B"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "S01A",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "ready",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Propose synthesis from accepted evidence; no production promotion.",
+      "acceptance": "Traceable design decision and tested candidate, subject to owner approval.",
+      "depends": [
+        "V01A"
+      ],
+      "attempts": []
+    }
+  ]
+}
