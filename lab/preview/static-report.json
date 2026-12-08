@@ -65,11 +65,203 @@
       "pass": true
     },
     {
-      "name": "reject unknown flags",
+      "name": "flag combination 16",
       "pass": true
     },
     {
-      "name": "malformed flag encoding",
+      "name": "flag combination 17",
+      "pass": true
+    },
+    {
+      "name": "flag combination 18",
+      "pass": true
+    },
+    {
+      "name": "flag combination 19",
+      "pass": true
+    },
+    {
+      "name": "flag combination 20",
+      "pass": true
+    },
+    {
+      "name": "flag combination 21",
+      "pass": true
+    },
+    {
+      "name": "flag combination 22",
+      "pass": true
+    },
+    {
+      "name": "flag combination 23",
+      "pass": true
+    },
+    {
+      "name": "flag combination 24",
+      "pass": true
+    },
+    {
+      "name": "flag combination 25",
+      "pass": true
+    },
+    {
+      "name": "flag combination 26",
+      "pass": true
+    },
+    {
+      "name": "flag combination 27",
+      "pass": true
+    },
+    {
+      "name": "flag combination 28",
+      "pass": true
+    },
+    {
+      "name": "flag combination 29",
+      "pass": true
+    },
+    {
+      "name": "flag combination 30",
+      "pass": true
+    },
+    {
+      "name": "flag combination 31",
+      "pass": true
+    },
+    {
+      "name": "flag combination 32",
+      "pass": true
+    },
+    {
+      "name": "flag combination 33",
+      "pass": true
+    },
+    {
+      "name": "flag combination 34",
+      "pass": true
+    },
+    {
+      "name": "flag combination 35",
+      "pass": true
+    },
+    {
+      "name": "flag combination 36",
+      "pass": true
+    },
+    {
+      "name": "flag combination 37",
+      "pass": true
+    },
+    {
+      "name": "flag combination 38",
+      "pass": true
+    },
+    {
+      "name": "flag combination 39",
+      "pass": true
+    },
+    {
+      "name": "flag combination 40",
+      "pass": true
+    },
+    {
+      "name": "flag combination 41",
+      "pass": true
+    },
+    {
+      "name": "flag combination 42",
+      "pass": true
+    },
+    {
+      "name": "flag combination 43",
+      "pass": true
+    },
+    {
+      "name": "flag combination 44",
+      "pass": true
+    },
+    {
+      "name": "flag combination 45",
+      "pass": true
+    },
+    {
+      "name": "flag combination 46",
+      "pass": true
+    },
+    {
+      "name": "flag combination 47",
+      "pass": true
+    },
+    {
+      "name": "flag combination 48",
+      "pass": true
+    },
+    {
+      "name": "flag combination 49",
+      "pass": true
+    },
+    {
+      "name": "flag combination 50",
+      "pass": true
+    },
+    {
+      "name": "flag combination 51",
+      "pass": true
+    },
+    {
+      "name": "flag combination 52",
+      "pass": true
+    },
+    {
+      "name": "flag combination 53",
+      "pass": true
+    },
+    {
+      "name": "flag combination 54",
+      "pass": true
+    },
+    {
+      "name": "flag combination 55",
+      "pass": true
+    },
+    {
+      "name": "flag combination 56",
+      "pass": true
+    },
+    {
+      "name": "flag combination 57",
+      "pass": true
+    },
+    {
+      "name": "flag combination 58",
+      "pass": true
+    },
+    {
+      "name": "flag combination 59",
+      "pass": true
+    },
+    {
+      "name": "flag combination 60",
+      "pass": true
+    },
+    {
+      "name": "flag combination 61",
+      "pass": true
+    },
+    {
+      "name": "flag combination 62",
+      "pass": true
+    },
+    {
+      "name": "flag combination 63",
+      "pass": true
+    },
+    {
+      "name": "unknown/duplicate flags rejected",
+      "pass": true
+    },
+    {
+      "name": "malformed percent encoding",
       "pass": true
     },
     {
@@ -77,15 +269,27 @@
       "pass": true
     },
     {
-      "name": "invalid section fallback",
+      "name": "cover has no fragment",
       "pass": true
     },
     {
-      "name": "source exact",
+      "name": "valid deep link",
       "pass": true
     },
     {
-      "name": "emblem exact",
+      "name": "bad section fallback",
+      "pass": true
+    },
+    {
+      "name": "source main exact",
+      "pass": true
+    },
+    {
+      "name": "approved veil exact",
+      "pass": true
+    },
+    {
+      "name": "original opening styles unmodified",
       "pass": true
     },
     {
@@ -93,21 +297,57 @@
       "pass": true
     },
     {
-      "name": "all CSS scoped",
+      "name": "original timer retained in control",
       "pass": true
     },
     {
-      "name": "original storage keys isolated",
+      "name": "duration exactly 180000",
       "pass": true
     },
     {
-      "name": "only Daily Wird targeted",
+      "name": "elapsed after reload",
       "pass": true
     },
     {
-      "name": "gallery script compiles",
+      "name": "expired timer zero",
+      "pass": true
+    },
+    {
+      "name": "wall clock back clamps duration",
+      "pass": true
+    },
+    {
+      "name": "valid stored epoch",
+      "pass": true
+    },
+    {
+      "name": "invalid storage",
+      "pass": true
+    },
+    {
+      "name": "reject excessive future epoch",
+      "pass": true
+    },
+    {
+      "name": "reject malformed version",
+      "pass": true
+    },
+    {
+      "name": "elapsed stored epoch remains completion",
+      "pass": true
+    },
+    {
+      "name": "idle state",
+      "pass": true
+    },
+    {
+      "name": "active state",
+      "pass": true
+    },
+    {
+      "name": "new scripts compile",
       "pass": true
     }
   ],
-  "scope": "static and deterministic JS checks only; no actual browser run"
+  "scope": "Static and pure JS only; actual browser/timer/wake-lock behaviour not run"
 }

@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<script>(function(){const MODULES=["translation","references","rhythm","jadwal"],SECTIONS=["daily-wird","s1","s2","s3","s4","s5","s6"];
+<script>(function(){const MODULES=["translation","references","rhythm","jadwal","arrival","silence"],SECTIONS=["daily-wird","s1","s2","s3","s4","s5","s6"];
 function parseFlags(search){let m=String(search).match(/(?:^\?|&)mods=([^&]*)/);let a=[];try{a=m?decodeURIComponent(m[1]).split(','):[]}catch(e){}return MODULES.filter(k=>a.includes(k))}
 function queryFor(flags){let a=MODULES.filter(k=>flags.includes(k));return a.length?'?mods='+a.join(','):''}
 function sectionFor(v){return SECTIONS.includes(v)?v:'daily-wird'};parseFlags(location.search).forEach(k=>document.documentElement.setAttribute('data-lab-'+k,'on'));})();</script></head><body>
@@ -7202,6 +7202,38 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   //    few seconds, a short vibration where the phone has one, and the button itself says Complete, so nothing on the page moves. ──
   (function () {
     var btn = document.getElementById('muraq-btn'), time = document.getElementById('muraq-time'); if (!btn || !time) return;
+    if(document.documentElement.getAttribute('data-lab-silence')==='on'){(function(){const DURATION=180000;
+function makeDeadline(now){return now+DURATION}
+function remaining(deadline,now){return Number.isFinite(deadline)&&deadline>0?Math.max(0,Math.min(DURATION,deadline-now)):0}
+function readDeadline(raw,now){try{const x=JSON.parse(raw);return x&&x.v===1&&Number.isFinite(x.end)&&x.end>0&&x.end<=now+DURATION?x.end:0}catch(e){return 0}}
+function clockState(deadline,now){return deadline===0?'idle':remaining(deadline,now)>0?'running':'complete'}
+const root=document.documentElement,station=btn.closest('.muraqabah'),NS='http://www.w3.org/2000/svg',KEY='awraad-review-silence-v1';
+if(!station)return;
+const mark=document.createElementNS(NS,'svg');mark.setAttribute('class','lab-silence-mark');mark.setAttribute('viewBox','0 0 100 100');mark.setAttribute('aria-hidden','true');mark.setAttribute('focusable','false');
+mark.innerHTML='<g transform="translate(50,50)" stroke="currentColor" fill="none"><rect x="-28" y="-28" width="56" height="56" stroke-width="0.8"/><rect x="-28" y="-28" width="56" height="56" transform="rotate(45)" stroke-width="0.8"/><rect x="-16" y="-16" width="32" height="32" transform="rotate(22.5)" stroke-width="0.6"/><circle r="10" stroke-width="0.7"/><circle r="2.5" fill="currentColor"/></g>';
+station.insertBefore(mark,station.firstChild);
+const wrap=document.createElement('span');wrap.className='zw-muraq-wrap';btn.parentNode.insertBefore(wrap,btn);wrap.appendChild(btn);
+const ring=document.createElementNS(NS,'svg');ring.setAttribute('class','zw-muraq-ring');ring.setAttribute('viewBox','0 0 100 100');ring.setAttribute('aria-hidden','true');ring.setAttribute('focusable','false');ring.innerHTML='<circle cx="50" cy="50" r="47" pathLength="100"/>';wrap.appendChild(ring);
+const status=document.createElement('p');status.className='lab-silence-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');station.appendChild(status);
+time.classList.remove('visible');let deadline=0,interval=0,lock=null,generation=0,requestPending=false;
+function stored(){try{return readDeadline(localStorage.getItem(KEY),Date.now())}catch(e){return 0}}
+function write(end){try{if(end)localStorage.setItem(KEY,JSON.stringify({v:1,end}));else localStorage.removeItem(KEY)}catch(e){}}
+function release(){generation++;if(lock){try{Promise.resolve(lock.release()).catch(()=>{})}catch(e){}lock=null}}
+function awake(){if(!deadline||document.visibilityState!=='visible'||!navigator.wakeLock||requestPending||(lock&&!lock.released))return;const gen=generation;requestPending=true;try{navigator.wakeLock.request('screen').then(l=>{requestPending=false;if(gen!==generation||!deadline||document.visibilityState!=='visible'){Promise.resolve(l.release()).catch(()=>{});if(deadline&&document.visibilityState==='visible')awake();return}lock=l;},()=>{requestPending=false})}catch(e){requestPending=false}}
+function display(active){root.classList.toggle('lab-silence-active',active);root.classList.toggle('zw-still',active);btn.classList.toggle('running',active);ring.classList.toggle('on',active)}
+function stop(complete,announce,vibrate){clearInterval(interval);interval=0;deadline=0;write(0);release();display(false);btn.classList.toggle('zw-done',complete);btn.textContent=complete?'Complete':'Begin Silence';if(announce)status.textContent=complete?'Three minutes complete.':'Silence ended.';if(vibrate&&complete&&document.visibilityState==='visible'){try{if(navigator.vibrate)navigator.vibrate(30)}catch(e){}}}
+function tick(vibrate){if(!deadline)return;const left=remaining(deadline,Date.now());ring.style.setProperty('--zw-left',String(left/DURATION));if(left<=0)stop(true,true,vibrate)}
+function begin(end,announce){deadline=end;btn.classList.remove('zw-done');btn.textContent='End';display(true);if(announce)status.textContent='Three minutes of silence begun.';clearInterval(interval);tick(false);if(deadline){interval=setInterval(()=>tick(true),1000);awake()}}
+btn.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
+btn.onclick=function(){if(deadline){stop(false,true,false);return}const end=makeDeadline(Date.now());write(end);begin(end,true)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&deadline){tick(false);awake()}else if(document.visibilityState!=='visible')release()});
+window.addEventListener('pagehide',()=>{release();clearInterval(interval);interval=0});
+window.addEventListener('pageshow',()=>{if(deadline){tick(false);if(deadline&&!interval)interval=setInterval(()=>tick(true),1000);awake()}});
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;const next=stored();if(next===deadline)return;if(next&&remaining(next,Date.now())>0){release();begin(next,false)}else if(deadline){clearInterval(interval);interval=0;deadline=0;release();display(false);btn.classList.remove('zw-done');btn.textContent='Begin Silence';status.textContent='Silence ended on another tab.'}});
+const saved=stored();if(saved){if(remaining(saved,Date.now())>0){begin(saved,false);status.textContent='Silence resumed.'}else stop(true,true,false)}
+if(window.__zw)window.__zw.silence=()=>Math.round(remaining(deadline,Date.now())/1000);
+})();return;}
+
     var SPAN = 180000, end = 0, iv = 0, lock = null, back = 0;
     var wrap = document.createElement('span'); wrap.className = 'zw-muraq-wrap'; btn.parentNode.insertBefore(wrap, btn); wrap.appendChild(btn);
     var ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -7238,4 +7270,25 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 <style id="review-module-css">html[data-lab-translation="on"] #reading .transl{font-style:normal;font-size:1.18rem;line-height:1.72;max-width:58ch}
 html[data-lab-references="on"] #reading .passage-source{font-size:.82rem;letter-spacing:.035em;color:var(--ink-soft);line-height:1.35}html[data-lab-references="on"] #reading .section-meta{font-size:.8rem;letter-spacing:.055em;line-height:1.45;color:var(--ink-soft)}
 html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .passage{padding-block:clamp(1.9rem,4vw,2.7rem)}html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .translit{margin-bottom:.8rem}
-html[data-lab-jadwal="on"] #daily-wird .section-head::before{border-width:1px}html[data-lab-jadwal="on"] #daily-wird .wird-entry::before{left:0;right:0;height:1px;background:var(--gold-faint)}html[data-lab-jadwal="on"] #daily-wird .wird-text :is(.translit,.transl){max-width:56ch;margin-inline:clamp(0px,2vw,18px) auto;text-align:start;padding-inline-start:clamp(8px,1.5vw,18px);border-inline-start:1px solid var(--gold-faint)}</style></body></html>
+html[data-lab-jadwal="on"] #daily-wird .section-head::before{border-width:1px}html[data-lab-jadwal="on"] #daily-wird .wird-entry::before{left:0;right:0;height:1px;background:var(--gold-faint)}html[data-lab-jadwal="on"] #daily-wird .wird-text :is(.translit,.transl){max-width:56ch;margin-inline:clamp(0px,2vw,18px) auto;text-align:start;padding-inline-start:clamp(8px,1.5vw,18px);border-inline-start:1px solid var(--gold-faint)}
+html[data-lab-arrival="on"] .title-page .main-title{animation:none;opacity:1;transform:none}
+html[data-lab-arrival="on"].lab-arriving .title-page .main-title{animation:lab-arrive .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes lab-arrive{from{opacity:.62;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html[data-lab-arrival="on"].lab-arriving .title-page .main-title{animation:none;opacity:1;transform:none}}
+html[data-lab-silence="on"] #daily-wird .muraqabah{padding:clamp(2.5rem,7vw,4rem) clamp(10px,3vw,24px) clamp(2.5rem,6vw,3.5rem);border:1px solid var(--gold-faint);border-radius:0;max-width:540px;margin:1.5rem auto;background:var(--paper-light);isolation:isolate}
+html[data-lab-silence="on"] #daily-wird .muraqabah::before{display:none}
+html[data-lab-silence="on"] #daily-wird .lab-silence-mark{display:block;width:48px;height:48px;margin:0 auto 1rem;color:var(--gold);transition:opacity .9s ease;pointer-events:none}
+html[data-lab-silence="on"] #daily-wird .muraqabah-label{font-size:.72rem;line-height:1.45;color:var(--ink)}
+html[data-lab-silence="on"] #daily-wird .muraqabah-desc{font-size:1.05rem;line-height:1.65;margin-bottom:1.5rem}
+html[data-lab-silence="on"] #daily-wird .zw-muraq-wrap{width:88px;height:88px}
+html[data-lab-silence="on"] #daily-wird #muraq-btn{width:88px;height:88px;min-width:44px;min-height:44px;white-space:normal;padding:8px;line-height:1.25;font-size:.75rem;letter-spacing:.045em;color:var(--ink);border:1px solid var(--gold);transform:none;transition:background-color .35s ease}
+html[data-lab-silence="on"] #daily-wird #muraq-btn::before{animation:none;opacity:0}
+html[data-lab-silence="on"] #daily-wird #muraq-btn:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+html[data-lab-silence="on"] #daily-wird .zw-muraq-ring{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px)}
+html[data-lab-silence="on"].lab-silence-active #daily-wird .lab-silence-mark{opacity:.45}
+html[data-lab-silence="on"].lab-silence-active .zw-warm{opacity:0!important;transition:none!important}
+html[data-lab-silence="on"] .lab-silence-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){html[data-lab-silence="on"] #daily-wird :is(.lab-silence-mark,#muraq-btn,.zw-muraq-ring,.zw-muraq-ring circle){transition:none!important;animation:none!important}}
+@media(forced-colors:active){html[data-lab-silence="on"] #daily-wird .muraqabah{background:Canvas;border-color:CanvasText}html[data-lab-silence="on"] #daily-wird .lab-silence-mark{color:CanvasText;opacity:1}html[data-lab-silence="on"] #daily-wird #muraq-btn:focus-visible{outline-color:Highlight}}
+@media print{html[data-lab-silence="on"] #daily-wird .lab-silence-mark{display:none}}</style>
+<script>(function(){const root=document.documentElement;if(root.getAttribute('data-lab-arrival')!=='on'||location.hash||window.scrollY>80)return;const veil=document.getElementById('veil');if(!veil)return;let observer=null;function enter(){if(!veil.classList.contains('lifted'))return;if(observer)observer.disconnect();if(window.scrollY>80)return;root.classList.add('lab-arriving');setTimeout(()=>root.classList.remove('lab-arriving'),1000)}observer=new MutationObserver(enter);observer.observe(veil,{attributes:true,attributeFilter:['class']});enter();setTimeout(()=>observer.disconnect(),5000)})();</script></body></html>
