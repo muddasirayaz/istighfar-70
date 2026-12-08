@@ -1,0 +1,56 @@
+{
+ "lines": [
+  "title",
+  "istighfar",
+  "tahlil",
+  "salawat"
+ ],
+ "per_line": [
+  {
+   "native_covered": 0.9982,
+   "outline_covered": 0.999,
+   "iou_plain": 0.702,
+   "pieces_native": 36,
+   "worst_piece_native": 0.7308,
+   "pieces_outline": 36,
+   "worst_piece_outline": 0.8085
+  },
+  {
+   "native_covered": 0.9994,
+   "outline_covered": 0.9998,
+   "iou_plain": 0.738,
+   "pieces_native": 45,
+   "worst_piece_native": 0.898,
+   "pieces_outline": 44,
+   "worst_piece_outline": 0.9
+  },
+  {
+   "native_covered": 0.9997,
+   "outline_covered": 0.9994,
+   "iou_plain": 0.768,
+   "pieces_native": 39,
+   "worst_piece_native": 0.9231,
+   "pieces_outline": 37,
+   "worst_piece_outline": 0.907
+  },
+  {
+   "native_covered": 0.9925,
+   "outline_covered": 0.9932,
+   "iou_plain": 0.638,
+   "pieces_native": 90,
+   "worst_piece_native": 0.7027,
+   "pieces_outline": 92,
+   "worst_piece_outline": 0.7073
+  }
+ ],
+ "gate": {
+  "coverage": 0.98,
+  "worst_piece": 0.6
+ },
+ "control": {
+  "erased_marks_native_covered": 0.9759,
+  "one_mark_erased_worst_piece": 0.0,
+  "rejected": true
+ },
+ "pass": true
+}

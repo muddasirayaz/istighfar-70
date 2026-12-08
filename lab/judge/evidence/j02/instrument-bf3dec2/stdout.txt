@@ -1,0 +1,970 @@
+{
+  "baseline_commit": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "baseline_blob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "candidate_blob": "e6092abb7d98c777cb1b1bf3146248d8092cc2d4",
+  "static": {
+    "pinned_baseline_blob": true,
+    "original_preserved": true,
+    "exact_specimen": true,
+    "exact_language_text": true,
+    "repetition_targets": true,
+    "nine_language_blocks": true
+  },
+  "negative_controls": {
+    "diacritic_mutation_detected": true,
+    "counter_mutation_detected": true,
+    "baseline_mutation_detected": true
+  },
+  "profiles": [
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 720.84375, 'bottom': 1067.953125, 'y': 160}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 28,
+        "cls": 0.00434217882156372
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 778.09375, 'bottom': 1131.453125, 'y': 211}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 48,
+        "cls": 0.0025108433415749064
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 850.84375, 'bottom': 1220.484375, 'y': 256}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 40,
+        "cls": 0.0013517066836357117
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": true
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 36,
+        "cls": 0.0029165016289437583
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 723.066650390625, 'bottom': 1072.25, 'y': 160}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 780.2833251953125, 'bottom': 1135.6833190917969, 'y': 211}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 853.0166625976562, 'bottom': 1224.75, 'y': 256}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": true
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 725.78125, 'bottom': 1076.890625, 'y': 160}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:34833/a0e9bbec-e9f1-43bb-829b-dcefc9ef1df6"
+      ],
+      "lab_performance_observation": {
+        "lcp": 66,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 783.03125, 'bottom': 1140.390625, 'y': 211}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:34833/7693494d-d49d-49f9-a255-34fca9da9023"
+      ],
+      "lab_performance_observation": {
+        "lcp": 65,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": false,
+          "detail": "Locator.scroll_into_view_if_needed: Timeout 4772ms exceeded.\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n    - element is not stable\n  - retrying scroll into view action\n    - waiting for element to be stable\n"
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": false,
+          "detail": "{'top': 855.71875, 'bottom': 1229.328125, 'y': 256}"
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:34833/f9afaf27-0bfc-4faf-9924-1aa8c9ddf982"
+      ],
+      "lab_performance_observation": {
+        "lcp": 84,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reset_cap_reload",
+          "pass": true
+        },
+        {
+          "name": "reading_modes_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "mode_switch_keeps_reading_anchor",
+          "pass": true
+        },
+        {
+          "name": "timer_completion_cancel_and_mode_switch",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:34833/1bf3d5e3-4050-48a0-8761-926db5af94b3"
+      ],
+      "lab_performance_observation": {
+        "lcp": 82,
+        "cls": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic viewport/device input, not physical devices",
+    "No aesthetic or cultural validation",
+    "Lab performance sample, not field Core Web Vitals",
+    "Exact source comparison is not independent manuscript or rendered glyph validation",
+    "Baseline interaction adapter not implemented; baseline screenshots and error observations only"
+  ],
+  "status": "failed_or_incomplete"
+}

@@ -1,0 +1,11 @@
+baseline_blob                    PASS
+baseline_untouched_on_branch     PASS
+one_section                      PASS
+section_byte_identical           PASS
+targets_3x100                    PASS
+clock_3_00                       PASS
+no_arabic_outside_section        PASS
+diacritic_removed_detected       PASS
+target_changed_detected          PASS
+baseline_touched_detected        PASS
+SOURCE CHECK: PASS

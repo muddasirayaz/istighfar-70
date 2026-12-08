@@ -1,0 +1,122 @@
+[
+ {
+  "file": "native-0.webp",
+  "original": "native-0.png",
+  "original_sha256": "bead540dd01d59503bfb85621fd6be988f6729b881f4dddfc1ddb1f7e8eca181",
+  "original_bytes": 15179,
+  "original_px": [
+   2000,
+   203
+  ],
+  "packed_px": [
+   1000,
+   102
+  ],
+  "cropped": false
+ },
+ {
+  "file": "native-1.webp",
+  "original": "native-1.png",
+  "original_sha256": "7013fbf0182334f6632411ba737fb6de7799ccc41098e374da429796c51f6cfc",
+  "original_bytes": 16268,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ },
+ {
+  "file": "native-2.webp",
+  "original": "native-2.png",
+  "original_sha256": "df21d32251e929e9297687be1c0bf10509e128be21cac93991a5c179eaa1c81a",
+  "original_bytes": 13080,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ },
+ {
+  "file": "native-3.webp",
+  "original": "native-3.png",
+  "original_sha256": "bb28ef80859677311a4c00caef8ee3dc3720f87788ac5812c84c45f3cfbf2369",
+  "original_bytes": 32318,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ },
+ {
+  "file": "outline-0.webp",
+  "original": "outline-0.png",
+  "original_sha256": "b89146335e872e66dd8fc69a965c9eb7847e27c62a9a66f71c0be14856af616e",
+  "original_bytes": 15569,
+  "original_px": [
+   2000,
+   203
+  ],
+  "packed_px": [
+   1000,
+   102
+  ],
+  "cropped": false
+ },
+ {
+  "file": "outline-1.webp",
+  "original": "outline-1.png",
+  "original_sha256": "ed8c026926747d72ebf8f034b58f9c2b1008ae5905c1c5b7928d847a418b3e9b",
+  "original_bytes": 16005,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ },
+ {
+  "file": "outline-2.webp",
+  "original": "outline-2.png",
+  "original_sha256": "ea4178a3a9a84a913e326596c0013ede943aff82b55e16f8102354f9e017b3ef",
+  "original_bytes": 12927,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ },
+ {
+  "file": "outline-3.webp",
+  "original": "outline-3.png",
+  "original_sha256": "47bac513efa45fbfd054bd333de02dd72f49cabcd35bb5fe2f1593607fc4e220",
+  "original_bytes": 33461,
+  "original_px": [
+   2000,
+   174
+  ],
+  "packed_px": [
+   1000,
+   87
+  ],
+  "cropped": false
+ }
+]

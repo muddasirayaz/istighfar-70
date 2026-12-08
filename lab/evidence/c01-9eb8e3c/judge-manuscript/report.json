@@ -1,0 +1,1309 @@
+{
+  "baseline_commit": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "baseline_blob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "candidate_blob": "37934a3b92f7cb687a955d66e11e570b2e34a906",
+  "static": {
+    "pinned_baseline_blob": true,
+    "original_preserved": true,
+    "exact_specimen": true,
+    "exact_language_text": true,
+    "repetition_targets": true,
+    "nine_language_blocks": true
+  },
+  "negative_controls": {
+    "diacritic_mutation_detected": true,
+    "counter_mutation_detected": true,
+    "baseline_mutation_detected": true
+  },
+  "profiles": [
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 13.1, \"marksMean\": 24.2, \"hold\": 100, \"holdMean\": 100, \"dots\": 10, \"dotsMean\": 26.5}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 68,
+        "cls": 0.02059784698486328
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 13.1, \"marksMean\": 24.2, \"hold\": 100, \"holdMean\": 100, \"dots\": 10, \"dotsMean\": 26.5}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 60,
+        "cls": 0.013869590887208802
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 13.1, \"marksMean\": 24.2, \"hold\": 100, \"holdMean\": 100, \"dots\": 10, \"dotsMean\": 26.5}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 1908,
+        "cls": 0.009401487555199614
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 13.1, \"marksMean\": 24.2, \"hold\": 100, \"holdMean\": 100, \"dots\": 10, \"dotsMean\": 26.5}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 1760,
+        "cls": 0.00392552230688443
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 12.8, \"marksMean\": 24.3, \"hold\": 100, \"holdMean\": 100, \"dots\": 10.9, \"dotsMean\": 26.6}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 126,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 12.8, \"marksMean\": 24.3, \"hold\": 100, \"holdMean\": 100, \"dots\": 10.9, \"dotsMean\": 26.6}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 86,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 12.8, \"marksMean\": 24.3, \"hold\": 100, \"holdMean\": 100, \"dots\": 10.9, \"dotsMean\": 26.6}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 58,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "madinah {\"face\": \"madinah\", \"ok\": true, \"sure\": true, \"reasons\": [], \"m\": {\"width\": 0, \"marks\": 12.8, \"marksMean\": 24.3, \"hold\": 100, \"holdMean\": 100, \"dots\": 10.9, \"dotsMean\": 26.6}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 92,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "outline {\"face\": \"outline\", \"ok\": true, \"sure\": true, \"reasons\": [\"the Madinah hand (its marks move the letters (اللَّهُ: 0.9% held in place))\"], \"m\": {}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:33123/0178618d-0742-448e-966f-235fed86d8d0"
+      ],
+      "lab_performance_observation": {
+        "lcp": 297,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "outline {\"face\": \"outline\", \"ok\": true, \"sure\": true, \"reasons\": [\"the Madinah hand (its marks move the letters (اللَّهُ: 0.9% held in place))\"], \"m\": {}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:33123/08a652b3-c6a9-4add-a2c0-dc7d0cb1cbdd"
+      ],
+      "lab_performance_observation": {
+        "lcp": 305,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": false,
+          "detail": "Locator.scroll_into_view_if_needed: Timeout 4732ms exceeded.\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "outline {\"face\": \"outline\", \"ok\": true, \"sure\": true, \"reasons\": [\"the Madinah hand (its marks move the letters (اللَّهُ: 0.9% held in place))\"], \"m\": {}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:33123/63fd4470-2e19-4aa4-843c-b9823b8a02bd"
+      ],
+      "lab_performance_observation": {
+        "lcp": 308,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "observation_arabic_face",
+          "pass": true,
+          "detail": "outline {\"face\": \"outline\", \"ok\": true, \"sure\": true, \"reasons\": [\"the Madinah hand (its marks move the letters (اللَّهُ: 0.9% held in place))\"], \"m\": {}}"
+        },
+        {
+          "name": "arabic_face_probe_and_colophon_agree",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": true
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "touch_swipe_rejected_tap_counted",
+          "pass": true
+        },
+        {
+          "name": "lectern_count_text_escape_focus",
+          "pass": true
+        },
+        {
+          "name": "layers_last_one_kept_and_large_type",
+          "pass": true
+        },
+        {
+          "name": "layer_switch_keeps_anchor_and_semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_complete_cancel_away",
+          "pass": true
+        },
+        {
+          "name": "storage_refused_counts_still_work_and_say_so",
+          "pass": true
+        },
+        {
+          "name": "cached_face_reverified_fail_closed",
+          "pass": true
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": true
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:33123/11e7a3d7-7483-4ec6-a203-ca815b49cc10"
+      ],
+      "lab_performance_observation": {
+        "lcp": 287,
+        "cls": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic viewport/device input, not physical devices",
+    "No aesthetic or cultural validation",
+    "Lab performance sample, not field Core Web Vitals",
+    "Exact source comparison is not independent manuscript or rendered glyph validation",
+    "Baseline interaction adapter not implemented; baseline screenshots and error observations only"
+  ],
+  "status": "failed_or_incomplete"
+}

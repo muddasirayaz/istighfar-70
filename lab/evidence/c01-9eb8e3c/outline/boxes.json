@@ -1,0 +1,100 @@
+{
+ "boxes": {
+  "native": [
+   {
+    "x": 230,
+    "y": 147.625,
+    "width": 540,
+    "height": 81.390625
+   },
+   {
+    "x": 249.1875,
+    "y": 390.1875,
+    "width": 501.625,
+    "height": 67.21875
+   },
+   {
+    "x": 249.1875,
+    "y": 738.421875,
+    "width": 501.625,
+    "height": 67.21875
+   },
+   {
+    "x": 249.1875,
+    "y": 1086.65625,
+    "width": 501.625,
+    "height": 67.21875
+   }
+  ],
+  "outline": [
+   {
+    "x": 230,
+    "y": 147.625,
+    "width": 540,
+    "height": 81.390625
+   },
+   {
+    "x": 249.1875,
+    "y": 390.1875,
+    "width": 501.625,
+    "height": 67.21875
+   },
+   {
+    "x": 249.1875,
+    "y": 738.421875,
+    "width": 501.625,
+    "height": 67.21875
+   },
+   {
+    "x": 249.1875,
+    "y": 1086.65625,
+    "width": 501.625,
+    "height": 67.21875
+   }
+  ]
+ },
+ "faces": {
+  "chromium": {
+   "face": "madinah",
+   "ok": true,
+   "sure": true,
+   "reasons": [],
+   "m": {
+    "width": 0,
+    "marks": 13.1,
+    "marksMean": 24.2,
+    "hold": 100,
+    "holdMean": 100,
+    "dots": 10,
+    "dotsMean": 26.5
+   },
+   "outlineBlocks": 0
+  },
+  "firefox": {
+   "face": "madinah",
+   "ok": true,
+   "sure": true,
+   "reasons": [],
+   "m": {
+    "width": 0,
+    "marks": 12.8,
+    "marksMean": 24.3,
+    "hold": 100,
+    "holdMean": 100,
+    "dots": 10.9,
+    "dotsMean": 26.6
+   },
+   "outlineBlocks": 0
+  },
+  "webkit": {
+   "face": "outline",
+   "ok": true,
+   "sure": true,
+   "reasons": [
+    "the Madinah hand (its marks move the letters (اللَّهُ: 0.9% held in place))"
+   ],
+   "m": {},
+   "outlineBlocks": 4
+  }
+ }
+}

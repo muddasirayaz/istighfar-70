@@ -1,0 +1,31 @@
+dawn   ink     on paper  13.26:1  need 7.0  PASS  Arabic & body text (AAA)
+dawn   ink     on paper2 11.85:1  need 7.0  PASS  text on shaded paper (AAA)
+dawn   inkSoft on paper   8.35:1  need 7.0  PASS  transliteration & translation (AAA)
+dawn   red     on paper   5.51:1  need 4.5  PASS  rubric labels (AA)
+dawn   gold    on paper   3.71:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+dawn   rule    on paper  12.24:1  need 7.0  PASS  hairline ruling
+day    ink     on paper  13.80:1  need 7.0  PASS  Arabic & body text (AAA)
+day    ink     on paper2 12.38:1  need 7.0  PASS  text on shaded paper (AAA)
+day    inkSoft on paper   8.49:1  need 7.0  PASS  transliteration & translation (AAA)
+day    red     on paper   5.36:1  need 4.5  PASS  rubric labels (AA)
+day    gold    on paper   3.66:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+day    rule    on paper  12.72:1  need 7.0  PASS  hairline ruling
+dusk   ink     on paper  13.54:1  need 7.0  PASS  Arabic & body text (AAA)
+dusk   ink     on paper2 12.15:1  need 7.0  PASS  text on shaded paper (AAA)
+dusk   inkSoft on paper   8.36:1  need 7.0  PASS  transliteration & translation (AAA)
+dusk   red     on paper   5.06:1  need 4.5  PASS  rubric labels (AA)
+dusk   gold    on paper   3.61:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+dusk   rule    on paper  12.49:1  need 7.0  PASS  hairline ruling
+night  ink     on paper  10.72:1  need 7.0  PASS  Arabic & body text (AAA)
+night  ink     on paper2 11.32:1  need 7.0  PASS  text on shaded paper (AAA)
+night  inkSoft on paper   8.96:1  need 7.0  PASS  transliteration & translation (AAA)
+night  red     on paper   5.66:1  need 4.5  PASS  rubric labels (AA)
+night  gold    on paper   7.66:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+night  rule    on paper  10.72:1  need 7.0  PASS  hairline ruling
+paper dawn  vs day    dE00   7.3  need 4.0  PASS  the lights must be told apart
+paper dawn  vs dusk   dE00  11.6  need 4.0  PASS  the lights must be told apart
+paper dawn  vs night  dE00  81.5  need 4.0  PASS  the lights must be told apart
+paper day   vs dusk   dE00   5.6  need 4.0  PASS  the lights must be told apart
+paper day   vs night  dE00  85.1  need 4.0  PASS  the lights must be told apart
+paper dusk  vs night  dE00  85.0  need 4.0  PASS  the lights must be told apart
+ALL PASS

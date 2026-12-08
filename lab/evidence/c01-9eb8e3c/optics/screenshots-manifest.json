@@ -1,0 +1,92 @@
+[
+ {
+  "file": "crop-baseline-canvas-forced-active.webp",
+  "original": "crop-baseline-canvas-forced-active.png",
+  "original_sha256": "357dccb43b767d6db1ab12002d00f039319d2420d03bbceb2da8f57dac523b92",
+  "original_bytes": 674508,
+  "original_px": [
+   882,
+   1395
+  ],
+  "packed_px": [
+   882,
+   1395
+  ],
+  "cropped": false
+ },
+ {
+  "file": "crop-baseline-canvas-forced-none.webp",
+  "original": "crop-baseline-canvas-forced-none.png",
+  "original_sha256": "1e76cd7e8a96cf6a978e93dd6c7788a20e1792c3ee1975bdcfe64d151a1e389a",
+  "original_bytes": 1199280,
+  "original_px": [
+   882,
+   1395
+  ],
+  "packed_px": [
+   882,
+   1395
+  ],
+  "cropped": false
+ },
+ {
+  "file": "crop-native-forced-active.webp",
+  "original": "crop-native-forced-active.png",
+  "original_sha256": "1e616326fe44ab11eeea24372708a1a35f1f938bed493629c24a4ad36330f712",
+  "original_bytes": 52996,
+  "original_px": [
+   1056,
+   780
+  ],
+  "packed_px": [
+   900,
+   665
+  ],
+  "cropped": false
+ },
+ {
+  "file": "crop-native-forced-none.webp",
+  "original": "crop-native-forced-none.png",
+  "original_sha256": "215df591bafe8df64d511a93207c7402962895a5f116595d803927e3840b854e",
+  "original_bytes": 61890,
+  "original_px": [
+   1056,
+   780
+  ],
+  "packed_px": [
+   900,
+   665
+  ],
+  "cropped": false
+ },
+ {
+  "file": "crop-optical-forced-active.webp",
+  "original": "crop-optical-forced-active.png",
+  "original_sha256": "1e616326fe44ab11eeea24372708a1a35f1f938bed493629c24a4ad36330f712",
+  "original_bytes": 52996,
+  "original_px": [
+   1056,
+   780
+  ],
+  "packed_px": [
+   900,
+   665
+  ],
+  "cropped": false
+ },
+ {
+  "file": "crop-optical-forced-none.webp",
+  "original": "crop-optical-forced-none.png",
+  "original_sha256": "be814c6678fbd5e15cf6f2bdb454d02708e691cf776c198e4110798f4366c7a2",
+  "original_bytes": 1169208,
+  "original_px": [
+   1056,
+   780
+  ],
+  "packed_px": [
+   900,
+   665
+  ],
+  "cropped": false
+ }
+]

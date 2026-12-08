@@ -1,0 +1,300 @@
+{
+ "browser": "chromium 158.0.8127.88",
+ "date": "2026-12-08T13:57:45.141Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "dpr": 2,
+ "variants": {
+  "native": {
+   "load": {
+    "runs": [
+     {
+      "shownMs": 121,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 6,
+      "layoutMs": 39,
+      "styleMs": 15,
+      "taskMs": 130,
+      "heapMB": 1.5,
+      "nodes": 532,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "shownMs": 78,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 5,
+      "layoutMs": 18,
+      "styleMs": 8,
+      "taskMs": 92,
+      "heapMB": 1.5,
+      "nodes": 532,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "shownMs": 72,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 5,
+      "layoutMs": 14,
+      "styleMs": 7,
+      "taskMs": 86,
+      "heapMB": 1.5,
+      "nodes": 532,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "median": {
+     "shownMs": 78,
+     "shownAfterInViewMs": 0,
+     "scriptMs": 5,
+     "layoutMs": 18,
+     "styleMs": 8,
+     "taskMs": 92,
+     "heapMB": 1.5,
+     "canvasMB": 0
+    }
+   },
+   "idle3s": {
+    "paints": 0,
+    "documentPaints": 0,
+    "recordedAreaViewports": 0,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "scroll": {
+    "paints": 0,
+    "documentPaints": 0,
+    "recordedAreaViewports": 0,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "idleInSilence3s": {
+    "paints": 6,
+    "documentPaints": 3,
+    "recordedAreaViewports": 7.2,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "selection": {
+    "copied": "أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ",
+    "matchesSource": true,
+    "selectedTextIsWhatIsSeen": true,
+    "seenAtThatPoint": "p.ar"
+   }
+  },
+  "optical": {
+   "load": {
+    "runs": [
+     {
+      "shownMs": 77,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 5,
+      "layoutMs": 17,
+      "styleMs": 15,
+      "taskMs": 92,
+      "heapMB": 1.5,
+      "nodes": 607,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "shownMs": 83,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 7,
+      "layoutMs": 16,
+      "styleMs": 15,
+      "taskMs": 101,
+      "heapMB": 1.5,
+      "nodes": 607,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "shownMs": 80,
+      "shownAfterInViewMs": 0,
+      "scriptMs": 8,
+      "layoutMs": 16,
+      "styleMs": 12,
+      "taskMs": 99,
+      "heapMB": 1.5,
+      "nodes": 607,
+      "canvases": 0,
+      "canvasMB": 0,
+      "arabicVisibleAsText": [
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    "median": {
+     "shownMs": 80,
+     "shownAfterInViewMs": 0,
+     "scriptMs": 7,
+     "layoutMs": 16,
+     "styleMs": 15,
+     "taskMs": 99,
+     "heapMB": 1.5,
+     "canvasMB": 0
+    }
+   },
+   "idle3s": {
+    "paints": 0,
+    "documentPaints": 0,
+    "recordedAreaViewports": 0,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "scroll": {
+    "paints": 0,
+    "documentPaints": 0,
+    "recordedAreaViewports": 0,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "idleInSilence3s": {
+    "paints": 6,
+    "documentPaints": 3,
+    "recordedAreaViewports": 7.2,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "selection": {
+    "copied": "أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ",
+    "matchesSource": true,
+    "selectedTextIsWhatIsSeen": true,
+    "seenAtThatPoint": "p.ar"
+   }
+  },
+  "baseline-canvas": {
+   "load": {
+    "runs": [
+     {
+      "shownMs": 751,
+      "shownAfterInViewMs": 444,
+      "scriptMs": 85,
+      "layoutMs": 201,
+      "styleMs": 127,
+      "taskMs": 983,
+      "heapMB": 2.1,
+      "nodes": 6701,
+      "canvases": 7,
+      "canvasMB": 2.74,
+      "arabicVisibleAsText": [
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "shownMs": 818,
+      "shownAfterInViewMs": 506,
+      "scriptMs": 81,
+      "layoutMs": 206,
+      "styleMs": 220,
+      "taskMs": 1127,
+      "heapMB": 2.1,
+      "nodes": 6701,
+      "canvases": 7,
+      "canvasMB": 2.74,
+      "arabicVisibleAsText": [
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "shownMs": 912,
+      "shownAfterInViewMs": 548,
+      "scriptMs": 94,
+      "layoutMs": 212,
+      "styleMs": 149,
+      "taskMs": 1310,
+      "heapMB": 2.1,
+      "nodes": 6701,
+      "canvases": 7,
+      "canvasMB": 2.74,
+      "arabicVisibleAsText": [
+       false,
+       false,
+       false
+      ]
+     }
+    ],
+    "median": {
+     "shownMs": 818,
+     "shownAfterInViewMs": 506,
+     "scriptMs": 85,
+     "layoutMs": 206,
+     "styleMs": 149,
+     "taskMs": 1127,
+     "heapMB": 2.1,
+     "canvasMB": 2.74
+    }
+   },
+   "idle3s": {
+    "paints": 0,
+    "documentPaints": 0,
+    "recordedAreaViewports": 0,
+    "rasterTasks": 0,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "scroll": {
+    "paints": 22,
+    "documentPaints": 6,
+    "recordedAreaViewports": 4987,
+    "rasterTasks": 111,
+    "drawFrames": 0,
+    "mainFrames": 0
+   },
+   "selection": {
+    "copied": "أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ",
+    "matchesSource": true,
+    "selectedTextIsWhatIsSeen": false,
+    "seenAtThatPoint": null
+   }
+  }
+ },
+ "identity_native_vs_optical": {
+  "sameText": true,
+  "sameAccessibilityTree": true,
+  "sameGeometry": true,
+  "elementsCompared": 17
+ }
+}
