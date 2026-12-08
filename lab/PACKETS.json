@@ -132,12 +132,27 @@
         "Gemini",
         "ChatGPT"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Run existing pinned instrument/browser judge, starting with one browser and viewport matrix. Claude is optional fallback, not required.",
       "acceptance": "JSON report and actual screenshots or precise environment blocker; no production changes.",
       "depends": [],
-      "attempts": []
+      "attempts": [
+        {
+          "token": "c02e0ec963844108",
+          "actor": "Claude",
+          "branch": "lab/work/j02a/c02e0ec963844108",
+          "start": "bf3dec2105ff4567a030a456633f10c3433488e5",
+          "at": 1796738738019
+        }
+      ],
+      "lease": {
+        "actor": "Claude",
+        "token": "c02e0ec963844108",
+        "branch": "lab/work/j02a/c02e0ec963844108",
+        "until": 1796740238019,
+        "start": "bf3dec2105ff4567a030a456633f10c3433488e5"
+      }
     },
     {
       "id": "J02B",
