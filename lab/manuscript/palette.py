@@ -34,7 +34,7 @@ P = dict(paper='#EFE6D3', paper2='#E6DAC3', ink='#231A12', inkSoft='#4A3D2E', go
 # Night folio: indigo-dyed parchment written in gold (the Blue Qur'an's materials), silvered gloss for secondary lines.
 N = dict(paper='#121829', paper2='#0D1220', ink='#E2C67E', inkSoft='#C3B796', gold='#C9A452', goldHi='#F2DC97', red='#D9705A', rule='#E2C67E')
 LIGHTS = {  # name: (CCT K, adaptation, exposure, azimuth deg [0=right,90=top], elevation deg, pigments)
-  'dawn': (7600, .80, .97, 20, 28, P),
+  'dawn': (11000, .62, .945, 20, 28, P),
   'day':  (5600, .86, 1.00, 90, 55, P),
   'dusk': (3300, .78, .975, 160, 22, P),
   'night':(2500, .86, 1.00, 230, 35, N),
@@ -49,6 +49,31 @@ for name,(T,ad,ex,az,el,pig) in LIGHTS.items():
     for fg,bg,need,why in ROLES:
         r=cr(hx(c[fg]),hx(c[bg])); passed=r>=need; ok&=passed
         report.append(f"{name:6} {fg:7} on {bg:6} {r:5.2f}:1  need {need}  {'PASS' if passed else 'FAIL'}  {why}")
+def lab(h):
+    r,g,b=[s2l(c) for c in hx(h)]
+    X=(0.4124*r+0.3576*g+0.1805*b)/0.95047; Y=0.2126*r+0.7152*g+0.0722*b; Z=(0.0193*r+0.1192*g+0.9505*b)/1.08883
+    f=lambda v: v**(1/3) if v>0.008856 else 7.787*v+16/116
+    return 116*f(Y)-16, 500*(f(X)-f(Y)), 200*(f(Y)-f(Z))
+def de2000(a,b):
+    import math
+    L1,a1,b1=lab(a); L2,a2,b2=lab(b); C1=math.hypot(a1,b1); C2=math.hypot(a2,b2); Cm=(C1+C2)/2
+    G=0.5*(1-math.sqrt(Cm**7/(Cm**7+25**7))); a1p,a2p=a1*(1+G),a2*(1+G); C1p,C2p=math.hypot(a1p,b1),math.hypot(a2p,b2)
+    h1=math.degrees(math.atan2(b1,a1p))%360; h2=math.degrees(math.atan2(b2,a2p))%360
+    dL=L2-L1; dC=C2p-C1p; dh=h2-h1
+    if C1p*C2p==0: dh=0
+    elif dh>180: dh-=360
+    elif dh<-180: dh+=360
+    dH=2*math.sqrt(C1p*C2p)*math.sin(math.radians(dh/2)); Lm=(L1+L2)/2; Cmp=(C1p+C2p)/2
+    hm=(h1+h2)/2 if abs(h1-h2)<=180 else (h1+h2+360)/2
+    T=1-0.17*math.cos(math.radians(hm-30))+0.24*math.cos(math.radians(2*hm))+0.32*math.cos(math.radians(3*hm+6))-0.20*math.cos(math.radians(4*hm-63))
+    SL=1+0.015*(Lm-50)**2/math.sqrt(20+(Lm-50)**2); SC=1+0.045*Cmp; SH=1+0.015*Cmp*T
+    RT=-2*math.sqrt(Cmp**7/(Cmp**7+25**7))*math.sin(math.radians(60*math.exp(-((hm-275)/25)**2)))
+    return math.sqrt((dL/SL)**2+(dC/SC)**2+(dH/SH)**2+RT*(dC/SC)*(dH/SH))
+names=list(out)
+for i in range(len(names)):
+    for j in range(i+1,len(names)):
+        e=de2000(out[names[i]]['paper'],out[names[j]]['paper']); passed=e>=4.0; ok&=passed
+        report.append(f"paper {names[i]:5} vs {names[j]:5}  dE00 {e:5.1f}  need 4.0  {'PASS' if passed else 'FAIL'}  the lights must be told apart")
 css=[]
 for name,c in out.items():
     sel=f":root:not([data-light]),[data-light={name}]" if name=='day' else f"[data-light={name}]"

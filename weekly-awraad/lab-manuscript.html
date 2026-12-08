@@ -16,8 +16,8 @@
   function g(k) { try { return JSON.parse(localStorage.getItem(K + k)); } catch (e) { return null; } }
   var p = g('prefs') || {}, L = p.light || 'auto';
   if (L === 'auto') {
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, h = new Date().getHours();
-    L = dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : 'dusk';
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, t = new Date(), h = t.getHours() + t.getMinutes() / 60;
+    L = dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night';
   }
   if (!/^(dawn|day|dusk|night)$/.test(L)) L = 'day';
   d.setAttribute('data-light', L);
@@ -27,9 +27,10 @@
   if (ly.ar !== false) on.push('ar'); if (ly.tr !== false) on.push('tr'); if (ly.tl !== false) on.push('tl');
   d.setAttribute('data-layers', on.length ? on.join(' ') : 'ar tr tl');
   var f = g('face'), face = 'probe';
-  if (f && f.ua === navigator.userAgent && f.v === 1 && /^(madinah|amiri)$/.test(f.face)) face = f.face;
+  if (f && f.ua === navigator.userAgent && f.v === 2 && /^(madinah|outline|amiri|system|withheld)$/.test(f.face)) face = f.face;
+  if (face === 'outline') { var o = document.createElement('link'); o.rel = 'preload'; o.as = 'fetch'; o.crossOrigin = 'anonymous'; o.href = 'lab-manuscript-outlines.json'; document.head.appendChild(o); }
   d.setAttribute('data-face', face);
-  if (face !== 'amiri') {
+  if (face === 'probe' || face === 'madinah') {
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
     l.href = 'fonts/KFGQPC-Uthmanic-Script-HAFS.woff2'; document.head.appendChild(l);
   }
@@ -194,7 +195,7 @@
        url('fonts/KFGQPC-Uthmanic-Script-HAFS.ttf') format('truetype'); }
 
 /* ── light: the same pigments under four illuminants (lab/manuscript/palette.py; WCAG contrast asserted for every role) ── */
-[data-light=dawn]{--paper:#EAE3D3;--paper-2:#E1D7C3;--ink:#221A12;--ink-soft:#483C2E;--gold:#916E2E;--gold-hi:#E4CC86;--red:#A5311F;--rule:#2A2017;--az:20;--el:28}
+[data-light=dawn]{--paper:#E2E1DD;--paper-2:#D9D5CC;--ink:#201913;--ink-soft:#453B31;--gold:#8B6D31;--gold-hi:#DCCA8C;--red:#9E3121;--rule:#282019;--az:20;--el:28}
 :root:not([data-light]),[data-light=day]{--paper:#F0E6D1;--paper-2:#E7DAC1;--ink:#231A12;--ink-soft:#4A3D2D;--gold:#95702D;--gold-hi:#EACF85;--red:#A9321F;--rule:#2B2117;--az:90;--el:55}
 [data-light=dusk]{--paper:#F9E1C3;--paper-2:#F0D5B4;--ink:#251910;--ink-soft:#4E3B2A;--gold:#9A6D2A;--gold-hi:#F3CB7B;--red:#AF311C;--rule:#2D2014;--az:160;--el:22}
 [data-light=night]{--paper:#141826;--paper-2:#0F121E;--ink:#EFC377;--ink-soft:#CFB58D;--gold:#D5A24D;--gold-hi:#FFD98E;--red:#E66E55;--rule:#EFC377;--az:230;--el:35}
@@ -217,7 +218,21 @@
   color-scheme: light;
 }
 [data-light=night] { color-scheme: dark; --lamp-shade: rgba(0, 0, 6, .30); --lamp-glow: rgba(255, 196, 110, .05); --veil: rgba(0, 0, 4, .62); }
-html[data-face=madinah] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', 'Amiri', serif; }
+html[data-face=madinah] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', serif; }
+html[data-face=amiri] { --ff-ar: 'Amiri', serif; }
+html[data-face=outline] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', serif; }
+.ar-o { display: none; }
+html[data-face=outline] .ar-o { display: block; text-align: center; font-family: var(--ff-ar); }
+html[data-face=outline] .ar-o svg { fill: currentColor; overflow: visible; }
+html[data-face=outline] :is(#daily-wird .wird-text, .lec-words) > .ar, html[data-face=outline] #daily-wird .section-title-ar {
+  position: absolute; left: 0; right: 0; margin: 0; color: transparent !important; -webkit-text-fill-color: transparent; filter: none !important; }
+#daily-wird .section-head { position: relative; }
+html[data-face=outline] .wird-text > .ar-o { font-size: calc(2.05rem * var(--scale)); line-height: 2.05; color: var(--ink); text-wrap: balance; }
+html[data-face=outline] .section-head > .ar-o { margin: .55rem 0 0; font-size: calc(2.75rem * var(--scale)); line-height: 1.85; color: var(--gold); }
+html[data-face=outline][data-optics=lit] .section-head > .ar-o { filter: drop-shadow(var(--relief-x) var(--relief-y) 0 var(--relief-c)); }
+html[data-face=outline] .lec-words > .ar-o { font-size: calc(clamp(2.5rem, 11.5vw, 5rem) * var(--scale)); line-height: 2; }
+html:not([data-layers~=ar]) .wird-text .ar-o { display: none !important; }
+html[data-face=system] { --ff-ar: serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--desk); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -247,7 +262,7 @@ button { font: inherit; color: inherit; }
 .lamp { z-index: 5; display: none;
   background: radial-gradient(130% 95% at var(--lamp-x, 50%) var(--lamp-y, 0%), var(--lamp-glow) 0%, transparent 42%, var(--lamp-shade) 100%); }
 [data-optics=lit] .lamp { display: block; }
-.veil { z-index: 6; background: var(--veil); opacity: 0; transition: opacity 4s ease; }
+.veil { z-index: 11; background: var(--veil); opacity: 0; transition: opacity 4s ease; }
 .in-silence .veil { opacity: 1; transition: opacity 9s ease; }
 .no-fade .veil { transition: none !important; }
 
@@ -275,8 +290,8 @@ button { font: inherit; color: inherit; }
 .jadwal .gild-sh { stroke: var(--relief-c); display: none; }
 [data-optics=lit] .jadwal .gild { stroke: var(--gild-paint); }
 [data-optics=lit] .jadwal .gild-sh { display: inline; }
-.jadwal .prick { stroke: var(--rule); stroke-width: .9; opacity: .3; transition: stroke .3s, opacity .3s; }
-.jadwal .prick.lit { stroke: var(--gold); stroke-width: 1.4; opacity: 1; }
+.jadwal .prick { stroke: var(--rule); stroke-width: .8; opacity: .32; transition: opacity .3s; }
+.jadwal .prick.lit { opacity: .62; }
 .jadwal .seal { opacity: 0; transition: opacity .8s ease .2s; }
 .jadwal .seal circle:first-child { fill: var(--red); }
 .jadwal .seal circle + circle { fill: none; stroke: var(--gold); stroke-width: 1; }
@@ -291,8 +306,12 @@ button { font: inherit; color: inherit; }
 html:not([data-layers~=ar]) .wird-text .ar, html:not([data-layers~=tr]) .wird-text .translit, html:not([data-layers~=tl]) .wird-text .transl { display: none; }
 /* while the Madinah hand is being asked whether it draws truly here, the Arabic keeps its place but shows nothing (still read aloud) */
 html[data-face=probe] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', 'Amiri', serif; }
-html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step-end; filter: none !important; }   /* shown regardless after 3.4 s, even if the script never runs */
-@keyframes lm-hold { from { color: transparent; -webkit-text-fill-color: transparent; } }
+html:is([data-face=probe], [data-face=withheld]) :is(.ar, .section-title-ar) { color: transparent !important; -webkit-text-fill-color: transparent; filter: none !important; }
+#daily-wird .wird-text { position: relative; }
+html:is([data-face=probe], [data-face=withheld]) #daily-wird .wird-text::before { position: absolute; left: 0; right: 0; top: .9em; text-align: center;
+  font: italic 400 .95rem/1.4 var(--ff-disp); color: var(--ink-soft); content: 'The Arabic is withheld here until this browser shows it can draw it faithfully (see the colophon).'; }
+html[data-face=probe] #daily-wird .wird-text::before { animation: lm-late 3.4s step-end both; }   /* only if the check has not finished: never for a moment on a quick load */
+@keyframes lm-late { from { visibility: hidden; } }
 
 #daily-wird .tashbih-wird { display: flex; width: calc(100% + .9rem); margin: 1.1rem -.45rem 0; border-top: .75px solid var(--hair) !important; min-height: 5.25rem; align-items: center; justify-content: center; gap: .55rem; padding: .3rem .5rem .5rem;
   background: transparent; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -300,17 +319,20 @@ html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step
 .tashbih-wird:active, .tashbih-wird.pressed { background: var(--press); }
 .tashbih-wird .n { font: 500 2.55rem/1 var(--ff-disp); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); min-width: 2.1ch; text-align: right; }
 .tashbih-wird .of { font: 400 .82rem/1.25 var(--ff-ui); color: var(--ink-soft); text-align: left; }
-.tashbih-wird .of b { display: block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .66rem; }
+
 .wird-entry.done .tashbih-wird .n { color: var(--red); }
 #daily-wird .aux { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0 .2rem; margin-top: .45rem; }
 .aux button { min-height: 44px; min-width: 44px; padding: 0 .75rem; background: none; border: 0; cursor: pointer;
   font: 600 .68rem var(--ff-ui); letter-spacing: .13em; text-transform: uppercase; color: var(--ink-soft); touch-action: manipulation; }
 .aux button[disabled] { opacity: .38; cursor: default; }
 .aux .since { font: 400 .74rem var(--ff-ui); color: var(--ink-soft); padding: 0 .5rem; }
+.aux .since:empty { display: none; }
+@media (min-width: 400px) { .aux .since::before { content: '· '; color: var(--gold); } }
+@media (max-width: 399px) { .aux .since { flex-basis: 100%; text-align: center; } }
 .aux .dot { color: var(--gold); }
 
 /* ── murāqabah ── */
-#daily-wird .muraqabah { position: relative; z-index: 7; text-align: center; margin: 3.2rem 0 0; padding: 0 0 .5rem; }
+#daily-wird .muraqabah { position: relative; z-index: 12; border-radius: 50% / 42%; text-align: center; margin: 3.2rem 0 0; padding: 0 0 .5rem; }
 .muraqabah-desc { margin: .7rem auto 0; max-width: 24rem; font: italic 400 calc(1.12rem * var(--scale))/1.5 var(--ff-disp); color: var(--ink-soft); }
 .m-wrap { position: relative; display: inline-block; margin-top: 1.4rem; }
 .muraqabah-btn { position: relative; z-index: 1; min-width: 11rem; min-height: 3.25rem; padding: .7rem 1.5rem; border-radius: 999px; cursor: pointer;
@@ -320,6 +342,8 @@ html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step
 .m-ring path { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: var(--off, 100); }
 .m-ring path.track { stroke: var(--gesso); transition: none; stroke-dasharray: none; }
 .in-silence .m-ring { opacity: 1; }
+.in-silence #daily-wird .muraqabah { background: var(--paper); box-shadow: 0 0 46px 34px var(--paper); }
+.in-silence .muraqabah-btn { background: transparent; }
 .in-silence .muraqabah-time { display: table; margin-left: auto; margin-right: auto; padding: .15rem .8rem; border-radius: 999px; background: var(--paper); color: var(--ink); }
 .muraqabah-time { min-height: 1.5em; margin: .9rem 0 0; font-variant-numeric: tabular-nums; font: 400 .85rem var(--ff-ui); color: var(--ink-soft); }
 .muraqabah-btn.complete { border-color: var(--red); color: var(--red); }
@@ -327,6 +351,8 @@ html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step
 /* ── colophon ── */
 .colophon { margin: 3.5rem 0 0; padding-top: 1.2rem; border-top: .75px solid var(--hair); font: 400 .78rem/1.6 var(--ff-ui); color: var(--ink-soft); }
 .colophon p { margin: 0 0 .45rem; }
+.colophon summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; letter-spacing: .04em; }
+.colophon details[open] summary { margin-bottom: .4rem; }
 .colophon b { font-weight: 600; }
 
 /* ── the dock: where the hand rests (bottom on a phone, the outer margin on a wide screen) ── */
@@ -335,9 +361,9 @@ html[data-face=probe] :is(.ar, .section-title-ar) { animation: lm-hold 3.4s step
   background: var(--paper-2); border-top: .75px solid var(--hair); font-family: var(--ff-ui); }
 .rail { flex: 1; display: flex; gap: .35rem; min-width: 0; }
 .rail a { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: .3rem; padding: 0 .3rem;
-  color: var(--ink-soft); text-decoration: none; font: 600 .66rem/1 var(--ff-ui); letter-spacing: .06em; touch-action: manipulation; }
+  color: var(--ink-soft); text-decoration: none; font: 600 .72rem/1 var(--ff-ui); letter-spacing: .04em; touch-action: manipulation; }
 .rail .bar { position: relative; height: 3px; background: var(--gesso); overflow: hidden; }
-.rail .bar i { will-change: transform; position: absolute; inset: 0; background: var(--gold); transform-origin: 100% 50%; transform: scaleX(var(--f, 0)); transition: transform .38s cubic-bezier(.2,.75,.25,1); }
+.rail .bar i { will-change: transform; position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .38s cubic-bezier(.2,.75,.25,1); }
 .rail .lbl { display: flex; justify-content: space-between; gap: .3rem; white-space: nowrap; overflow: hidden; }
 .rail .lbl span:first-child { overflow: hidden; text-overflow: clip; }
 @media (max-width: 479px) { .rail .rn { display: none; } }
@@ -370,19 +396,20 @@ dialog { color: var(--ink); }
 .lec-surface { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .lec-surface:focus-visible { outline: none; }
-.lectern:has(.lec-surface:focus-visible) .lec-n { outline: 1.5px solid var(--ink-soft); outline-offset: .3em; border-radius: 3px; }
+.lec-count { display: inline-block; margin-top: 1.4rem; padding: .3rem .9rem .4rem; border-radius: 6px; }
+.kbd .lectern:has(.lec-surface:focus-visible) .lec-count { outline: 1.5px solid var(--ink-soft); outline-offset: 2px; }
 .lec-surface.pressed { background: var(--press); }
 .lec-body { position: relative; z-index: 1; align-self: center; text-align: center; pointer-events: none; padding: 0 .4rem; }
 .lec-body .ar { font-size: calc(clamp(2.5rem, 11.5vw, 5rem) * var(--scale)); line-height: 2; }
 .lec-body .translit { font-size: calc(clamp(1.15rem, 4.4vw, 1.6rem) * var(--scale)); }
 .lec-body .transl { font-size: calc(clamp(1.05rem, 4vw, 1.4rem) * var(--scale)); max-width: 30rem; margin-left: auto; margin-right: auto; }
-.lec-n { display: inline-block; min-width: 2ch; margin-top: 1.4rem; font: 500 clamp(3.4rem, 15vw, 5.6rem)/1 var(--ff-disp); font-variant-numeric: lining-nums tabular-nums; }
+.lec-n { display: block; min-width: 2ch; font: 500 clamp(3.4rem, 15vw, 5.6rem)/1 var(--ff-disp); font-variant-numeric: lining-nums tabular-nums; }
 .lec-of { display: block; margin-top: .4rem; font: 400 .85rem var(--ff-ui); color: var(--ink-soft); }
 .lectern.done .lec-n { color: var(--red); }
 .lec-btn { pointer-events: auto; position: relative; z-index: 2; min-height: 44px; min-width: 44px; padding: 0 1rem; border-radius: 999px; border: .75px solid var(--hair);
   background: var(--paper); cursor: pointer; font: 600 .72rem var(--ff-ui); letter-spacing: .12em; text-transform: uppercase; touch-action: manipulation; }
 .lec-next { border-color: var(--gold); }
-@media (max-height: 520px) { .lec-body .ar { font-size: calc(2rem * var(--scale)); line-height: 1.8; } .lec-n { margin-top: .5rem; font-size: 3rem; } .lec-body .transl { display: none; } }
+@media (max-height: 520px) { .lec-body .ar { font-size: calc(2rem * var(--scale)); line-height: 1.8; } .lec-count { margin-top: .3rem; } .lec-n { font-size: 3rem; } .lec-body .transl { display: none; } }
 
 /* ── settings sheet ── */
 .sheet { width: min(32rem, 100%); max-height: 88vh; margin: auto auto 0; padding: 0; border: 0; border-radius: 14px 14px 0 0; background: var(--paper); box-shadow: 0 -12px 40px rgba(0,0,0,.22); }
@@ -411,11 +438,12 @@ dialog { color: var(--ink); }
 @media (min-width: 1180px) { .toast { bottom: calc(1.5rem + var(--safe-b)); } }
 
 /* ── motion, contrast, print ── */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } :not(.ar):not(.title-ar) { animation: none !important; } .in-silence .veil, .veil { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } :not(.wird-text) { animation: none !important; } .in-silence .veil, .veil { transition: none !important; } }
 @media (forced-colors: active) {
   .lamp, .veil, .jadwal .gild-sh { display: none !important; }
   .section-title-ar, .ar { filter: none !important; }
-  .jadwal .gild { stroke: Highlight !important; } .jadwal .hair, .jadwal .prick { stroke: CanvasText; fill: none; } .jadwal .gesso { stroke: GrayText; }
+  .jadwal .gild { stroke: Highlight !important; } .jadwal .hair { stroke: CanvasText; fill: none; } .jadwal .gesso { display: none; }
+  .jadwal .prick, .jadwal .prick.lit { stroke: CanvasText !important; opacity: 1 !important; }
   .rail .bar i { background: Highlight; forced-color-adjust: none; }
 }
 @media print {
@@ -477,12 +505,12 @@ dialog { color: var(--ink); }
   </div>
 </section>
 <!-- ═══ end of source ═══ -->
-  <footer class="colophon">
-    <p id="c-face">Arabic: asking this browser whether it draws the Madinah hand truly…</p>
+  <footer class="colophon"><details><summary>About this specimen and how its Arabic is set</summary>
+    <p id="c-face">Arabic: asking this browser which typeface it draws truly…</p>
     <p id="c-optics"></p>
     <p id="c-store"></p>
     <p>Lab challenger C01 on <b>lab/living-manuscript</b>. Text cut from the pinned baseline by script and verified on every test run. Not the published edition; not deployed.</p>
-  </footer>
+  </details></footer>
 </main>
 
 <nav class="dock" aria-label="The Wird">
@@ -495,7 +523,7 @@ dialog { color: var(--ink); }
   <div class="lec-frame-host"></div>
   <div class="lec">
     <div class="lec-top"><span class="lec-step"></span><button type="button" class="lec-btn lec-close">Close</button></div>
-    <div class="lec-body"><div class="wird-text lec-words"></div><span class="lec-n" aria-hidden="true">0</span><span class="lec-of" aria-hidden="true"></span></div>
+    <div class="lec-body"><div class="wird-text lec-words"></div><span class="lec-count" aria-hidden="true"><span class="lec-n">0</span><span class="lec-of"></span></span></div>
     <div class="lec-bot"><button type="button" class="lec-btn lec-undo">Undo</button><button type="button" class="lec-btn lec-next" hidden></button></div>
   </div>
   <button type="button" class="lec-surface" autofocus></button>
@@ -516,7 +544,7 @@ dialog { color: var(--ink); }
       <label><input type="radio" name="light" value="day"> Day</label>
       <label><input type="radio" name="light" value="dusk"> Dusk</label>
       <label><input type="radio" name="light" value="night"> Night</label></div>
-      <p class="note">The same paper, ink, gold and red, seen under the light of the hour. Night is gold on indigo.</p></fieldset>
+      <p class="note">Dawn, day and dusk: one paper, ink, gold and red under the light of the hour. Night: a second folio, gold on indigo, under a lamp.</p></fieldset>
     <fieldset><legend>Optics</legend><div class="opts">
       <label><input type="radio" name="optics" value="lit"> Material &amp; light</label>
       <label><input type="radio" name="optics" value="plain"> Plain type</label></div>
@@ -556,8 +584,8 @@ dialog { color: var(--ink); }
 
   /* ── light: where the lamp stands and what it does to the paper; only the fixed sheet of light and the folio's own tiles change ── */
   var LIGHTS = { dawn: [20, 28], day: [90, 55], dusk: [160, 22], night: [230, 35] }, grainCache = {};
-  function hourLight() { var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, h = new Date().getHours();
-    return dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : 'dusk'; }
+  function hourLight() { var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, t = new Date(), h = t.getHours() + t.getMinutes() / 60;
+    return dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night'; }
   function grain(name) {
     if (grainCache[name]) return grainCache[name];
     var a = LIGHTS[name], night = name === 'night', k = night ? .5 : .72, el = a[1] * Math.PI / 180, base = Math.sin(el);
@@ -588,7 +616,7 @@ dialog { color: var(--ink); }
     if (curLight !== name) { curLight = name; optNote(); }
   }
   function optNote() { $('#c-optics').textContent = prefs.optics === 'lit'
-      ? 'Optics: material & light. Paper, lamp and gilding are drawn around the live text under ' + curLight + ' light; only what is raised (the gold) casts a shadow. The words are never images.'
+      ? 'Optics: material & light. Paper, lamp and gilding are drawn around the live text under ' + curLight + ' light; on the page only what is raised, the gold, casts a shadow (the sheet itself lies on a desk). The words are never images.'
       : 'Optics: plain type. The same live text with no paper, light or relief.'; }
 
   /* ── the jadwal: one drawing for a panel or for the lectern's whole screen ── */
@@ -614,7 +642,7 @@ dialog { color: var(--ink); }
       W = Math.round(host.clientWidth); H = Math.round(host.clientHeight); if (!W || !H) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       outer.setAttribute('d', rp(.5)); inner.setAttribute('d', rp(I * 2 - .5)); gesso.setAttribute('d', rp(I)); gild.setAttribute('d', rp(I));
-      sh.setAttribute('d', rp(I)); pricks.forEach(function (p, k) { var q = at((k + 1) / 10, I), a = I + 2, b = I + (o.tick || 6);
+      sh.setAttribute('d', rp(I)); pricks.forEach(function (p, k) { var q = at((k + 1) / 10, I), a = 2.2, b = -2.2;
         p.setAttribute('x1', (q[0] + q[2] * a).toFixed(1)); p.setAttribute('y1', (q[1] + q[3] * a).toFixed(1)); p.setAttribute('x2', (q[0] + q[2] * b).toFixed(1)); p.setAttribute('y2', (q[1] + q[3] * b).toFixed(1)); });
       seal.setAttribute('transform', 'translate(' + (W - I) + ' ' + I + ')');
     }
@@ -634,66 +662,110 @@ dialog { color: var(--ink); }
     frames.push(api); return api;
   }
 
-  /* ── the Madinah hand, asked before it is shown. Canvas is used only to ask, never to draw the page: every mark must be inked,
-        every dot drawn, and no letter moved by its marks; a browser that fails is given Amiri, and the colophon says why. ── */
-  var FACE = "'KFGQPC Uthmanic Script HAFS'";
-  var PAIRS = [['أستغفر', 'أَسْتَغْفِرُ'], ['ٱلله', 'ٱللَّهَ'], ['ٱلعظيم', 'ٱلْعَظِيمَ'], ['سيدنا', 'سَيِّدِنَا'], ['محمد', 'مُحَمَّدٍ'], ['صل', 'صَلِّ'], ['وسلم', 'وَسَلِّمْ'], ['ٱلنور', 'ٱلنُّورِ']];
+  /* ── the Arabic is shown only in a typeface this browser has just proved it draws truly. Canvas is used only to ask, never to
+        draw the page: every mark inked, every dot drawn, no letter moved by its marks (the Divine Name included), and the page's
+        own line set to the same width. Asked in order: the Madinah hand, Amiri, the device's own Arabic face; if none passes,
+        the Arabic is withheld from sight (still in the page for screen readers and copying) and the colophon says why. ── */
+  var FACES = [
+    { id: 'madinah', css: "'KFGQPC Uthmanic Script HAFS'", short: 'the Madinah hand', name: 'the Madinah hand (KFGQPC Uthmanic Script HAFS, the font file unchanged)' },
+    { id: 'outline', css: "'KFGQPC Uthmanic Script HAFS'", short: "the Madinah hand's own outlines", name: "the Madinah hand's own outlines, shaped in advance by HarfBuzz from the unchanged font file (this browser's shaper is not used)" },
+    { id: 'amiri', css: "'Amiri'", short: 'Amiri', name: 'Amiri' },
+    { id: 'system', css: 'serif', short: "the device's own Arabic face", name: "this device's own Arabic typeface" }];
+  var PAIRS = [['أستغفر', 'أَسْتَغْفِرُ'], ['ٱلله', 'ٱللَّهَ'], ['الله', 'اللَّهُ'], ['ٱلعظيم', 'ٱلْعَظِيمَ'], ['سيدنا', 'سَيِّدِنَا'], ['محمد', 'مُحَمَّدٍ'], ['صل', 'صَلِّ'],
+               ['وسلم', 'وَسَلِّمْ'], ['ٱلنور', 'ٱلنُّورِ'], ['الورد', 'الْوِرْدُ'], ['اليومي', 'الْيَوْمِيُّ']];
   var DOTS = [['ثثث', 'ببب'], ['شش', 'سس'], ['تتت', 'ٮٮٮ'], ['سَيِّدِنَا', 'سَٮِّدِٮَا']];          // one skeleton, more dots: the first must carry more ink
   var faceInfo = null;
-  function probe() {
+  function probe(F) {
     var r = { ok: false, sure: true, why: '', m: {} };
     try {
-      if (!document.fonts || !document.fonts.check('48px ' + FACE, 'ٱللَّهُ')) { r.sure = false; r.why = 'the Madinah font had not arrived'; return r; }
-      var lines = $$('#daily-wird .wird-text .ar').map(function (p) { return p.textContent; });
-      var span = document.createElement('span'); span.setAttribute('aria-hidden', 'true');
-      span.style.cssText = 'position:absolute;left:-99999px;top:0;white-space:nowrap;font:400 48px ' + FACE + ';direction:rtl;letter-spacing:0;word-spacing:0';
+      if (F.id !== 'system' && (!document.fonts || !document.fonts.check('48px ' + F.css, 'ٱللَّهُ'))) { r.sure = false; r.why = 'its font had not arrived'; return r; }
+      var lines = $$('#daily-wird .wird-text .ar').map(function (p) { return p.textContent; }).concat([$('#daily-wird .section-title-ar').textContent]);
+      var span = document.createElement('span'); span.setAttribute('aria-hidden', 'true'); span.lang = 'ar';
+      span.style.cssText = 'position:absolute;left:-99999px;top:0;white-space:nowrap;font:400 48px ' + F.css + ';direction:rtl;letter-spacing:0;word-spacing:0';
       document.body.appendChild(span);
-      var c = document.createElement('canvas'), S = 420, Hh = 180; c.width = S; c.height = Hh;
+      var c = document.createElement('canvas'), S = 440, Hh = 200; c.width = S; c.height = Hh; c.lang = 'ar';
       var x = c.getContext('2d', { willReadFrequently: true });
       if (!x || !x.getImageData) { span.remove(); r.why = 'this browser cannot be asked (no canvas)'; return r; }
-      x.font = '400 48px ' + FACE; x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
+      x.font = '400 48px ' + F.css; x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
       var gap = 0;
       lines.forEach(function (t) { span.textContent = t; var dw = span.getBoundingClientRect().width, cw = x.measureText(t).width; gap = Math.max(gap, Math.abs(dw - cw) / Math.max(1, dw)); });
       span.remove(); r.m.width = +(gap * 100).toFixed(2);
-      if (gap > 0.02) { r.why = 'the page and the probe set the line ' + r.m.width + '% apart'; return r; }
-      function ink(t) { x.clearRect(0, 0, S, Hh); x.fillText(t, S - 24, 112); var a = x.getImageData(0, 0, S, Hh).data, n = 0, m = new Uint8Array(a.length >> 2);
+      if (gap > 0.02) { r.why = 'the page and the probe set its line ' + r.m.width + '% apart'; return r; }
+      function ink(t) { x.clearRect(0, 0, S, Hh); x.fillText(t, S - 24, 122); var a = x.getImageData(0, 0, S, Hh).data, n = 0, m = new Uint8Array(a.length >> 2);
         for (var q = 3, j = 0; q < a.length; q += 4, j++) { m[j] = a[q]; if (a[q] > 96) n++; } return { n: n, m: m }; }
-      var minMark = 9, minHold = 1, sum = 0, minDot = 9, worst = '';
+      var minMark = 9, sumMark = 0, minHold = 1, sum = 0, minDot = 9, sumDot = 0, worst = '', held = '';
       PAIRS.forEach(function (p) { var A = ink(p[0]), B = ink(p[1]), n = 0, k = 0;
         for (var j = 0; j < A.m.length; j++) if (A.m[j] > 128) { n++; if (B.m[j] > 64) k++; }
-        var hold = n ? k / n : 0, mark = A.n ? B.n / A.n : 0; sum += hold;
-        if (hold < minHold) minHold = hold; if (mark < minMark) { minMark = mark; worst = p[1]; } });
-      DOTS.forEach(function (p) { var A = ink(p[0]), B = ink(p[1]); var ratio = B.n ? A.n / B.n : 0; if (ratio < minDot) minDot = ratio; });
-      r.m.marks = +((minMark - 1) * 100).toFixed(1); r.m.hold = +(minHold * 100).toFixed(1); r.m.holdMean = +(sum / PAIRS.length * 100).toFixed(1); r.m.dots = +((minDot - 1) * 100).toFixed(1);
-      if (minMark < 1.03) { r.why = 'its vowel marks are not drawn (' + worst + ': +' + r.m.marks + '% ink)'; return r; }
-      if (minDot < 1.04) { r.why = 'its letter dots are not drawn (+' + r.m.dots + '% ink)'; return r; }
-      if (minHold < 0.7 || sum / PAIRS.length < 0.9) { r.why = 'its marks move the letters (' + r.m.hold + '% held)'; return r; }
+        var hold = n ? k / n : 0, mark = A.n ? B.n / A.n : 0; sum += hold; sumMark += mark;
+        if (hold < minHold) { minHold = hold; held = p[1]; } if (mark < minMark) { minMark = mark; worst = p[1]; } });
+      DOTS.forEach(function (p) { var A = ink(p[0]), B = ink(p[1]); var ratio = B.n ? A.n / B.n : 0; sumDot += ratio; if (ratio < minDot) minDot = ratio; });
+      r.m.marks = +((minMark - 1) * 100).toFixed(1); r.m.marksMean = +((sumMark / PAIRS.length - 1) * 100).toFixed(1);
+      r.m.hold = +(minHold * 100).toFixed(1); r.m.holdMean = +(sum / PAIRS.length * 100).toFixed(1); r.m.dots = +((minDot - 1) * 100).toFixed(1);
+      if (minMark < 1.02 || sumMark / PAIRS.length < 1.06) { r.why = 'its vowel marks are not all drawn (' + worst + ': +' + r.m.marks + '% ink)'; return r; }
+      r.m.dotsMean = +((sumDot / DOTS.length - 1) * 100).toFixed(1);   // a dropped dot measures ~0%; the faintest true pair ~4%
+      if (minDot < 1.02 || sumDot / DOTS.length < 1.08) { r.why = 'its letter dots are not all drawn (+' + r.m.dots + '% ink)'; return r; }
+      if (minHold < 0.7 || sum / PAIRS.length < 0.9) { r.why = 'its marks move the letters (' + held + ': ' + r.m.hold + '% held in place)'; return r; }
       r.ok = true; return r;
     } catch (e) { r.why = 'the probe failed (' + (e && e.message) + ')'; return r; }
   }
+  /* the outlines are fetched only by a browser whose own shaper failed; every word is checked against the source before use */
+  var O = null, oTried = null;
+  function loadOutlines() {
+    if (oTried) return oTried;
+    return (oTried = fetch('lab-manuscript-outlines.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.meta || j.meta.sha256 !== '59e20b2403687a67854fd199861abed3528068c035d2689898465d5faf39bb31' || !j.lines) return null;
+      var need = arabicEls().map(function (e) { return e.textContent; });
+      if (!need.every(function (t) { var w = j.lines[t]; return w && w.map(function (x) { return x.t; }).join(' ') === t; })) return null;
+      O = j; return j; }).catch(function () { return null; }));
+  }
+  function arabicEls() { return $$('#daily-wird .section-title-ar, #daily-wird .wird-text > .ar'); }
+  function outlineOf(el) {
+    var words = O && O.lines[el.textContent]; if (!words) return null;
+    var m = O.meta, k = 0, ok = true, box = document.createElement('div'); box.className = 'ar-o'; box.dir = 'rtl'; box.setAttribute('aria-hidden', 'true');
+    function word(tok) { var w = words[k++]; if (!w || w.t !== tok) { ok = false; return document.createTextNode(''); }
+      var g = document.createElementNS(NS, 'svg'); g.setAttribute('viewBox', '0 ' + -m.ascent + ' ' + w.w + ' ' + (m.ascent + m.descent));
+      g.style.width = (w.w / m.upem) + 'em'; g.style.height = ((m.ascent + m.descent) / m.upem) + 'em'; g.style.verticalAlign = (-m.descent / m.upem) + 'em';
+      var path = document.createElementNS(NS, 'path'); path.setAttribute('d', w.d); g.appendChild(path); return g; }
+    (function walk(src, dst) { [].forEach.call(src.childNodes, function (n) {
+      if (n.nodeType === 3) n.data.split(' ').forEach(function (tok, i) { if (i) dst.appendChild(document.createTextNode(' ')); if (tok) dst.appendChild(word(tok)); });
+      else if (n.nodeType === 1) { var sp = document.createElement('span'); sp.className = n.className; walk(n, sp); dst.appendChild(sp); } }); })(el, box);
+    return ok && k === words.length ? box : null;
+  }
+  function placeOutlines(on, scope) {
+    $$('.ar-o', scope).forEach(function (b) { b.remove(); });
+    if (!on) return true;
+    var els = scope ? $$('.ar', scope) : arabicEls();
+    return els.every(function (e) { var b = outlineOf(e); if (!b) return false; e.parentNode.insertBefore(b, e.nextSibling); return true; });
+  }
   function setFace(face, info) {
-    faceInfo = info; d.setAttribute('data-face', face); var m = info && info.m, el = $('#c-face');
-    if (face === 'madinah') el.textContent = 'Arabic: set in the Madinah hand (KFGQPC Uthmanic Script HAFS, the font file unchanged), because this browser drew every mark and dot of it in place' +
-      (m && m.marks != null ? ' (marks +' + m.marks + '% ink, dots +' + m.dots + '%, letters held ' + m.hold + '%).' : '.');
-    else el.textContent = 'Arabic: set in Amiri. The Madinah hand is withheld in this browser because ' + ((info && info.why) || 'it could not be confirmed') + '. The words are the same either way.';
+    if (!placeOutlines(face === 'outline')) { placeOutlines(false); face = 'withheld'; info = { reasons: (info && info.reasons || []).concat(['the outlines did not match the source']) }; }
+    faceInfo = info; d.setAttribute('data-face', face); var m = info && info.m, el = $('#c-face'), F = FACES.filter(function (f) { return f.id === face; })[0];
+    var before = info && info.reasons && info.reasons.length ? ' Withheld here: ' + info.reasons.join('; ') + '.' : '';
+    if (face === 'outline') el.textContent = 'Arabic: drawn from ' + F.name + ', because this browser cannot set it faithfully itself.' + before +
+      ' Each word was checked against the source before it was drawn; the live text lies beneath, unchanged, for screen readers, search and copying.';
+    else if (F) el.textContent = 'Arabic: set in ' + F.name + ', because this browser drew every mark and dot of it in place' +
+      (m && m.marks != null ? ' (marks +' + m.marksMean + '% ink on average, dots +' + m.dots + '%, letters held ' + m.hold + '%).' : '.') + before + ' The words are the same in any face.';
+    else el.textContent = 'Arabic: withheld from sight. No typeface available to this browser drew every mark and dot in place' + (before ? ':' + before.replace(' Withheld here:', '') : '.') +
+      ' The Arabic remains in the page for screen readers and copying; the transliteration and translation are shown.';
     frames.forEach(function (f) { f.layout(); });
   }
   function settleFace(face, info) { if (!placeOn) { setFace(face, info); requestAnimationFrame(placeStart); } else keepPlace(function () { setFace(face, info); }); }
   function runProbe() {
-    var start = d.getAttribute('data-face'), settled = start !== 'probe', timer = 0;
-    if (!settled) timer = setTimeout(function () { if (d.getAttribute('data-face') === 'probe') { settled = true; settleFace('amiri', { why: 'the Madinah font was slow to arrive (it will be asked again next time)' }); } }, 2600);
-    var ask = function () {
-      var r = probe(); clearTimeout(timer);
-      if (r.sure) put('face', { ua: navigator.userAgent, v: 1, face: r.ok ? 'madinah' : 'amiri', why: r.why, m: r.m, at: Date.now() });
-      var face = r.ok ? 'madinah' : 'amiri';
-      if (!settled || d.getAttribute('data-face') === 'probe') { settled = true; settleFace(face, r); }
-      else if (d.getAttribute('data-face') === face) settleFace(face, r);
-      else if (r.sure && !r.ok) settleFace('amiri', r);                                   // a cached yes that is now a no is undone at once
-      d.setAttribute('data-probe', JSON.stringify({ ok: r.ok, sure: r.sure, why: r.why, m: r.m }));
+    var i = 0, reasons = [], sure = true, fm = /lm-face=(madinah|outline|amiri|system)/.exec(location.hash), forced = fm && fm[1];   /* testing only */
+    function finish(face, r) {
+      r = r || { m: {} }; r.reasons = reasons;
+      if (sure) put('face', { ua: navigator.userAgent, v: 2, face: face, why: reasons.join('; '), m: r.m, at: Date.now() });
+      settleFace(face, r);                                                   // a cached answer that is now different is undone at once
+      d.setAttribute('data-probe', JSON.stringify({ face: face, ok: face !== 'withheld', sure: sure, reasons: reasons, m: r.m }));
       if (!placeOn) requestAnimationFrame(placeStart);
-    };
-    if (!document.fonts || !document.fonts.load) { clearTimeout(timer); settleFace('amiri', { why: 'it cannot report its fonts' }); return; }
-    document.fonts.load('48px ' + FACE, 'ٱللَّهُ').then(ask, ask);
+    }
+    (function next() {
+      if (i >= FACES.length) { finish('withheld'); return; }
+      var F = FACES[i++], go = function () { var r = probe(F); if (r.ok) finish(F.id, r); else { if (!r.sure) sure = false; reasons.push(F.short + ' (' + r.why + ')'); next(); } };
+      if (forced && forced !== F.id) { reasons.push(F.short + ' (skipped: face forced for testing)'); sure = false; next(); return; }
+      if (F.id === 'outline') { loadOutlines().then(function (j) { if (j) finish('outline', { m: {} }); else { reasons.push(F.short + ' (unavailable)'); next(); } }); return; }
+      if (F.id === 'system' || !document.fonts || !document.fonts.load) go(); else document.fonts.load('48px ' + F.css, 'ٱللَّهُ').then(go, go);
+    })();
   }
 
   /* ── counting ── */
@@ -703,12 +775,13 @@ dialog { color: var(--ink); }
     var btn = $('.tashbih-wird', li), key = btn.getAttribute('data-key'), target = parseInt(btn.getAttribute('data-target'), 10);
     if (!key || !(target > 0) || String(target) !== btn.getAttribute('data-target')) throw new Error('source counter unreadable');
     var name = NAMES[key] || key;
-    btn.innerHTML = '<span class="n">0</span><span class="of"><b>Count</b>of ' + target + '</span>';
+    btn.innerHTML = '<span class="sr">' + name + ', </span><span class="n">0</span> <span class="of">of ' + target + '</span><span class="sr st"></span>';
+    btn.removeAttribute('aria-label');
     var aux = document.createElement('div'); aux.className = 'aux';
     aux.innerHTML = '<button type="button" class="undo">Undo</button><span class="dot" aria-hidden="true">·</span><button type="button" class="reset">Reset</button>' +
       '<span class="dot" aria-hidden="true">·</span><button type="button" class="open">Lectern</button><span class="since"></span>';
     li.parentNode.insertBefore(aux, li.nextSibling);
-    var x = { li: li, i: i, key: key, name: name, target: target, btn: btn, num: $('.n', btn), undo: $('.undo', aux), reset: $('.reset', aux), open: $('.open', aux), since: $('.since', aux), words: $('.wird-text', li) };
+    var x = { li: li, i: i, key: key, name: name, target: target, btn: btn, num: $('.n', btn), st: $('.st', btn), undo: $('.undo', aux), reset: $('.reset', aux), open: $('.open', aux), since: $('.since', aux), words: $('.wird-text', li) };
     x.undo.setAttribute('aria-label', 'Undo one ' + name); x.reset.setAttribute('aria-label', 'Reset ' + name); x.open.setAttribute('aria-label', 'Lectern: ' + name + ' full screen');
     x.frame = Frame(li, { inset: 4.5 });
     return x;
@@ -723,11 +796,11 @@ dialog { color: var(--ink); }
   function render(x) {
     var n = counts[x.key].n, t = x.target, done = n >= t, c = counts[x.key];
     x.num.textContent = n; x.li.classList.toggle('done', done);
-    x.btn.setAttribute('aria-label', 'Count ' + x.name + ', ' + n + ' of ' + t + (done ? ', complete' : ''));
+    x.st.textContent = done ? ', complete' : '';
     x.frame.set(n, t); x.undo.disabled = !n; x.reset.disabled = !n;
-    x.since.textContent = c.t0 && n ? '· begun ' + hhmm(c.t0) : '';
+    x.since.textContent = c.t0 && n ? 'begun ' + hhmm(c.t0) : '';
     if (x.rail) { x.rail.style.setProperty('--f', (n / t).toFixed(4)); x.railN.textContent = n; x.rail.classList.toggle('done', done);
-      x.rail.setAttribute('aria-label', x.name + ', ' + n + ' of ' + t + (done ? ', complete' : '') + '. Go to it.'); }
+      x.railSr.textContent = ' of ' + t + (done ? ', complete' : '') + '. Go to it.'; }
     if (lec.x === x) lecRender();
     anewCheck();
   }
@@ -739,9 +812,9 @@ dialog { color: var(--ink); }
     if (n === x.target) { var nx = list[x.i + 1]; say(x.name + ' complete, ' + n + ' of ' + n + '. ' + (nx ? 'Next: ' + nx.name + '.' : 'All three are complete. Next: the silence.')); }
     else if (n % 25 === 0) say(x.name + ' ' + n + ' of ' + x.target + '.');
   }
-  function undo(x) { if (setN(x, counts[x.key].n - 1)) say(x.name + ' ' + counts[x.key].n + ' of ' + x.target + '.'); }
+  function undo(x) { if (setN(x, counts[x.key].n - 1)) say(x.name + ' ' + counts[x.key].n + ' of ' + x.target + '.'); if (document.activeElement === x.undo && x.undo.disabled) x.btn.focus({ preventScroll: true }); }
   function reset(x) { var prev = JSON.parse(JSON.stringify(counts[x.key])); if (!prev.n) return;
-    setN(x, 0); toast(x.name + ' reset from ' + prev.n + '.', function () { counts[x.key] = prev; put('counts', counts); render(x); say(x.name + ' restored to ' + prev.n + '.'); }); }
+    setN(x, 0); toast(x.name + ' reset from ' + prev.n + '.', function () { counts[x.key] = prev; put('counts', counts); render(x); say(x.name + ' restored to ' + prev.n + '.'); x.btn.focus({ preventScroll: true }); }, x.btn); }
   function anewAll() { var snap = JSON.parse(JSON.stringify(counts)); if (!list.some(function (x) { return snap[x.key].n; })) { toast('All three are already at zero.'); return; }
     list.forEach(function (x) { counts[x.key] = { n: 0, t0: null, t: Date.now() }; }); put('counts', counts); list.forEach(render);
     toast('The Wird begins anew.', function () { counts = snap; put('counts', counts); list.forEach(render); say('Counts restored.'); }); }
@@ -779,17 +852,22 @@ dialog { color: var(--ink); }
 
   /* ── toast with undo ── */
   var tEl = $('.toast'), tT = 0, tUndo = null;
-  function toast(msg, fn) { $('span', tEl).textContent = msg; tUndo = fn || null; $('button', tEl).hidden = !fn; tEl.hidden = false; clearTimeout(tT); tT = setTimeout(hideToast, 7000); }
-  function hideToast() { tEl.hidden = true; tUndo = null; }
+  var tBack = null;
+  function toast(msg, fn, back) { $('span', tEl).textContent = msg; tUndo = fn || null; tBack = back || null; $('button', tEl).hidden = !fn; tEl.hidden = false; clearTimeout(tT); tT = setTimeout(hideToast, 7000);
+    if (fn && back) $('button', tEl).focus({ preventScroll: true }); }
+  function hideToast() { var had = tEl.contains(document.activeElement); tEl.hidden = true; tUndo = null; if (had && tBack) tBack.focus({ preventScroll: true }); }
+  tEl.addEventListener('focusin', function () { clearTimeout(tT); }); tEl.addEventListener('pointerenter', function () { clearTimeout(tT); });
+  tEl.addEventListener('focusout', function () { clearTimeout(tT); tT = setTimeout(hideToast, 4000); }); tEl.addEventListener('pointerleave', function () { clearTimeout(tT); tT = setTimeout(hideToast, 4000); });
   $('button', tEl).addEventListener('click', function () { var f = tUndo; hideToast(); if (f) f(); });
 
   /* ── the lectern ── */
-  var lec = { dlg: $('#lectern'), open: false, x: null }, lecFrame = Frame($('.lec-frame-host', lec.dlg), { inset: 6, tick: 9 });
+  var lec = { dlg: $('#lectern'), open: false, x: null }, lecFrame = Frame($('.lec-frame-host', lec.dlg), { inset: 6 });
   var lSurface = $('.lec-surface', lec.dlg), lWords = $('.lec-words', lec.dlg), lN = $('.lec-n', lec.dlg), lOf = $('.lec-of', lec.dlg),
       lStep = $('.lec-step', lec.dlg), lNext = $('.lec-next', lec.dlg), lUndo = $('.lec-undo', lec.dlg);
   function lecShow(x) {
     lec.x = x; lWords.textContent = '';
     $$('p', x.words).forEach(function (p) { lWords.appendChild(p.cloneNode(true)); });
+    if (d.getAttribute('data-face') === 'outline') placeOutlines(true, lWords);
     lStep.textContent = (x.i + 1) + ' of ' + list.length + ' · ' + x.name; lecRender();
   }
   function lecRender() {
@@ -817,12 +895,12 @@ dialog { color: var(--ink); }
   var rail = $('.rail');
   list.forEach(function (x) {
     var a = document.createElement('a'); a.href = '#daily-wird';
-    a.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span></span><span class="rn">0</span></span>';
-    $('.lbl span', a).textContent = x.name; rail.appendChild(a); x.rail = a; x.railN = $('.rn', a);
+    a.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span></span> <span class="rn">0</span></span><span class="sr"></span>';
+    $('.lbl span', a).textContent = x.name; rail.appendChild(a); x.rail = a; x.railN = $('.rn', a); x.railSr = a.lastChild;
     a.addEventListener('click', function (e) { e.preventDefault(); x.li.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' }); x.btn.focus({ preventScroll: true }); });
   });
   var silA = document.createElement('a'); silA.href = '#muraqabah'; silA.className = 'sil';
-  silA.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span>Silence</span><span class="rn"></span></span>'; rail.appendChild(silA);
+  silA.innerHTML = '<span class="bar"><i></i></span><span class="lbl"><span>Silence</span><span class="rn"></span></span><span class="sr"></span>'; rail.appendChild(silA);
   silA.addEventListener('click', function (e) { e.preventDefault(); toSilence(false); });
 
   list.forEach(function (x) {
@@ -851,7 +929,7 @@ dialog { color: var(--ink); }
     $('.track', sSvg).setAttribute('d', dd); sRing.setAttribute('d', dd); }
   if (window.ResizeObserver) new ResizeObserver(ringLayout).observe(sBtn); ringLayout();
   if (!SPAN) { sBtn.disabled = true; sState.textContent = 'The length of the silence could not be read from the source, so it is not offered.'; }
-  function silRail(f, label) { silA.style.setProperty('--f', f.toFixed(4)); silA.setAttribute('aria-label', label); silA.classList.toggle('done', f >= 1); }
+  function silRail(f, label) { silA.style.setProperty('--f', f.toFixed(4)); silA.lastChild.textContent = ', ' + label.replace(/^Silence, /, ''); silA.classList.toggle('done', f >= 1); }
   var sil = { running: false, rec: null, iv: 0, back: 0 };
   function silStart() { var now = Date.now(); sil.rec = { start: now, end: now + SPAN }; put('silence', sil.rec); silEnter(false); say('Silence begun. It ends at ' + hhmm(sil.rec.end) + '.'); }
   function silEnter(resumed) {
@@ -922,6 +1000,9 @@ dialog { color: var(--ink); }
   $('.anew-all', form).addEventListener('click', function () { dlg.close(); anewAll(); });
   $('.dock .set').addEventListener('click', function () { syncForm(); dlg.showModal(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  addEventListener('keydown', function (e) { if (/^(Tab|Enter| |Arrow|Escape)/.test(e.key)) d.classList.add('kbd'); }, true);
+  addEventListener('pointerdown', function () { d.classList.remove('kbd'); }, true);
 
   /* ── begin ── */
   silRail(0, 'Silence, three minutes. Go to it.'); storeNote(); applyPrefs(); silLoad(); runProbe(); anewCheck();

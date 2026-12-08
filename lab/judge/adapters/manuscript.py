@@ -1,7 +1,7 @@
 """Interaction adapter for weekly-awraad/lab-manuscript.html (C01, Living Manuscript).
 Same contract as the instrument adapter in run.py: every behaviour is driven through the page's own controls and read
 back from what a reader sees (numerals, button text, dialog state), never from the page's internal variables."""
-import json
+import json, re
 
 def run(page, context, check, require, overflow, screenshot, url, out, engine, viewport, checks):
     B = page.locator('#daily-wird .tashbih-wird')
@@ -11,10 +11,16 @@ def run(page, context, check, require, overflow, screenshot, url, out, engine, v
 
     def face():
         f = page.evaluate("document.documentElement.dataset.face"); probe = json.loads(page.evaluate("document.documentElement.dataset.probe||'{}'"))
-        col = page.locator('#c-face').inner_text()
-        require(f in ('madinah', 'amiri'), f)
-        require(col.startswith('Arabic: set in ' + ('the Madinah hand' if f == 'madinah' else 'Amiri')), col)
-        require((f == 'madinah') == bool(probe.get('ok')), repr(probe))
+        col = page.locator('#c-face').text_content()
+        require(f in ('madinah', 'outline', 'amiri', 'system', 'withheld'), f)
+        start = {'madinah': 'Arabic: set in the Madinah hand', 'outline': "Arabic: drawn from the Madinah hand's own outlines", 'amiri': 'Arabic: set in Amiri',
+                 'system': "Arabic: set in this device's own", 'withheld': 'Arabic: withheld'}[f]
+        require(col.startswith(start), col); require(probe.get('face') == f, repr(probe))
+        vis = page.locator('#daily-wird .wird-text .ar').first.evaluate("e=>getComputedStyle(e).color!=='rgba(0, 0, 0, 0)'")
+        require(vis == (f not in ('withheld', 'outline')), 'live Arabic visibility must follow the probe')
+        blocks = page.locator('#daily-wird .ar-o').count()
+        require(blocks == (4 if f == 'outline' else 0), 'outline blocks %d for face %s' % (blocks, f))
+        if f == 'outline': require(page.locator('#daily-wird .wird-text > .ar-o').first.is_visible(), 'outlines not shown')
         checks.append({'name': 'observation_arabic_face', 'pass': True, 'detail': f + ' ' + json.dumps(probe, ensure_ascii=False)})
     check('arabic_face_probe_and_colophon_agree', face)
 
@@ -44,12 +50,14 @@ def run(page, context, check, require, overflow, screenshot, url, out, engine, v
     def cap():
         b = B.nth(0)
         for _ in range(98): b.evaluate('e=>e.click()')
-        require(n(0) == 100, 'reach 100'); require('100 of 100, complete' in (b.get_attribute('aria-label') or ''), b.get_attribute('aria-label'))
+        require(n(0) == 100, 'reach 100'); require(re.sub(r'\s+', ' ', b.text_content()).endswith('100 of 100, complete'), b.text_content())
         require('done' in (page.locator('#daily-wird .wird-entry').nth(0).get_attribute('class') or ''), 'complete state')
         b.evaluate('e=>e.click()'); require(n(0) == 100, 'counter exceeded target')
         aux(0, 'undo').click(); require(n(0) == 99)
-        aux(0, 'reset').click(); require(n(0) == 0, 'reset'); require(page.locator('.toast').is_visible(), 'undo toast')
-        page.locator('.toast button').click(); require(n(0) == 99, 'toast undo restores')
+        aux(0, 'reset').focus(); page.keyboard.press('Enter'); require(n(0) == 0, 'reset'); require(page.locator('.toast').is_visible(), 'undo toast')
+        require(page.evaluate("document.activeElement===document.querySelector('.toast button')"), 'focus must move to the toast Undo, not fall to <body>')
+        page.keyboard.press('Enter'); require(n(0) == 99, 'toast undo restores')
+        require(page.evaluate("document.activeElement===document.querySelectorAll('#daily-wird .tashbih-wird')[0]"), 'focus returns to the counter after Undo')
         aux(0, 'reset').click(); require(n(0) == 0)
         require(n(1) == 1, 'reset cross-talk')
     check('cap_undo_reset_toast_undo', cap)
@@ -110,12 +118,19 @@ def run(page, context, check, require, overflow, screenshot, url, out, engine, v
         require(t.inner_text() == '3:00', 'idle clock face ' + t.inner_text())
         m.click(); require(m.inner_text().lower() == 'end silence'); require('until' in t.inner_text())
         require(page.evaluate("document.documentElement.classList.contains('in-silence')"))
+        page.wait_for_timeout(200); page.evaluate("document.querySelector('.veil').style.transition='none'")
+        cr = page.evaluate('''()=>{const L=c=>{const v=c.match(/[\\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+          const bg=L(getComputedStyle(document.querySelector('#daily-wird .muraqabah')).backgroundColor);
+          return [...document.querySelectorAll('#daily-wird .muraqabah p, #muraq-btn')].map(e=>{const f=L(getComputedStyle(e).color);return +( (Math.max(f,bg)+.05)/(Math.min(f,bg)+.05) ).toFixed(2)})}''')
+        require(min(cr) >= 4.5, 'silence text contrast on its lit pool: %r' % cr)
+        require(page.evaluate("+getComputedStyle(document.querySelector('.veil')).zIndex > +getComputedStyle(document.querySelector('.dock')).zIndex"), 'dock must sit under the lowered lamp')
         screenshot('candidate-silence')
         page.clock.fast_forward(60000); page.reload(wait_until='load'); page.wait_for_function("document.documentElement.dataset.face!=='probe'", timeout=8000)
         require(t.inner_text().startswith('Silence resumed'), 'resume after reload: ' + t.inner_text())
         page.clock.fast_forward(118000); require(m.inner_text().lower() == 'end silence', 'ended early: ' + m.inner_text())
         page.clock.fast_forward(3000); require(m.inner_text().lower() == 'complete', 'not complete at 181s: ' + m.inner_text())
         require(t.inner_text().startswith('Silence complete'), t.inner_text())
+        require(not page.evaluate("document.documentElement.classList.contains('in-silence')"), 'lamp not raised')
         require(not page.evaluate("document.documentElement.classList.contains('in-silence')"), 'light did not return')
         m.click(); require(m.inner_text().lower() == 'end silence'); m.click(); require(t.inner_text() == '3:00', 'end early restores ' + t.inner_text())
         m.click()
@@ -131,13 +146,14 @@ def run(page, context, check, require, overflow, screenshot, url, out, engine, v
         p2.goto(url, wait_until='load'); p2.wait_for_function("document.documentElement.dataset.face!=='probe'", timeout=8000)
         b = p2.locator('#daily-wird .tashbih-wird').nth(2); before = int(b.locator('.n').inner_text()); b.click()
         require(int(b.locator('.n').inner_text()) == before + 1, 'count without storage')
-        require('not keeping' in p2.locator('#c-store').inner_text(), p2.locator('#c-store').inner_text())
+        require('not keeping' in p2.locator('#c-store').text_content(), p2.locator('#c-store').text_content())
         require(not errs, repr(errs)); p2.close()
     check('storage_refused_counts_still_work_and_say_so', storage_blocked)
 
     def cached_face():
         f = page.evaluate("document.documentElement.dataset.face")
-        page.evaluate("localStorage.setItem('lab-lm:v1:face',JSON.stringify({ua:navigator.userAgent,v:1,face:'madinah'}))")
+        wrong = 'amiri' if f == 'madinah' else 'madinah'
+        page.evaluate("w=>localStorage.setItem('lab-lm:v1:face',JSON.stringify({ua:navigator.userAgent,v:2,face:w}))", wrong)
         page.reload(wait_until='load'); page.wait_for_timeout(1500)
         g = page.evaluate("document.documentElement.dataset.face"); require(g == f, 'a cached yes must be re-asked: %s -> %s' % (f, g))
     check('cached_face_reverified_fail_closed', cached_face)

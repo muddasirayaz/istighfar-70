@@ -1,13 +1,13 @@
 {
  "dawn": {
-  "paper": "#EAE3D3",
-  "paper2": "#E1D7C3",
-  "ink": "#221A12",
-  "inkSoft": "#483C2E",
-  "gold": "#916E2E",
-  "goldHi": "#E4CC86",
-  "red": "#A5311F",
-  "rule": "#2A2017",
+  "paper": "#E2E1DD",
+  "paper2": "#D9D5CC",
+  "ink": "#201913",
+  "inkSoft": "#453B31",
+  "gold": "#8B6D31",
+  "goldHi": "#DCCA8C",
+  "red": "#9E3121",
+  "rule": "#282019",
   "az": 20,
   "el": 28
  },
