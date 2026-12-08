@@ -1,3 +1,6 @@
+## Mandatory owner design gate
+Read [DESIGN-LEDGER.md](DESIGN-LEDGER.md) first. Keep original opening emblem; retire Seven Thresholds visual direction. Owner observes faster scrolling: isolate and test the relevant subtractive CSS against original before adopting. Other appearances undecided. Preserve engineering evidence separately. No production change.
+
 # Current handoff — interruption-resistant relay v2
 Read [PROTOCOL.md](relay/PROTOCOL.md) first, then [PACKETS.json](PACKETS.json). The packet ledger supersedes old fixed agent ownership and task queue for execution. Work only on isolated lease attempt branches. Recover old unpushed work before restarting if available. No waiting for Claude; available agents claim eligible packets, checkpoint, and yield. Preserve the two hard constraints and main. Existing browser judge: lab/judge/README.md. Original first-cycle instructions retained below as historical context, superseded by v2 branch/claim rules.
 

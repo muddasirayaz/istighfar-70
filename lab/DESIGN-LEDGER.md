@@ -1,0 +1,20 @@
+# Design decision and salvage ledger
+Owner artistic judgment and technical evidence are separate. Read before visual work. 
+## 2026-12-08 — owner review of Seven Thresholds (ad335df)
+Exact feedback: “The only thing I like from this is The little icon opening at the beginning”
+Additional observation: “The physical rendering seems faster in this version for some reason as well as I scroll through”
+
+| ID | Element | Disposition | Evidence and next action |
+|---|---|---|---|
+| VD001 | Opening animated geometric emblem | OWNER APPROVED — retain | Original baseline 98dfcec weekly-awraad/index.html div#veil, svg.veil-mark; opening markup matches ad335df. Keep geometry, timing, reduced-motion path. |
+| VD002 | Seven Thresholds visual redesign, atlas and passage-length motifs | RETIRED visual direction | Owner liked only the opening icon. Keep branch and evidence; do not revive without new approval. |
+| VD003 | Original live publication | Visual baseline for next experiments | Pinned 98dfcec; preserve immutable source and original reading experience. |
+| VD004 | Faster-feeling rendering and scrolling | OWNER OBSERVED BENEFIT — retain investigation | Owner reports improvement on viewed ad335df preview. No measured speedup or attribution yet. Candidate causes: hidden grain/mottle/foxing/stain/pointer-light/vignette layers; disabled toolbar backdrop blur; disabled folio animation/transition; section will-change:auto; removed header ornament. Original shaping/carving engine remains. Different hosting/cache may confound. Isolate individual changes on original baseline and compare same device/origin/cache/viewport and scroll trace; measure frame-time percentiles, paint/raster, long tasks, visible Arabic correctness, and subjective comparison. Retain only proven beneficial changes; do not require atlas to keep them. |
+| VD005 | Manuscript lighting and font validation | TECHNICAL CANDIDATE | C01B 6b24cb2; not owner-approved aesthetic, full-publication coverage open. |
+| VD006 | Counter reliability and timer persistence | TECHNICAL CANDIDATE | G01A e62b5cb; preserve tested engineering; small phone initial reachability open. |
+| VD007 | Reading anchor and mobile reachability | TECHNICAL CANDIDATE | J02B 8063735; preserve tested engineering, not necessarily appearance. |
+| VD008 | Exact source, passage addressing, regression harness | RETAIN ENGINEERING | F01A 2f844d1 and relay judge. Full-publication runtime open. |
+| VD009 | Other challenger appearances | UNDECIDED | No explicit owner visual acceptance. |
+
+## Rules
+Preserve approved elements; retire rejected directions without deleting historical code/evidence. Do not equate test passes with artistic approval. Separate observed improvements from measured and causally verified improvements. Next visual experiments must use the original publication as baseline, preserve emblem, and show fully loaded interactive reading experience. Do not add navigation or visual effects merely to demonstrate novelty. No production changes without explicit authorization. Source immutable, cross-platform functionality required. Append future feedback with exact wording, scope, artifact, decision, and verification state.

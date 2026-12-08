@@ -8,3 +8,6 @@ Evaluation harness v0.1: lab/judge/run.py, README.md and evidence-initial.json; 
 
 ## Interruptible relay v2
 Use lab/PACKETS.json and lab/relay/PROTOCOL.md for all new execution. Ten small dependency-aware packets; short leases and attempt isolation, checkpoint-first, portable Node CLI, fallback agents. 14/14 pure state-machine tests passed in JS isolate; CLI end-to-end Git integration untested. No automatic invocation. Existing Claude work not visible on remote; recover locally if available, otherwise independent packet can proceed. No changes to main or candidate branches.
+
+## Owner review 2026-12-08
+DESIGN-LEDGER.md records approved opening emblem, retired Seven Thresholds aesthetic, observed faster-feeling rendering/scroll (not measured), technical salvage candidates. Original visual baseline; do not continue A01X aesthetic work without new approval.
