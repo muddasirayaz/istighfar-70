@@ -1,0 +1,51 @@
+[
+  {
+    "id": "VD001",
+    "status": "approved",
+    "component": "Opening emblem",
+    "sha": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+    "integration": "retained unchanged"
+  },
+  {
+    "id": "VD002",
+    "status": "retired",
+    "component": "Seven Thresholds atlas",
+    "sha": "ad335df5b47be73437eeb2e5a010df456a343c73",
+    "integration": "excluded"
+  },
+  {
+    "id": "VD004",
+    "status": "investigate",
+    "component": "Scroll/render performance",
+    "sha": "ad335df5b47be73437eeb2e5a010df456a343c73",
+    "integration": "Claude independent work; not ported"
+  },
+  {
+    "id": "VD005",
+    "status": "candidate",
+    "component": "Coherent light and Arabic shaping",
+    "sha": "6b24cb2c89db82330473adaa1683ba6767926397",
+    "integration": "not ported, full source verification first"
+  },
+  {
+    "id": "VD006",
+    "status": "candidate",
+    "component": "Counter and timer reliability",
+    "sha": "b91d75962bdc24df076ca13d9b6df5b2940c791d",
+    "integration": "not ported; inspect latest evidence"
+  },
+  {
+    "id": "VD007",
+    "status": "candidate",
+    "component": "Anchor and reachability",
+    "sha": "80637353ff1c0a37a3dd78d64fcbb0d391ed12b2",
+    "integration": "not ported"
+  },
+  {
+    "id": "VD008",
+    "status": "retain engineering",
+    "component": "Source parity and full-publication gate",
+    "sha": "2f844d1f91a2d7f3eb7b3dbf22585bfcf3878d47",
+    "integration": "source parity retained; browser gate pending"
+  }
+]

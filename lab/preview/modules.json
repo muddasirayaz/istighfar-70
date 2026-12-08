@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "originalBlob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "modules": [
+    {
+      "id": "translation",
+      "name": "Translation typography",
+      "description": "Upright English, slightly larger type and generous line spacing.",
+      "css": "html[data-lab-translation=\"on\"] #reading .transl{font-style:normal;font-size:1.18rem;line-height:1.72;max-width:58ch}",
+      "status": "undecided"
+    },
+    {
+      "id": "references",
+      "name": "Readable source references",
+      "description": "Larger, more legible page references and section metadata.",
+      "css": "html[data-lab-references=\"on\"] #reading .passage-source{font-size:.82rem;letter-spacing:.035em;color:var(--ink-soft);line-height:1.35}html[data-lab-references=\"on\"] #reading .section-meta{font-size:.8rem;letter-spacing:.055em;line-height:1.45;color:var(--ink-soft)}",
+      "status": "undecided"
+    },
+    {
+      "id": "rhythm",
+      "name": "Prose reading rhythm",
+      "description": "More breathing room between prose passages, without altering the poetry.",
+      "css": "html[data-lab-rhythm=\"on\"] #reading :is(#s1,#s2,#s3,#s6) .passage{padding-block:clamp(1.9rem,4vw,2.7rem)}html[data-lab-rhythm=\"on\"] #reading :is(#s1,#s2,#s3,#s6) .translit{margin-bottom:.8rem}",
+      "status": "undecided"
+    }
+  ],
+  "control": "weekly-awraad/lab-review.html",
+  "gallery": "weekly-awraad/preview/index.html",
+  "policy": "Only human-approved changes may be promoted; review record does not constitute approval."
+}

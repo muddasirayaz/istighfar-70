@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "configuration 0",
+      "pass": true
+    },
+    {
+      "name": "configuration 1",
+      "pass": true
+    },
+    {
+      "name": "configuration 2",
+      "pass": true
+    },
+    {
+      "name": "configuration 3",
+      "pass": true
+    },
+    {
+      "name": "configuration 4",
+      "pass": true
+    },
+    {
+      "name": "configuration 5",
+      "pass": true
+    },
+    {
+      "name": "configuration 6",
+      "pass": true
+    },
+    {
+      "name": "configuration 7",
+      "pass": true
+    },
+    {
+      "name": "unknown/duplicate flags",
+      "pass": true
+    },
+    {
+      "name": "malformed percent encoding",
+      "pass": true
+    },
+    {
+      "name": "encoded comma",
+      "pass": true
+    },
+    {
+      "name": "invalid section",
+      "pass": true
+    },
+    {
+      "name": "exact source main",
+      "pass": true
+    },
+    {
+      "name": "approved emblem exact",
+      "pass": true
+    },
+    {
+      "name": "no service worker register",
+      "pass": true
+    },
+    {
+      "name": "isolated storage literals",
+      "pass": true
+    },
+    {
+      "name": "scoped module rules",
+      "pass": true
+    },
+    {
+      "name": "gallery JS compiles",
+      "pass": true
+    }
+  ],
+  "scope": "Static and pure JavaScript; not browser verification"
+}
