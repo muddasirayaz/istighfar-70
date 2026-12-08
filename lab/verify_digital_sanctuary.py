@@ -16,7 +16,7 @@ EXPECTED_STRINGS = {
     "eyebrow": "Daily Practice",
     "section_ar": "الْوِرْدُ الْيَوْمِيُّ",
     "section_en": "The Daily Wird",
-    "section_meta": "After Fajr &amp; after Maghrib / ʿIshāʾ",
+    "section_meta": "After Fajr &amp; after Maghrib /\u00a0ʿIshāʾ",
     "istighfar_ar": "أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ",
     "istighfar_tr": "Astaghfiru Allāha al-ʿAẓīm",
     "istighfar_tl": "I seek forgiveness of Allah, the Magnificent",
@@ -219,11 +219,13 @@ def run_audit(html_path):
         and "restoreMuraqOnLoad" in text
         and "visibilitychange" in text
         and "pagehide" in text
-        and 'data-active-station="muraqabah"' in text
+        and 'html[data-chrome="receded"]' in text
+        and "state.activeStation === 'muraqabah'" in text
+        and "el.inert = receded" in text
         and "muraq-complete-bar" in text
     )
     add("muraqabah_wallclock_and_station_scoped_dimming", muraq_persist,
-        "muraqEndAt persisted + restoreMuraqOnLoad + visibilitychange + pagehide + station-scoped silence dimming + completion bar verified")
+        "muraqEndAt persisted + restoreMuraqOnLoad + visibilitychange + pagehide + station-scoped silence recession (inert, single predicate) + completion bar verified")
 
     # 11. Screen-reader announcement on two-step reset arming + Esc immersion exit + RTL-safe skip link
     sr_reset_esc = (

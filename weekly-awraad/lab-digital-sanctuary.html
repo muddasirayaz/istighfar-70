@@ -205,27 +205,14 @@ body {
 body.focus-immersed .sanctuary-header,
 body.focus-immersed .sanctuary-footer { display: none; }
 
-html[data-view="folio"] body.silence-active .exp-banner,
-html[data-view="folio"] body.silence-active .sanctuary-header,
-html[data-view="folio"] body.silence-active .station-nav,
-html[data-view="folio"] body.silence-active .controls-bar,
-html[data-view="folio"] body.silence-active .sanctuary-footer,
-html[data-view="chamber"][data-active-station="muraqabah"] body.silence-active .exp-banner,
-html[data-view="chamber"][data-active-station="muraqabah"] body.silence-active .sanctuary-header,
-html[data-view="chamber"][data-active-station="muraqabah"] body.silence-active .station-nav,
-html[data-view="chamber"][data-active-station="muraqabah"] body.silence-active .controls-bar,
-html[data-view="chamber"][data-active-station="muraqabah"] body.silence-active .sanctuary-footer {
+html[data-chrome="receded"] .exp-banner,
+html[data-chrome="receded"] .sanctuary-header,
+html[data-chrome="receded"] .station-nav,
+html[data-chrome="receded"] .controls-bar,
+html[data-chrome="receded"] .sanctuary-footer {
+  /* Receded chrome is inert (see applyChromeRecession): inactive, unfocusable, unclickable,
+     so its low opacity is never the contrast of an operable control. */
   opacity: 0.18;
-}
-
-body.silence-active .exp-banner:hover,
-body.silence-active .sanctuary-header:hover,
-body.silence-active .station-nav:hover,
-body.silence-active .controls-bar:hover,
-body.silence-active .sanctuary-footer:hover,
-body.silence-active .station-nav:focus-within,
-body.silence-active .controls-bar:focus-within {
-  opacity: 1 !important;
 }
 
 /* Outer Shell */
@@ -947,9 +934,28 @@ body.silence-active .breath-star {
 
 /* Narrow Mobile Layout (360px - 480px) */
 @media (max-width: 480px) {
-  .station-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .controls-primary { justify-content: center; }
-  .tap-pad { min-height: 80px; }
+  /* First-viewport budget (G2): the count pad must sit inside the initial viewport at
+     360x800, 390x844 and 430x932 without scrolling. Chrome compacts; no control is removed,
+     touch targets stay >= 44px, the station order and Chamber architecture are unchanged. */
+  .exp-banner { font-size: 0.58rem; letter-spacing: 0.05em; line-height: 1.35; padding: 0.22rem 0.5rem; }
+  .sanctuary-shell { gap: 0.45rem; padding-top: 0.4rem; }
+  .bismillah { line-height: 1.45; }
+  .zawiyah-ar { line-height: 1.45; }
+  .title-row { padding: 0.25rem 0.25rem; gap: 0 0.5rem; }
+  .controls-bar { padding: 0.3rem 0.4rem; gap: 0.3rem; }
+  .controls-primary { justify-content: center; gap: 0.3rem; }
+  .station-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+  .station-tab { padding: 0.28rem 0.12rem; min-height: 44px; }
+  .tab-name { font-size: 0.7rem; }
+  .station-card { padding: 0.75rem 0.7rem; gap: 0.55rem; }
+  .compass-wrap { width: 132px; height: 132px; }
+  .tap-pad { min-height: 72px; }
+}
+@media (max-width: 380px) {
+  /* 360px: keep the lineage line and the Istighfār translation from wrapping (measured +44px). */
+  .zawiyah-en, .tariqah-line { letter-spacing: 0.06em; font-size: 0.64rem; }
+  .station-card { padding-inline: 0.55rem; }
+  .station-card[data-station="istighfar"] .liturgy-block { padding-inline: 0.5rem; }
 }
 
 /* Reduced Motion — Full Compliance */
@@ -997,7 +1003,7 @@ body.silence-active .breath-star {
         <span class="heading-ar" lang="ar" dir="rtl">الْوِرْدُ الْيَوْمِيُّ</span>
         <span class="heading-en">The Daily Wird</span>
       </h1>
-      <p class="meta-line">After Fajr &amp; after Maghrib / ʿIshāʾ</p>
+      <p class="meta-line">After Fajr &amp; after Maghrib / ʿIshāʾ</p>
     </div>
   </header>
 
@@ -1264,7 +1270,6 @@ body.silence-active .breath-star {
   var TARGET = 100;
   var BEADS_PER_ROUND = 33;
   var SILENCE_SECONDS = 180;
-  var DEBOUNCE_MS = 120;
   var STATIONS = ['istighfar', 'tahlil', 'salawat', 'muraqabah'];
   var STATION_NAMES = {
     istighfar: 'Station I: Istighfār',
@@ -1296,7 +1301,6 @@ body.silence-active .breath-star {
   };
 
   var state = loadState();
-  var lastTapTime = { istighfar: 0, tahlil: 0, salawat: 0 };
   var resetTimers = {};
   var audioCtx = null;
   var muraqTimerId = null;
@@ -1634,10 +1638,6 @@ body.silence-active .breath-star {
   }
 
   function incrementDhikr(key) {
-    var now = Date.now();
-    if (now - (lastTapTime[key] || 0) < DEBOUNCE_MS) return;
-    lastTapTime[key] = now;
-
     var cur = state.counts[key] || 0;
     if (cur >= TARGET) return;
     cur += 1;
@@ -1795,6 +1795,29 @@ body.silence-active .breath-star {
     if (tabBtn) tabBtn.classList.toggle('is-done', state.muraqComplete);
 
     document.body.classList.toggle('silence-active', muraqRunning);
+    applyChromeRecession();
+  }
+
+  /* Single predicate for the silence recession; CSS keys off html[data-chrome]. Without native
+     inert support the chrome simply stays present (no operable-but-faded state). */
+  var RECEDE_SEL = '.exp-banner, .sanctuary-header, .station-nav, .controls-bar, .sanctuary-footer';
+  var INERT_OK = typeof HTMLElement !== 'undefined' && 'inert' in HTMLElement.prototype;
+  var chromeReceded = false;
+  function applyChromeRecession() {
+    var receded = INERT_OK && muraqRunning && (state.view === 'folio' || state.activeStation === 'muraqabah');
+    if (receded === chromeReceded) return;
+    chromeReceded = receded;
+    var focusInside = false;
+    document.querySelectorAll(RECEDE_SEL).forEach(function (el) {
+      if (receded && el.contains(document.activeElement)) focusInside = true;
+      el.inert = receded;
+    });
+    if (receded) document.documentElement.setAttribute('data-chrome', 'receded');
+    else document.documentElement.removeAttribute('data-chrome');
+    if (focusInside) {
+      var t = document.getElementById('muraq-toggle');
+      if (t) t.focus({ preventScroll: true });
+    }
   }
 
   function stopMuraqInterval() {
@@ -1885,6 +1908,7 @@ body.silence-active .breath-star {
   /* Navigation, Strict WAI-ARIA 1.2 View Semantics & Folio Scroll-Sync */
   function syncAriaSemantics() {
     document.documentElement.setAttribute('data-active-station', state.activeStation);
+    applyChromeRecession();
     var nav = document.getElementById('station-nav');
     var isChamber = state.view === 'chamber';
     if (nav) {
@@ -2223,6 +2247,18 @@ body.silence-active .breath-star {
       applyWaqt();
     }
   }, 60000);
+
+  /* One activation per physical key press: OS auto-repeat never re-activates a control
+     (count, undo, or the two-step reset arm+confirm), and never repeats the Space/undo shortcuts. */
+  document.addEventListener('keydown', function (ev) {
+    if (!ev.repeat) return;
+    var t = ev.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar' || ev.key === 'Backspace' || ev.key === '-') {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
 
   /* Desktop Keyboard Ergonomics — Space/Undo scoped to Chamber view; Esc exits Focus/Eyes-Closed */
   document.addEventListener('keydown', function (ev) {

@@ -1,0 +1,128 @@
+{
+ "engine": "webkit",
+ "url": "http://localhost/weekly-awraad/lab-digital-sanctuary.html",
+ "gates": {
+  "G1_counting": {
+   "heldEnterOnPad": 1,
+   "heldSpaceOnBody": 1,
+   "threeDomClicksSameTick": 3,
+   "threeMouseClicks": 3,
+   "threeTouchTaps": 3,
+   "pass": true
+  },
+  "G2_reach": {
+   "sizes": {
+    "390x844": {
+     "padTop": 699,
+     "padBottom": 771,
+     "arTop": 423,
+     "vh": 844,
+     "sx": 0,
+     "docW": 390,
+     "inView": true,
+     "otherStations": {
+      "tahlil": [
+       752,
+       824
+      ],
+      "salawat": [
+       861,
+       933
+      ]
+     },
+     "noHScroll": true
+    },
+    "360x800": {
+     "padTop": 714,
+     "padBottom": 786,
+     "arTop": 437,
+     "vh": 800,
+     "sx": 0,
+     "docW": 360,
+     "inView": true,
+     "otherStations": {
+      "tahlil": [
+       767,
+       839
+      ],
+      "salawat": [
+       875,
+       947
+      ]
+     },
+     "noHScroll": true
+    },
+    "430x932": {
+     "padTop": 699,
+     "padBottom": 771,
+     "arTop": 423,
+     "vh": 932,
+     "sx": 0,
+     "docW": 430,
+     "inView": true,
+     "otherStations": {
+      "tahlil": [
+       752,
+       824
+      ],
+      "salawat": [
+       849,
+       921
+      ]
+     },
+     "noHScroll": true
+    },
+    "375x667": {
+     "padTop": 698,
+     "padBottom": 770,
+     "arTop": 422,
+     "vh": 667,
+     "sx": 0,
+     "docW": 375,
+     "inView": false,
+     "otherStations": {
+      "tahlil": [
+       751,
+       823
+      ],
+      "salawat": [
+       860,
+       932
+      ]
+     },
+     "noHScroll": true
+    }
+   },
+   "pass": true
+  },
+  "G3_silence_focus": {
+   "stops": [
+    {
+     "id": "skip-link",
+     "label": "Skip to Daily Wird",
+     "op": 1
+    },
+    {
+     "id": "muraq-toggle",
+     "label": "Pause Silence\n          Tap ",
+     "op": 1
+    },
+    {
+     "id": "muraq-veil",
+     "label": "Veil Clock",
+     "op": 1
+    },
+    {
+     "id": "muraq-reset",
+     "label": "Reset 3:00",
+     "op": 1
+    }
+   ],
+   "silence": true,
+   "lowOpacityStops": [],
+   "stillRunning": true,
+   "pass": true,
+   "errors": []
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "sourceTexts": 23,
+ "missing": [
+  "After Fajr & after Maghrib /\u00a0\u02bfIsh\u0101\u02be"
+ ],
+ "inOrder": true,
+ "pass": false,
+ "control_nbsp_removed_fails": "n/a (no NBSP in candidate)",
+ "control_mark_removed_fails": true
+}
