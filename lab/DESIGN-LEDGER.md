@@ -21,3 +21,10 @@ Preserve approved elements; retire rejected directions without deleting historic
 
 ## Modular review laboratory (P01X)
 Commit 127f76c54c7e91fe03eec4a3586eb5dc22115347 on lab/preview. All-off original control; three undecided opt-in candidates (translation typography, source-reference legibility, prose rhythm). No candidate adopted. Feedback export is draft only; coordinator records explicit owner decisions here. Exact source and opening verified; 18 static checks pass. Runtime and reliable hosting pending; do not claim fully loaded preview. Claude's performance work remains independent. See lab/preview/README.md.
+
+## Gemini creative-direction review — S00X 9a1e7b7 (owner relayed)
+Source: Gemini's user-provided review; Gemini reports Drive file GEMINI_CREATIVE_DIRECTION_REVIEW_S00X.md. Not an owner approval.
+- GCR01: Jadwal ruling and margin-aligned Latin typography. CANDIDATE, implemented as independent `jadwal` flag on lab/preview 4e05e9639afe93403c4a5d927d5c78f34bceef07; Daily Wird only. 27 static checks passed, actual browser review pending. Original colours, Arabic engine and source unchanged. No new Lane gloss content.
+- GCR02: Relight original paper/ink/gold/rubric red rather than introduce additional S00X palettes. CANDIDATE; not implemented. Verify contrast for each state and preserve the approved opening. Four-pigment constraint is Gemini's recommendation, not a new owner hard constraint.
+- GCR03: Tactile counting and frame-dissolving silence. CANDIDATE; not implemented. Verify reachability, timer persistence, accessible focus, paint/scroll behaviour.
+- GCR04: S00X 100dvh overflow-hidden utility shell. Review recommendation: discard for the next original-manuscript candidate; preserve historic branch/evidence. Do not treat Gemini's recommendation as explicit owner aesthetic decision. Native text and local assets alone do not prove correct glyphs or offline behaviour. Gemini noted fallback fonts and incomplete raw pixel evidence. Claude's performance work independent.

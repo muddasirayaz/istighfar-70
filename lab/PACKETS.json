@@ -468,16 +468,24 @@
           "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
           "at": 1796768746000,
           "reason": "Owner-authorized isolated incremental review infrastructure; no interference with performance work"
+        },
+        {
+          "token": "904a4a2a156095f1",
+          "actor": "ChatGPT",
+          "branch": "lab/preview",
+          "start": "127f76c54c7e91fe03eec4a3586eb5dc22115347",
+          "at": 1796768897000,
+          "reason": "Incorporate Gemini's red-team as independent unapproved experiment"
         }
       ],
       "checkpoint": {
-        "sha": "127f76c54c7e91fe03eec4a3586eb5dc22115347",
+        "sha": "4e05e9639afe93403c4a5d927d5c78f34bceef07",
         "branch": "lab/preview",
         "actor": "ChatGPT",
-        "token": "accb28cdf8cd9699",
-        "at": 1796768746000,
-        "next": "Verify on real-origin local server with repository assets using lab/preview/judge.py; test gallery interactions and native mobile browser. Establish stable isolated hosting only with owner approval. Receive owner feedback for each module and update design ledger; do not integrate unapproved changes.",
-        "evidence": "18/18 static and pure JS checks; eight module combinations, exact original main and opening markup; original index blob unchanged. Review blob accb28cdf8cd9699c16efcc897b090b1e8c593dc and gallery e2ebcc8b058bfd87f752b42944f46e460b1a5542. Three undecided typography/metadata/prose spacing CSS modules, all-off control, section selector and copyable review record. Salvage registry references prior evidence, not integrated components. Browser harness implemented not executed. Third-party rawcdn URL could not be verified; no hosted preview or actual fonts/physical device claims."
+        "token": "904a4a2a156095f1",
+        "at": 1796768897000,
+        "next": "Verify real-origin gallery and compare jadwal-only vs all-off at 320,390,1440 with actual fonts, contrast and layout, then obtain owner feedback. Four-pigment relighting and tactile counting/silence await separate design and engineering experiments.",
+        "evidence": "Gemini jadwal/marginal text candidate added. 27/27 static and pure JS checks, including all 16 flags and exact original main/emblem. CSS scoped to Daily Wird; no Arabic renderer or new scroll listeners, no measured paint claim. Exact reader blob 904a4a2a156095f169a37ecaa9a53a76b4bbbcf1. Browser, real font and hosting verification pending; no owner approval."
       }
     }
   ]
