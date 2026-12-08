@@ -1,0 +1,32 @@
+{
+ "webkit": {
+  "controlled": true,
+  "after_server_gone": {
+   "count": "5",
+   "face": "outline",
+   "madinah": true
+  },
+  "edition": "not served",
+  "pass": true
+ },
+ "chromium": {
+  "controlled": true,
+  "after_server_gone": {
+   "count": "5",
+   "face": "madinah",
+   "madinah": true
+  },
+  "edition": "not served",
+  "pass": true
+ },
+ "firefox": {
+  "controlled": true,
+  "after_server_gone": {
+   "count": "5",
+   "face": "madinah",
+   "madinah": true
+  },
+  "edition": "not served",
+  "pass": true
+ }
+}

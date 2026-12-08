@@ -1,0 +1,59 @@
+[
+ {
+  "engine": "chromium",
+  "online": {
+   "scope": "http://127.0.0.1:8767/weekly-awraad/lab-manuscript",
+   "controlled": true,
+   "caches": [
+    "lab-lm-0d7a916a8dae"
+   ],
+   "entries": 16
+  },
+  "offline": {
+   "count": "7",
+   "face": "madinah",
+   "madinahLoaded": true,
+   "cormorant": true,
+   "offlineLine": "Offline: kept on this device after the first visit (page, fonts and outlines); a connected visit always fetches the current build first.",
+   "sectionBytes": 8810
+  },
+  "edition_offline": "not served (Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.)",
+  "pass": true,
+  "errors": []
+ },
+ {
+  "engine": "firefox",
+  "online": {
+   "scope": "http://127.0.0.1:8767/weekly-awraad/lab-manuscript",
+   "controlled": true,
+   "caches": [
+    "lab-lm-0d7a916a8dae"
+   ],
+   "entries": 16
+  },
+  "offline": {
+   "count": "7",
+   "face": "madinah",
+   "madinahLoaded": true,
+   "cormorant": true,
+   "offlineLine": "Offline: kept on this device after the first visit (page, fonts and outlines); a connected visit always fetches the current build first.",
+   "sectionBytes": 8810
+  },
+  "edition_offline": "not served (Page.goto: NS_ERROR_OFFLINE)",
+  "pass": true,
+  "errors": []
+ },
+ {
+  "engine": "webkit",
+  "online": {
+   "scope": "http://127.0.0.1:8767/weekly-awraad/lab-manuscript",
+   "controlled": true,
+   "caches": [
+    "lab-lm-0d7a916a8dae"
+   ],
+   "entries": 16
+  },
+  "error": "Page.reload: WebKit encountered an internal error",
+  "pass": false
+ }
+]

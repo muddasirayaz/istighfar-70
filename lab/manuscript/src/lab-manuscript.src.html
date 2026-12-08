@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F0E6D1">
+<link rel="manifest" href="lab-manuscript.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Wird lab">
 <title>LAB · Living Manuscript — The Daily Wird (experimental specimen)</title>
 <!-- Lab challenger C01 (lab/living-manuscript). Experimental. Not the edition. Source text cut byte-for-byte from {{BASELINE}}
      by lab/manuscript/assemble.py; the words are live text, never images, never canvas. -->
@@ -312,6 +316,7 @@ dialog { color: var(--ink); }
     <p id="c-face">Arabic: asking this browser which typeface it draws truly…</p>
     <p id="c-optics"></p>
     <p id="c-store"></p>
+    <p id="c-offline">Offline: asking this browser whether it can keep the page.</p>
     <p>Lab challenger C01 on <b>lab/living-manuscript</b>. Text cut from the pinned baseline by script and verified on every test run. Not the published edition; not deployed.</p>
   </details></footer>
 </main>
@@ -831,8 +836,17 @@ dialog { color: var(--ink); }
   addEventListener('keydown', function (e) { if (/^(Tab|Enter| |Arrow|Escape)/.test(e.key)) d.classList.add('kbd'); }, true);
   addEventListener('pointerdown', function () { d.classList.remove('kbd'); }, true);
 
+  /* ── offline: a worker scoped to this specimen's own files keeps the page and its fonts for a reader without a connection ── */
+  function offline() {
+    var el = $('#c-offline'), say = function (t) { el.textContent = 'Offline: ' + t; };
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) { say('not available in this browser or frame; the page needs a connection to open.'); return; }
+    navigator.serviceWorker.register('lab-manuscript-sw.js', { scope: './lab-manuscript' }).then(function () { return navigator.serviceWorker.ready; })
+      .then(function () { say('kept on this device after the first visit (page, fonts and outlines); a connected visit always fetches the current build first.'); })
+      .catch(function (e) { say('refused here (' + ((e && e.name) || 'error') + '); the page needs a connection to open.'); });
+  }
+
   /* ── begin ── */
-  silRail(0, 'Silence, three minutes. Go to it.'); storeNote(); applyPrefs(); silLoad(); runProbe(); anewCheck();
+  silRail(0, 'Silence, three minutes. Go to it.'); storeNote(); applyPrefs(); silLoad(); runProbe(); anewCheck(); offline();
   setInterval(function () { if (prefs.light === 'auto') applyLight(); anewCheck(); }, 300000);
   window.__lm_light = function () { return { light: curLight, folio: curFolio, optics: d.getAttribute('data-optics'), why: offWhy }; };
   if (window.matchMedia) ['(prefers-color-scheme: dark)', '(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)'].forEach(function (q) {

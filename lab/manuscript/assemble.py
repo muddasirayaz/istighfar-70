@@ -44,6 +44,15 @@ missing = used - set(F)
 if missing: sys.exit(f'FAIL: unknown markers {missing}')
 out = re.sub(r'\{\{([A-Za-z_.]+)\}\}', lambda m: F[m.group(1)], tpl)
 (ROOT/'weekly-awraad/lab-manuscript.html').write_text(out, encoding='utf-8')
+# offline: the precache list is every font the built page names, nothing else; the cache is named by the build
+fonts = sorted(set(re.findall(r"url\('?(fonts/[^')]+)'?\)", out)))
+build = hashlib.sha256(out.encode()).hexdigest()[:12]
+sw = (ROOT/'lab/manuscript/src/lab-manuscript-sw.src.js').read_text(encoding='utf-8').replace('{{BUILD}}', build).replace('{{FONTS}}', json.dumps(fonts))
+(ROOT/'weekly-awraad/lab-manuscript-sw.js').write_text(sw, encoding='utf-8')
+man = json.loads((ROOT/'lab/manuscript/src/lab-manuscript.src.webmanifest').read_text(encoding='utf-8'))
+for i in man['icons']: assert (ROOT/'weekly-awraad'/i['src']).exists(), i['src']
+(ROOT/'weekly-awraad/lab-manuscript.webmanifest').write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+print(f'offline: {len(fonts)} fonts precached; cache lab-lm-{build}')
 spec = {k: v for k, v in F.items() if k not in ('FONTFACES','PALETTE','SECTION')}
 (ROOT/'lab/manuscript/specimen.json').write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding='utf-8')
 print(f'built weekly-awraad/lab-manuscript.html ({len(out.encode())} bytes); {len(used)} markers; {len(keep)+1} font rules')
