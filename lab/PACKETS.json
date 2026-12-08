@@ -105,7 +105,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Build independent spatial sanctuary Daily Wird specimen.",
       "acceptance": "Separate functional HTML, exact source, three counters and timer. No inspection of other challenger visual designs before checkpoint.",
@@ -126,6 +126,13 @@
           "at": 1796742681000,
           "reason": "User-requested direct-baseline import of Gemini v3 snapshot; previous checkpoint retained on its branch",
           "previousCheckpoint": "e51ef7a084203beb21f095dcca7b1c3b68a59fc9"
+        },
+        {
+          "token": "86cc117c44a30352",
+          "actor": "Claude",
+          "branch": "lab/work/g01a/86cc117c44a30352",
+          "start": "3e58a437a7672ebbe46535d33c9f7f83d6ae37d7",
+          "at": 1796743074872
         }
       ],
       "checkpoint": {
@@ -144,6 +151,13 @@
         "actor": "ChatGPT",
         "note": "V3 imported unchanged and browser-tested. All four prior principal failures reproduce; no acceptance. Resume from this checkpoint and close those gates before adding features.",
         "at": 1796742681000
+      },
+      "lease": {
+        "actor": "Claude",
+        "token": "86cc117c44a30352",
+        "branch": "lab/work/g01a/86cc117c44a30352",
+        "until": 1796744574872,
+        "start": "3e58a437a7672ebbe46535d33c9f7f83d6ae37d7"
       }
     },
     {
