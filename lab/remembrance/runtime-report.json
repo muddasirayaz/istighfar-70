@@ -1,0 +1,80 @@
+{
+  "candidateBlob": "c8703893477b74df7bc62e4b02a2eb0014056a57",
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "browser": "Chromium 144",
+  "method": "Exact blob reconstructed locally, Playwright set_content on about:blank, in-memory storage shim, synthetic clock installed before inline script, reduced motion. Existing local font assets unavailable in runtime. No real origin, native persistence, axe, other engines or physical devices.",
+  "profiles": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "passed": 14,
+      "total": 14
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "passed": 14,
+      "total": 14
+    }
+  ],
+  "checks": [
+    "initial primary control fully inside viewport",
+    "held Enter counts once",
+    "three distinct rapid trusted mouse clicks",
+    "undo",
+    "counter independence",
+    "cap and undo at cap",
+    "two-step reset reachable",
+    "long passage at maximum size; reachable after reading scroll",
+    "all source text available",
+    "silence pause resume wall clock completion",
+    "accessible control names",
+    "no JS errors",
+    "no horizontal overflow",
+    "dark mode"
+  ],
+  "firstIteration": {
+    "passed": 64,
+    "total": 70,
+    "issues": [
+      "Initial 320px screenshot: Arabic below initial reading area despite counter reachability",
+      "Landscape reset hidden",
+      "Timer test instrumentation error: clock installed after interval initialization; corrected in second run"
+    ]
+  },
+  "limitations": [
+    "No visual glyph certification; fallback fonts",
+    "No physical touch testing",
+    "No native-origin reload or full WCAG audit",
+    "No human aesthetic jury",
+    "Full publication not implemented; Daily Wird specimen only"
+  ]
+}
