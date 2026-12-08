@@ -1,0 +1,565 @@
+{
+  "tests": [
+    {
+      "name": "configuration 0",
+      "pass": true
+    },
+    {
+      "name": "configuration 1",
+      "pass": true
+    },
+    {
+      "name": "configuration 2",
+      "pass": true
+    },
+    {
+      "name": "configuration 3",
+      "pass": true
+    },
+    {
+      "name": "configuration 4",
+      "pass": true
+    },
+    {
+      "name": "configuration 5",
+      "pass": true
+    },
+    {
+      "name": "configuration 6",
+      "pass": true
+    },
+    {
+      "name": "configuration 7",
+      "pass": true
+    },
+    {
+      "name": "configuration 8",
+      "pass": true
+    },
+    {
+      "name": "configuration 9",
+      "pass": true
+    },
+    {
+      "name": "configuration 10",
+      "pass": true
+    },
+    {
+      "name": "configuration 11",
+      "pass": true
+    },
+    {
+      "name": "configuration 12",
+      "pass": true
+    },
+    {
+      "name": "configuration 13",
+      "pass": true
+    },
+    {
+      "name": "configuration 14",
+      "pass": true
+    },
+    {
+      "name": "configuration 15",
+      "pass": true
+    },
+    {
+      "name": "configuration 16",
+      "pass": true
+    },
+    {
+      "name": "configuration 17",
+      "pass": true
+    },
+    {
+      "name": "configuration 18",
+      "pass": true
+    },
+    {
+      "name": "configuration 19",
+      "pass": true
+    },
+    {
+      "name": "configuration 20",
+      "pass": true
+    },
+    {
+      "name": "configuration 21",
+      "pass": true
+    },
+    {
+      "name": "configuration 22",
+      "pass": true
+    },
+    {
+      "name": "configuration 23",
+      "pass": true
+    },
+    {
+      "name": "configuration 24",
+      "pass": true
+    },
+    {
+      "name": "configuration 25",
+      "pass": true
+    },
+    {
+      "name": "configuration 26",
+      "pass": true
+    },
+    {
+      "name": "configuration 27",
+      "pass": true
+    },
+    {
+      "name": "configuration 28",
+      "pass": true
+    },
+    {
+      "name": "configuration 29",
+      "pass": true
+    },
+    {
+      "name": "configuration 30",
+      "pass": true
+    },
+    {
+      "name": "configuration 31",
+      "pass": true
+    },
+    {
+      "name": "configuration 32",
+      "pass": true
+    },
+    {
+      "name": "configuration 33",
+      "pass": true
+    },
+    {
+      "name": "configuration 34",
+      "pass": true
+    },
+    {
+      "name": "configuration 35",
+      "pass": true
+    },
+    {
+      "name": "configuration 36",
+      "pass": true
+    },
+    {
+      "name": "configuration 37",
+      "pass": true
+    },
+    {
+      "name": "configuration 38",
+      "pass": true
+    },
+    {
+      "name": "configuration 39",
+      "pass": true
+    },
+    {
+      "name": "configuration 40",
+      "pass": true
+    },
+    {
+      "name": "configuration 41",
+      "pass": true
+    },
+    {
+      "name": "configuration 42",
+      "pass": true
+    },
+    {
+      "name": "configuration 43",
+      "pass": true
+    },
+    {
+      "name": "configuration 44",
+      "pass": true
+    },
+    {
+      "name": "configuration 45",
+      "pass": true
+    },
+    {
+      "name": "configuration 46",
+      "pass": true
+    },
+    {
+      "name": "configuration 47",
+      "pass": true
+    },
+    {
+      "name": "configuration 48",
+      "pass": true
+    },
+    {
+      "name": "configuration 49",
+      "pass": true
+    },
+    {
+      "name": "configuration 50",
+      "pass": true
+    },
+    {
+      "name": "configuration 51",
+      "pass": true
+    },
+    {
+      "name": "configuration 52",
+      "pass": true
+    },
+    {
+      "name": "configuration 53",
+      "pass": true
+    },
+    {
+      "name": "configuration 54",
+      "pass": true
+    },
+    {
+      "name": "configuration 55",
+      "pass": true
+    },
+    {
+      "name": "configuration 56",
+      "pass": true
+    },
+    {
+      "name": "configuration 57",
+      "pass": true
+    },
+    {
+      "name": "configuration 58",
+      "pass": true
+    },
+    {
+      "name": "configuration 59",
+      "pass": true
+    },
+    {
+      "name": "configuration 60",
+      "pass": true
+    },
+    {
+      "name": "configuration 61",
+      "pass": true
+    },
+    {
+      "name": "configuration 62",
+      "pass": true
+    },
+    {
+      "name": "configuration 63",
+      "pass": true
+    },
+    {
+      "name": "configuration 64",
+      "pass": true
+    },
+    {
+      "name": "configuration 65",
+      "pass": true
+    },
+    {
+      "name": "configuration 66",
+      "pass": true
+    },
+    {
+      "name": "configuration 67",
+      "pass": true
+    },
+    {
+      "name": "configuration 68",
+      "pass": true
+    },
+    {
+      "name": "configuration 69",
+      "pass": true
+    },
+    {
+      "name": "configuration 70",
+      "pass": true
+    },
+    {
+      "name": "configuration 71",
+      "pass": true
+    },
+    {
+      "name": "configuration 72",
+      "pass": true
+    },
+    {
+      "name": "configuration 73",
+      "pass": true
+    },
+    {
+      "name": "configuration 74",
+      "pass": true
+    },
+    {
+      "name": "configuration 75",
+      "pass": true
+    },
+    {
+      "name": "configuration 76",
+      "pass": true
+    },
+    {
+      "name": "configuration 77",
+      "pass": true
+    },
+    {
+      "name": "configuration 78",
+      "pass": true
+    },
+    {
+      "name": "configuration 79",
+      "pass": true
+    },
+    {
+      "name": "configuration 80",
+      "pass": true
+    },
+    {
+      "name": "configuration 81",
+      "pass": true
+    },
+    {
+      "name": "configuration 82",
+      "pass": true
+    },
+    {
+      "name": "configuration 83",
+      "pass": true
+    },
+    {
+      "name": "configuration 84",
+      "pass": true
+    },
+    {
+      "name": "configuration 85",
+      "pass": true
+    },
+    {
+      "name": "configuration 86",
+      "pass": true
+    },
+    {
+      "name": "configuration 87",
+      "pass": true
+    },
+    {
+      "name": "configuration 88",
+      "pass": true
+    },
+    {
+      "name": "configuration 89",
+      "pass": true
+    },
+    {
+      "name": "configuration 90",
+      "pass": true
+    },
+    {
+      "name": "configuration 91",
+      "pass": true
+    },
+    {
+      "name": "configuration 92",
+      "pass": true
+    },
+    {
+      "name": "configuration 93",
+      "pass": true
+    },
+    {
+      "name": "configuration 94",
+      "pass": true
+    },
+    {
+      "name": "configuration 95",
+      "pass": true
+    },
+    {
+      "name": "configuration 96",
+      "pass": true
+    },
+    {
+      "name": "configuration 97",
+      "pass": true
+    },
+    {
+      "name": "configuration 98",
+      "pass": true
+    },
+    {
+      "name": "configuration 99",
+      "pass": true
+    },
+    {
+      "name": "configuration 100",
+      "pass": true
+    },
+    {
+      "name": "configuration 101",
+      "pass": true
+    },
+    {
+      "name": "configuration 102",
+      "pass": true
+    },
+    {
+      "name": "configuration 103",
+      "pass": true
+    },
+    {
+      "name": "configuration 104",
+      "pass": true
+    },
+    {
+      "name": "configuration 105",
+      "pass": true
+    },
+    {
+      "name": "configuration 106",
+      "pass": true
+    },
+    {
+      "name": "configuration 107",
+      "pass": true
+    },
+    {
+      "name": "configuration 108",
+      "pass": true
+    },
+    {
+      "name": "configuration 109",
+      "pass": true
+    },
+    {
+      "name": "configuration 110",
+      "pass": true
+    },
+    {
+      "name": "configuration 111",
+      "pass": true
+    },
+    {
+      "name": "configuration 112",
+      "pass": true
+    },
+    {
+      "name": "configuration 113",
+      "pass": true
+    },
+    {
+      "name": "configuration 114",
+      "pass": true
+    },
+    {
+      "name": "configuration 115",
+      "pass": true
+    },
+    {
+      "name": "configuration 116",
+      "pass": true
+    },
+    {
+      "name": "configuration 117",
+      "pass": true
+    },
+    {
+      "name": "configuration 118",
+      "pass": true
+    },
+    {
+      "name": "configuration 119",
+      "pass": true
+    },
+    {
+      "name": "configuration 120",
+      "pass": true
+    },
+    {
+      "name": "configuration 121",
+      "pass": true
+    },
+    {
+      "name": "configuration 122",
+      "pass": true
+    },
+    {
+      "name": "configuration 123",
+      "pass": true
+    },
+    {
+      "name": "configuration 124",
+      "pass": true
+    },
+    {
+      "name": "configuration 125",
+      "pass": true
+    },
+    {
+      "name": "configuration 126",
+      "pass": true
+    },
+    {
+      "name": "configuration 127",
+      "pass": true
+    },
+    {
+      "name": "retired pending ignored",
+      "pass": true
+    },
+    {
+      "name": "unknown flags ignored",
+      "pass": true
+    },
+    {
+      "name": "manual dawn",
+      "pass": true
+    },
+    {
+      "name": "manual day",
+      "pass": true
+    },
+    {
+      "name": "manual dusk",
+      "pass": true
+    },
+    {
+      "name": "manual night",
+      "pass": true
+    },
+    {
+      "name": "invalid light fallback",
+      "pass": true
+    },
+    {
+      "name": "control source exact",
+      "pass": true
+    },
+    {
+      "name": "approved veil exact",
+      "pass": true
+    },
+    {
+      "name": "renderer scripts unchanged",
+      "pass": true
+    },
+    {
+      "name": "retired pending CSS gone",
+      "pass": true
+    },
+    {
+      "name": "gallery syntax",
+      "pass": true
+    }
+  ],
+  "scope": "Static and pure JS only; isolated Chromium fixture separate, no production runtime"
+}
