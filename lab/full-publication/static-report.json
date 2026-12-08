@@ -1,0 +1,61 @@
+{
+  "tests": [
+    {
+      "name": "Full main byte-identical",
+      "pass": true
+    },
+    {
+      "name": "Seven sections in source order",
+      "pass": true
+    },
+    {
+      "name": "175 Arabic passages",
+      "pass": true
+    },
+    {
+      "name": "25 original repetition targets",
+      "pass": true
+    },
+    {
+      "name": "All 175 bookmark keys unique",
+      "pass": true
+    },
+    {
+      "name": "Long passage actually exceeds Daily Wird size by >20x",
+      "pass": true
+    },
+    {
+      "name": "Each weekly passage count matches Arabic count",
+      "pass": true
+    },
+    {
+      "name": "All 67 Manzumah couplets retained",
+      "pass": true
+    },
+    {
+      "name": "No original storage keys as exact literals",
+      "pass": true
+    },
+    {
+      "name": "No service worker registration in experimental file",
+      "pass": true
+    },
+    {
+      "name": "Bookmark valid and corrupted key rejected",
+      "pass": true
+    },
+    {
+      "name": "Navigation rejects bad ordinals and sections",
+      "pass": true
+    },
+    {
+      "name": "Source mutation rejected by exact check",
+      "pass": true
+    },
+    {
+      "name": "Manifest script compiles",
+      "pass": true
+    }
+  ],
+  "scope": "Static and pure JavaScript checks; no browser run"
+}

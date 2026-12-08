@@ -1,0 +1,1156 @@
+{
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "baselineBlob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "scope": "existing online selection",
+  "records": [
+    {
+      "id": "daily-wird",
+      "title": "The Daily Wird",
+      "arabicCount": 3,
+      "maxArabicCodeUnits": 82,
+      "targets": [
+        100,
+        100,
+        100
+      ],
+      "keys": [
+        {
+          "key": "daily-wird-1-d8b29e1e",
+          "ordinal": 1,
+          "sourceLabel": null,
+          "characters": 31
+        },
+        {
+          "key": "daily-wird-2-103f46c3",
+          "ordinal": 2,
+          "sourceLabel": null,
+          "characters": 26
+        },
+        {
+          "key": "daily-wird-3-2f45f4e5",
+          "ordinal": 3,
+          "sourceLabel": null,
+          "characters": 82
+        }
+      ],
+      "sectionFingerprint": "f9e504c1"
+    },
+    {
+      "id": "s1",
+      "title": "The Opening Silsilah",
+      "arabicCount": 9,
+      "maxArabicCodeUnits": 330,
+      "targets": [],
+      "keys": [
+        {
+          "key": "s1-1-bbf65619",
+          "ordinal": 1,
+          "sourceLabel": "p. 4",
+          "characters": 206
+        },
+        {
+          "key": "s1-2-fff94995",
+          "ordinal": 2,
+          "sourceLabel": "p. 4",
+          "characters": 309
+        },
+        {
+          "key": "s1-3-93395785",
+          "ordinal": 3,
+          "sourceLabel": "p. 5",
+          "characters": 144
+        },
+        {
+          "key": "s1-4-75394363",
+          "ordinal": 4,
+          "sourceLabel": "p. 6",
+          "characters": 171
+        },
+        {
+          "key": "s1-5-3adb7af5",
+          "ordinal": 5,
+          "sourceLabel": "p. 7",
+          "characters": 161
+        },
+        {
+          "key": "s1-6-042e59ce",
+          "ordinal": 6,
+          "sourceLabel": "p. 8",
+          "characters": 167
+        },
+        {
+          "key": "s1-7-b79c4600",
+          "ordinal": 7,
+          "sourceLabel": "p. 9",
+          "characters": 174
+        },
+        {
+          "key": "s1-8-aee3c8e1",
+          "ordinal": 8,
+          "sourceLabel": "p. 10",
+          "characters": 330
+        },
+        {
+          "key": "s1-9-6b056a36",
+          "ordinal": 9,
+          "sourceLabel": "p. 11",
+          "characters": 166
+        }
+      ],
+      "sectionFingerprint": "1d3c79b8"
+    },
+    {
+      "id": "s2",
+      "title": "The Sevens of al-Khiḍr",
+      "arabicCount": 30,
+      "maxArabicCodeUnits": 1588,
+      "targets": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        100,
+        3,
+        7,
+        3,
+        3
+      ],
+      "keys": [
+        {
+          "key": "s2-1-82c7d04c",
+          "ordinal": 1,
+          "sourceLabel": "p. 12",
+          "characters": 290
+        },
+        {
+          "key": "s2-2-ba302b8e",
+          "ordinal": 2,
+          "sourceLabel": "p. 12",
+          "characters": 204
+        },
+        {
+          "key": "s2-3-f7cab87e",
+          "ordinal": 3,
+          "sourceLabel": "p. 12",
+          "characters": 201
+        },
+        {
+          "key": "s2-4-8903a419",
+          "ordinal": 4,
+          "sourceLabel": "p. 12",
+          "characters": 142
+        },
+        {
+          "key": "s2-5-e97f61e8",
+          "ordinal": 5,
+          "sourceLabel": "p. 12",
+          "characters": 242
+        },
+        {
+          "key": "s2-6-2aa26e1f",
+          "ordinal": 6,
+          "sourceLabel": "p. 18",
+          "characters": 420
+        },
+        {
+          "key": "s2-7-9339bc5c",
+          "ordinal": 7,
+          "sourceLabel": "p. 1",
+          "characters": 188
+        },
+        {
+          "key": "s2-8-da8d983b",
+          "ordinal": 8,
+          "sourceLabel": "p. 1",
+          "characters": 60
+        },
+        {
+          "key": "s2-9-9dc7f532",
+          "ordinal": 9,
+          "sourceLabel": "p. 1",
+          "characters": 208
+        },
+        {
+          "key": "s2-10-046a1d36",
+          "ordinal": 10,
+          "sourceLabel": "p. 2",
+          "characters": 259
+        },
+        {
+          "key": "s2-11-714907b9",
+          "ordinal": 11,
+          "sourceLabel": "pp. 2–3",
+          "characters": 516
+        },
+        {
+          "key": "s2-12-e1cd7e57",
+          "ordinal": 12,
+          "sourceLabel": "p. 3",
+          "characters": 250
+        },
+        {
+          "key": "s2-13-ccfb1eb1",
+          "ordinal": 13,
+          "sourceLabel": "pp. 3–4",
+          "characters": 390
+        },
+        {
+          "key": "s2-14-f6b83990",
+          "ordinal": 14,
+          "sourceLabel": "pp. 3–4",
+          "characters": 575
+        },
+        {
+          "key": "s2-15-3bcf790b",
+          "ordinal": 15,
+          "sourceLabel": "p. 4",
+          "characters": 311
+        },
+        {
+          "key": "s2-16-9cfc9b2c",
+          "ordinal": 16,
+          "sourceLabel": "pp. 4–5",
+          "characters": 483
+        },
+        {
+          "key": "s2-17-707ff5fd",
+          "ordinal": 17,
+          "sourceLabel": "p. 5",
+          "characters": 396
+        },
+        {
+          "key": "s2-18-64f89c9a",
+          "ordinal": 18,
+          "sourceLabel": "pp. 5–7",
+          "characters": 852
+        },
+        {
+          "key": "s2-19-34afc38b",
+          "ordinal": 19,
+          "sourceLabel": "p. 7",
+          "characters": 637
+        },
+        {
+          "key": "s2-20-daf81a30",
+          "ordinal": 20,
+          "sourceLabel": "pp. 7–9",
+          "characters": 1588
+        },
+        {
+          "key": "s2-21-6d075663",
+          "ordinal": 21,
+          "sourceLabel": "p. 9",
+          "characters": 272
+        },
+        {
+          "key": "s2-22-6db4f4a1",
+          "ordinal": 22,
+          "sourceLabel": "pp. 9–10",
+          "characters": 514
+        },
+        {
+          "key": "s2-23-c69b13de",
+          "ordinal": 23,
+          "sourceLabel": "p. 10",
+          "characters": 238
+        },
+        {
+          "key": "s2-24-41094ba3",
+          "ordinal": 24,
+          "sourceLabel": "pp. 10–11",
+          "characters": 220
+        },
+        {
+          "key": "s2-25-10c86ada",
+          "ordinal": 25,
+          "sourceLabel": "pp. 11–12",
+          "characters": 438
+        },
+        {
+          "key": "s2-26-605a88b3",
+          "ordinal": 26,
+          "sourceLabel": "p. 12",
+          "characters": 383
+        },
+        {
+          "key": "s2-27-16639957",
+          "ordinal": 27,
+          "sourceLabel": "pp. 12–13",
+          "characters": 283
+        },
+        {
+          "key": "s2-28-bb388b09",
+          "ordinal": 28,
+          "sourceLabel": "pp. 13–14",
+          "characters": 551
+        },
+        {
+          "key": "s2-29-a67c636e",
+          "ordinal": 29,
+          "sourceLabel": "pp. 14–15",
+          "characters": 853
+        },
+        {
+          "key": "s2-30-0c5257a2",
+          "ordinal": 30,
+          "sourceLabel": "p. 15",
+          "characters": 775
+        }
+      ],
+      "sectionFingerprint": "b0e17703"
+    },
+    {
+      "id": "s3",
+      "title": "Prayers of Shaykh ad-Dardīr",
+      "arabicCount": 29,
+      "maxArabicCodeUnits": 1685,
+      "targets": [],
+      "keys": [
+        {
+          "key": "s3-1-677dfbd8",
+          "ordinal": 1,
+          "sourceLabel": "p. 16",
+          "characters": 877
+        },
+        {
+          "key": "s3-2-b7951805",
+          "ordinal": 2,
+          "sourceLabel": "p. 17",
+          "characters": 1194
+        },
+        {
+          "key": "s3-3-d9ed291b",
+          "ordinal": 3,
+          "sourceLabel": "p. 18",
+          "characters": 1685
+        },
+        {
+          "key": "s3-4-ef34b6d6",
+          "ordinal": 4,
+          "sourceLabel": "p. 19a",
+          "characters": 420
+        },
+        {
+          "key": "s3-5-b3a6cd6f",
+          "ordinal": 5,
+          "sourceLabel": "p. 19b",
+          "characters": 305
+        },
+        {
+          "key": "s3-6-22a73871",
+          "ordinal": 6,
+          "sourceLabel": "p. 20",
+          "characters": 661
+        },
+        {
+          "key": "s3-7-6238aa4d",
+          "ordinal": 7,
+          "sourceLabel": "p. 21",
+          "characters": 431
+        },
+        {
+          "key": "s3-8-9e8a5bbb",
+          "ordinal": 8,
+          "sourceLabel": "p. 22",
+          "characters": 1216
+        },
+        {
+          "key": "s3-9-63990f29",
+          "ordinal": 9,
+          "sourceLabel": "p. 23a",
+          "characters": 310
+        },
+        {
+          "key": "s3-10-8e27a397",
+          "ordinal": 10,
+          "sourceLabel": "p. 23b",
+          "characters": 518
+        },
+        {
+          "key": "s3-11-5ae41aa8",
+          "ordinal": 11,
+          "sourceLabel": "p. 24a",
+          "characters": 457
+        },
+        {
+          "key": "s3-12-ded122ce",
+          "ordinal": 12,
+          "sourceLabel": "p. 24b",
+          "characters": 414
+        },
+        {
+          "key": "s3-13-41c009b9",
+          "ordinal": 13,
+          "sourceLabel": "p. 25a",
+          "characters": 443
+        },
+        {
+          "key": "s3-14-4aae91fc",
+          "ordinal": 14,
+          "sourceLabel": "p. 25b",
+          "characters": 360
+        },
+        {
+          "key": "s3-15-1317ff27",
+          "ordinal": 15,
+          "sourceLabel": "p. 26a",
+          "characters": 590
+        },
+        {
+          "key": "s3-16-b05e1f65",
+          "ordinal": 16,
+          "sourceLabel": "p. 26b",
+          "characters": 553
+        },
+        {
+          "key": "s3-17-e11b0bde",
+          "ordinal": 17,
+          "sourceLabel": "p. 27a",
+          "characters": 334
+        },
+        {
+          "key": "s3-18-c1ead926",
+          "ordinal": 18,
+          "sourceLabel": "p. 27b",
+          "characters": 543
+        },
+        {
+          "key": "s3-19-3c73c26b",
+          "ordinal": 19,
+          "sourceLabel": "p. 28a",
+          "characters": 225
+        },
+        {
+          "key": "s3-20-426ebf8a",
+          "ordinal": 20,
+          "sourceLabel": "p. 28b",
+          "characters": 586
+        },
+        {
+          "key": "s3-21-a19bf0db",
+          "ordinal": 21,
+          "sourceLabel": "p. 29a",
+          "characters": 472
+        },
+        {
+          "key": "s3-22-49cad7c7",
+          "ordinal": 22,
+          "sourceLabel": "p. 29b",
+          "characters": 206
+        },
+        {
+          "key": "s3-23-490c8e6b",
+          "ordinal": 23,
+          "sourceLabel": "p. 30a",
+          "characters": 389
+        },
+        {
+          "key": "s3-24-43741f64",
+          "ordinal": 24,
+          "sourceLabel": "p. 30b",
+          "characters": 517
+        },
+        {
+          "key": "s3-25-44e0dd2e",
+          "ordinal": 25,
+          "sourceLabel": "p. 31a",
+          "characters": 447
+        },
+        {
+          "key": "s3-26-b0623e35",
+          "ordinal": 26,
+          "sourceLabel": "p. 31b",
+          "characters": 241
+        },
+        {
+          "key": "s3-27-6cf2a091",
+          "ordinal": 27,
+          "sourceLabel": "p. 32a",
+          "characters": 711
+        },
+        {
+          "key": "s3-28-d8d148ae",
+          "ordinal": 28,
+          "sourceLabel": "p. 32b",
+          "characters": 442
+        },
+        {
+          "key": "s3-29-29e5f6ec",
+          "ordinal": 29,
+          "sourceLabel": "p. 33",
+          "characters": 568
+        }
+      ],
+      "sectionFingerprint": "e4ce2469"
+    },
+    {
+      "id": "s4",
+      "title": "Asmāʾ al-Ḥusnā",
+      "arabicCount": 11,
+      "maxArabicCodeUnits": 174,
+      "targets": [],
+      "keys": [
+        {
+          "key": "s4-1-76400252",
+          "ordinal": 1,
+          "sourceLabel": "p. 34",
+          "characters": 38
+        },
+        {
+          "key": "s4-2-6d20ce4b",
+          "ordinal": 2,
+          "sourceLabel": "p. 34a",
+          "characters": 147
+        },
+        {
+          "key": "s4-3-d89ca182",
+          "ordinal": 3,
+          "sourceLabel": "p. 34b",
+          "characters": 144
+        },
+        {
+          "key": "s4-4-8ea70b21",
+          "ordinal": 4,
+          "sourceLabel": "p. 34c",
+          "characters": 135
+        },
+        {
+          "key": "s4-5-915374e6",
+          "ordinal": 5,
+          "sourceLabel": "p. 34d",
+          "characters": 137
+        },
+        {
+          "key": "s4-6-d481f35d",
+          "ordinal": 6,
+          "sourceLabel": "p. 35a",
+          "characters": 137
+        },
+        {
+          "key": "s4-7-dd9a1792",
+          "ordinal": 7,
+          "sourceLabel": "p. 35b",
+          "characters": 136
+        },
+        {
+          "key": "s4-8-5fc67ebd",
+          "ordinal": 8,
+          "sourceLabel": "p. 35c",
+          "characters": 133
+        },
+        {
+          "key": "s4-9-bc0aa675",
+          "ordinal": 9,
+          "sourceLabel": "p. 35d",
+          "characters": 142
+        },
+        {
+          "key": "s4-10-6020d755",
+          "ordinal": 10,
+          "sourceLabel": "p. 36a",
+          "characters": 174
+        },
+        {
+          "key": "s4-11-680ec768",
+          "ordinal": 11,
+          "sourceLabel": "p. 36b",
+          "characters": 132
+        }
+      ],
+      "sectionFingerprint": "c723e2d4"
+    },
+    {
+      "id": "s5",
+      "title": "The Manẓūmah",
+      "arabicCount": 67,
+      "maxArabicCodeUnits": 99,
+      "targets": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "keys": [
+        {
+          "key": "s5-1-d538beb5",
+          "ordinal": 1,
+          "sourceLabel": "p. 37",
+          "characters": 88
+        },
+        {
+          "key": "s5-2-a211a8f1",
+          "ordinal": 2,
+          "sourceLabel": "p. 37",
+          "characters": 99
+        },
+        {
+          "key": "s5-3-f1779f4f",
+          "ordinal": 3,
+          "sourceLabel": "p. 37",
+          "characters": 91
+        },
+        {
+          "key": "s5-4-cd6d234f",
+          "ordinal": 4,
+          "sourceLabel": "p. 38",
+          "characters": 88
+        },
+        {
+          "key": "s5-5-b2d7591b",
+          "ordinal": 5,
+          "sourceLabel": "p. 38",
+          "characters": 94
+        },
+        {
+          "key": "s5-6-f9d744a2",
+          "ordinal": 6,
+          "sourceLabel": "p. 38",
+          "characters": 85
+        },
+        {
+          "key": "s5-7-7b654f15",
+          "ordinal": 7,
+          "sourceLabel": "p. 38",
+          "characters": 93
+        },
+        {
+          "key": "s5-8-c55ffce0",
+          "ordinal": 8,
+          "sourceLabel": "p. 39",
+          "characters": 90
+        },
+        {
+          "key": "s5-9-8c42394d",
+          "ordinal": 9,
+          "sourceLabel": "p. 39",
+          "characters": 87
+        },
+        {
+          "key": "s5-10-81298ae0",
+          "ordinal": 10,
+          "sourceLabel": "p. 39",
+          "characters": 89
+        },
+        {
+          "key": "s5-11-149f8d50",
+          "ordinal": 11,
+          "sourceLabel": "p. 39",
+          "characters": 96
+        },
+        {
+          "key": "s5-12-7bcb472b",
+          "ordinal": 12,
+          "sourceLabel": "p. 40",
+          "characters": 92
+        },
+        {
+          "key": "s5-13-b4e4421b",
+          "ordinal": 13,
+          "sourceLabel": "p. 40",
+          "characters": 93
+        },
+        {
+          "key": "s5-14-88162cc4",
+          "ordinal": 14,
+          "sourceLabel": "p. 40",
+          "characters": 90
+        },
+        {
+          "key": "s5-15-d6d2e34c",
+          "ordinal": 15,
+          "sourceLabel": "p. 40",
+          "characters": 94
+        },
+        {
+          "key": "s5-16-0e2d6be8",
+          "ordinal": 16,
+          "sourceLabel": "p. 41",
+          "characters": 98
+        },
+        {
+          "key": "s5-17-1f0cac52",
+          "ordinal": 17,
+          "sourceLabel": "p. 41",
+          "characters": 89
+        },
+        {
+          "key": "s5-18-b960e705",
+          "ordinal": 18,
+          "sourceLabel": "p. 41",
+          "characters": 85
+        },
+        {
+          "key": "s5-19-656dae26",
+          "ordinal": 19,
+          "sourceLabel": "p. 41",
+          "characters": 94
+        },
+        {
+          "key": "s5-20-ccac84fd",
+          "ordinal": 20,
+          "sourceLabel": "p. 42",
+          "characters": 92
+        },
+        {
+          "key": "s5-21-7b3d4acf",
+          "ordinal": 21,
+          "sourceLabel": "p. 42",
+          "characters": 87
+        },
+        {
+          "key": "s5-22-cffd15a2",
+          "ordinal": 22,
+          "sourceLabel": "p. 42",
+          "characters": 91
+        },
+        {
+          "key": "s5-23-85795828",
+          "ordinal": 23,
+          "sourceLabel": "p. 42",
+          "characters": 89
+        },
+        {
+          "key": "s5-24-00c314b2",
+          "ordinal": 24,
+          "sourceLabel": "p. 43",
+          "characters": 91
+        },
+        {
+          "key": "s5-25-d35ce47b",
+          "ordinal": 25,
+          "sourceLabel": "p. 43",
+          "characters": 88
+        },
+        {
+          "key": "s5-26-065142f6",
+          "ordinal": 26,
+          "sourceLabel": "p. 43",
+          "characters": 87
+        },
+        {
+          "key": "s5-27-64c50826",
+          "ordinal": 27,
+          "sourceLabel": "p. 43",
+          "characters": 94
+        },
+        {
+          "key": "s5-28-3d42e55e",
+          "ordinal": 28,
+          "sourceLabel": "p. 44",
+          "characters": 88
+        },
+        {
+          "key": "s5-29-39f5c864",
+          "ordinal": 29,
+          "sourceLabel": "p. 44",
+          "characters": 94
+        },
+        {
+          "key": "s5-30-c1178cf1",
+          "ordinal": 30,
+          "sourceLabel": "p. 44",
+          "characters": 87
+        },
+        {
+          "key": "s5-31-3d8c638c",
+          "ordinal": 31,
+          "sourceLabel": "p. 44",
+          "characters": 89
+        },
+        {
+          "key": "s5-32-2a00548e",
+          "ordinal": 32,
+          "sourceLabel": "p. 45",
+          "characters": 86
+        },
+        {
+          "key": "s5-33-1cfdcf63",
+          "ordinal": 33,
+          "sourceLabel": "p. 45",
+          "characters": 86
+        },
+        {
+          "key": "s5-34-afb1ec7b",
+          "ordinal": 34,
+          "sourceLabel": "p. 45",
+          "characters": 95
+        },
+        {
+          "key": "s5-35-6ec7b20d",
+          "ordinal": 35,
+          "sourceLabel": "p. 45",
+          "characters": 93
+        },
+        {
+          "key": "s5-36-77a2be54",
+          "ordinal": 36,
+          "sourceLabel": "p. 46",
+          "characters": 88
+        },
+        {
+          "key": "s5-37-01c367b1",
+          "ordinal": 37,
+          "sourceLabel": "p. 46",
+          "characters": 88
+        },
+        {
+          "key": "s5-38-ab546443",
+          "ordinal": 38,
+          "sourceLabel": "p. 46",
+          "characters": 86
+        },
+        {
+          "key": "s5-39-4ce089d5",
+          "ordinal": 39,
+          "sourceLabel": "p. 46",
+          "characters": 92
+        },
+        {
+          "key": "s5-40-2c84401e",
+          "ordinal": 40,
+          "sourceLabel": "p. 47",
+          "characters": 93
+        },
+        {
+          "key": "s5-41-5755d0a2",
+          "ordinal": 41,
+          "sourceLabel": "p. 47",
+          "characters": 86
+        },
+        {
+          "key": "s5-42-3b50e8a3",
+          "ordinal": 42,
+          "sourceLabel": "p. 47",
+          "characters": 91
+        },
+        {
+          "key": "s5-43-d63b5795",
+          "ordinal": 43,
+          "sourceLabel": "p. 47",
+          "characters": 90
+        },
+        {
+          "key": "s5-44-521c52f6",
+          "ordinal": 44,
+          "sourceLabel": "p. 48",
+          "characters": 92
+        },
+        {
+          "key": "s5-45-fd1cb33c",
+          "ordinal": 45,
+          "sourceLabel": "p. 48",
+          "characters": 88
+        },
+        {
+          "key": "s5-46-bee03478",
+          "ordinal": 46,
+          "sourceLabel": "p. 48",
+          "characters": 91
+        },
+        {
+          "key": "s5-47-f16defd8",
+          "ordinal": 47,
+          "sourceLabel": "p. 48",
+          "characters": 96
+        },
+        {
+          "key": "s5-48-5cbcfdb4",
+          "ordinal": 48,
+          "sourceLabel": "p. 49",
+          "characters": 87
+        },
+        {
+          "key": "s5-49-3e90bbd0",
+          "ordinal": 49,
+          "sourceLabel": "p. 49",
+          "characters": 88
+        },
+        {
+          "key": "s5-50-c47e939a",
+          "ordinal": 50,
+          "sourceLabel": "p. 49",
+          "characters": 94
+        },
+        {
+          "key": "s5-51-b77c4ea2",
+          "ordinal": 51,
+          "sourceLabel": "p. 49",
+          "characters": 85
+        },
+        {
+          "key": "s5-52-ac1ec7a5",
+          "ordinal": 52,
+          "sourceLabel": "p. 50",
+          "characters": 88
+        },
+        {
+          "key": "s5-53-25441121",
+          "ordinal": 53,
+          "sourceLabel": "p. 50",
+          "characters": 89
+        },
+        {
+          "key": "s5-54-1b4ce258",
+          "ordinal": 54,
+          "sourceLabel": "p. 50",
+          "characters": 95
+        },
+        {
+          "key": "s5-55-0779539f",
+          "ordinal": 55,
+          "sourceLabel": "p. 50",
+          "characters": 92
+        },
+        {
+          "key": "s5-56-b574157a",
+          "ordinal": 56,
+          "sourceLabel": "p. 51",
+          "characters": 88
+        },
+        {
+          "key": "s5-57-ef2d3dea",
+          "ordinal": 57,
+          "sourceLabel": "p. 51",
+          "characters": 89
+        },
+        {
+          "key": "s5-58-7244f460",
+          "ordinal": 58,
+          "sourceLabel": "p. 51",
+          "characters": 87
+        },
+        {
+          "key": "s5-59-19744d7a",
+          "ordinal": 59,
+          "sourceLabel": "p. 51",
+          "characters": 94
+        },
+        {
+          "key": "s5-60-4e38ac5c",
+          "ordinal": 60,
+          "sourceLabel": "p. 52",
+          "characters": 89
+        },
+        {
+          "key": "s5-61-15db60f0",
+          "ordinal": 61,
+          "sourceLabel": "p. 52",
+          "characters": 89
+        },
+        {
+          "key": "s5-62-5a95ae2c",
+          "ordinal": 62,
+          "sourceLabel": "p. 52",
+          "characters": 95
+        },
+        {
+          "key": "s5-63-9a0b960f",
+          "ordinal": 63,
+          "sourceLabel": "p. 52",
+          "characters": 94
+        },
+        {
+          "key": "s5-64-f6766dd9",
+          "ordinal": 64,
+          "sourceLabel": "p. 53",
+          "characters": 90
+        },
+        {
+          "key": "s5-65-792e7b05",
+          "ordinal": 65,
+          "sourceLabel": "p. 53",
+          "characters": 91
+        },
+        {
+          "key": "s5-66-fa74fadb",
+          "ordinal": 66,
+          "sourceLabel": "p. 53",
+          "characters": 91
+        },
+        {
+          "key": "s5-67-2aae9e19",
+          "ordinal": 67,
+          "sourceLabel": "p. 53",
+          "characters": 88
+        }
+      ],
+      "sectionFingerprint": "8b2b51db"
+    },
+    {
+      "id": "s6",
+      "title": "The Closing Duʿāʾ",
+      "arabicCount": 26,
+      "maxArabicCodeUnits": 460,
+      "targets": [
+        100,
+        7,
+        3,
+        3,
+        3,
+        3
+      ],
+      "keys": [
+        {
+          "key": "s6-1-cfffec5e",
+          "ordinal": 1,
+          "sourceLabel": "p. 54",
+          "characters": 321
+        },
+        {
+          "key": "s6-2-8428b7bf",
+          "ordinal": 2,
+          "sourceLabel": "p. 54a",
+          "characters": 43
+        },
+        {
+          "key": "s6-3-350a2b44",
+          "ordinal": 3,
+          "sourceLabel": "p. 54b",
+          "characters": 373
+        },
+        {
+          "key": "s6-4-18e2af4e",
+          "ordinal": 4,
+          "sourceLabel": "p. 55",
+          "characters": 155
+        },
+        {
+          "key": "s6-5-3b9e7946",
+          "ordinal": 5,
+          "sourceLabel": "p. 55a",
+          "characters": 227
+        },
+        {
+          "key": "s6-6-8f1c5131",
+          "ordinal": 6,
+          "sourceLabel": "p. 55b",
+          "characters": 124
+        },
+        {
+          "key": "s6-7-eaf202ac",
+          "ordinal": 7,
+          "sourceLabel": "p. 55c",
+          "characters": 202
+        },
+        {
+          "key": "s6-8-e884724c",
+          "ordinal": 8,
+          "sourceLabel": "p. 56",
+          "characters": 307
+        },
+        {
+          "key": "s6-9-db63f04d",
+          "ordinal": 9,
+          "sourceLabel": "p. 56a",
+          "characters": 77
+        },
+        {
+          "key": "s6-10-c3004924",
+          "ordinal": 10,
+          "sourceLabel": "p. 56b",
+          "characters": 62
+        },
+        {
+          "key": "s6-11-be5e1605",
+          "ordinal": 11,
+          "sourceLabel": "p. 56c",
+          "characters": 134
+        },
+        {
+          "key": "s6-12-2533f875",
+          "ordinal": 12,
+          "sourceLabel": "p. 57",
+          "characters": 122
+        },
+        {
+          "key": "s6-13-706682cc",
+          "ordinal": 13,
+          "sourceLabel": "p. 57a",
+          "characters": 244
+        },
+        {
+          "key": "s6-14-8a762eb4",
+          "ordinal": 14,
+          "sourceLabel": "p. 57b",
+          "characters": 176
+        },
+        {
+          "key": "s6-15-f63eb8e9",
+          "ordinal": 15,
+          "sourceLabel": "p. 58",
+          "characters": 218
+        },
+        {
+          "key": "s6-16-9215cf3e",
+          "ordinal": 16,
+          "sourceLabel": "p. 58a",
+          "characters": 134
+        },
+        {
+          "key": "s6-17-013df63f",
+          "ordinal": 17,
+          "sourceLabel": "p. 58b",
+          "characters": 272
+        },
+        {
+          "key": "s6-18-53b13e08",
+          "ordinal": 18,
+          "sourceLabel": "p. 59",
+          "characters": 347
+        },
+        {
+          "key": "s6-19-04715b34",
+          "ordinal": 19,
+          "sourceLabel": "p. 59a",
+          "characters": 169
+        },
+        {
+          "key": "s6-20-e7b8e922",
+          "ordinal": 20,
+          "sourceLabel": "p. 59b",
+          "characters": 460
+        },
+        {
+          "key": "s6-21-ae3792c9",
+          "ordinal": 21,
+          "sourceLabel": "p. 60",
+          "characters": 320
+        },
+        {
+          "key": "s6-22-c19abfd5",
+          "ordinal": 22,
+          "sourceLabel": "p. 60a",
+          "characters": 172
+        },
+        {
+          "key": "s6-23-5ab1aeda",
+          "ordinal": 23,
+          "sourceLabel": "p. 61",
+          "characters": 116
+        },
+        {
+          "key": "s6-24-1a283d97",
+          "ordinal": 24,
+          "sourceLabel": "p. 61a",
+          "characters": 393
+        },
+        {
+          "key": "s6-25-66946fe3",
+          "ordinal": 25,
+          "sourceLabel": "p. 62",
+          "characters": 416
+        },
+        {
+          "key": "s6-26-50430a4b",
+          "ordinal": 26,
+          "sourceLabel": "p. 62a",
+          "characters": 292
+        }
+      ],
+      "sectionFingerprint": "c08ef214"
+    }
+  ]
+}
