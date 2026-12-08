@@ -178,7 +178,7 @@
         "Gemini",
         "Codex"
       ],
-      "state": "active",
+      "state": "review",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Correct one verified instrument browser failure; repeat relevant gate.",
       "acceptance": "Reproduced failure, minimal patch, test evidence.",
@@ -203,25 +203,18 @@
         }
       ],
       "checkpoint": {
-        "sha": "e57e9c22f3933c2168b988ea6f5a18722b7cfae9",
+        "sha": "80637353ff1c0a37a3dd78d64fcbb0d391ed12b2",
         "branch": "lab/work/j02b/7dc138b6f8bf553b",
         "actor": "Claude",
         "token": "7dc138b6f8bf553b",
-        "next": "Run the relay judge (instrument adapter) on this checkpoint in three engines and finish with the report; then coordinator review.",
-        "evidence": "Retested ChatGPT's reachability patch 53c8c4a with lab/judge/evidence/j02b/j02b_check.py (real Playwright click on each mode from a mid-page anchor, keyboard Tab focus ring inside dock and viewport, every control and the footer clear of the dock, dock <=40% of viewport, largest type with no overflow and anchor kept; 320x640, 390x844, 844x390 landscape, 768x1024, 720x450@2x = 1440x900 at 200% zoom, 1440x900). On 53c8c4a Chromium: 29/30, anchor holds in every mode; reproduced failure: at 320 px the footer stays under the fixed dock (foot 569-628, dock top 531) because the later max-width:380px rule resets .shell padding. Minimal patch: that rule keeps 12px sides and the dock clearance (1 line). After patch: 90/90 in Chromium 158, Firefox 155, WebKit 26.6.",
-        "at": 1796739673314
+        "next": "Coordinator review. Suggest: split mode_switch_keeps_reading_anchor into logic vs reachability in the judge; physical-phone check of the dock with the on-screen keyboard and iOS safe areas.",
+        "evidence": "Retested ChatGPT's reachability patch 53c8c4a with lab/judge/evidence/j02b/j02b_check.py (real Playwright click on each mode from a mid-page anchor, keyboard Tab focus ring inside dock and viewport, every control and the footer clear of the dock, dock <=40% of viewport, largest type with no overflow and anchor kept; 320x640, 390x844, 844x390 landscape, 768x1024, 720x450@2x = 1440x900 at 200% zoom, 1440x900). On 53c8c4a Chromium: 29/30, anchor holds in every mode; reproduced failure: at 320 px the footer stays under the fixed dock (foot 569-628, dock top 531) because the later max-width:380px rule resets .shell padding. Minimal patch: that rule keeps 12px sides and the dock clearance (1 line). After patch: 90/90 in Chromium 158, Firefox 155, WebKit 26.6. Relay judge (unmodified, instrument adapter) on e57e9c2, 3 engines x 4 viewports: 179/180; mode_switch_keeps_reading_anchor passes in all 12 profiles; sole failure baseline_load_and_screenshot WebKit 768 (baseline instability, as in J02A). Evidence: lab/judge/evidence/j02b (README, check JSONs, packed judge report).",
+        "at": 1796739832016
       },
       "lastYield": {
         "actor": "ChatGPT",
         "note": "Patch committed and source verified. Browser runtime remains unavailable here; yield for runner-equipped agent to retest.",
         "at": 1796739305000
-      },
-      "lease": {
-        "actor": "Claude",
-        "token": "7dc138b6f8bf553b",
-        "branch": "lab/work/j02b/7dc138b6f8bf553b",
-        "until": 1796741050069,
-        "start": "53c8c4a8138b479369bd4d5370cd5747baec92e1"
       }
     },
     {
