@@ -484,16 +484,24 @@
           "start": "4e05e9639afe93403c4a5d927d5c78f34bceef07",
           "at": 1796769265000,
           "reason": "Owner asked to proceed with devotional experience within scope"
+        },
+        {
+          "token": "5d973651c23df016",
+          "actor": "ChatGPT",
+          "branch": "lab/preview",
+          "start": "94453efdd55128590087ba779675136938c30832",
+          "at": 1796769612000,
+          "reason": "Owner reported up to five seconds of blank Arabic during fast scrolling"
         }
       ],
       "checkpoint": {
-        "sha": "94453efdd55128590087ba779675136938c30832",
+        "sha": "990504efe538382e7a1730f06d0a4d6d48225f65",
         "branch": "lab/preview",
         "actor": "ChatGPT",
-        "token": "56a60f0a274b299c",
-        "at": 1796769265000,
-        "next": "Actual browser gate with original assets: inspect cover transition and Murāqabah idle/active/complete, real-origin reload and tab lifecycle, wake-lock race and touch/keyboard, contrast/reduced motion, 320/390/1440. Owner review before promotion. Claude's rendering work independent.",
-        "evidence": "Six optional modules; first four provisionally retained on owner feedback. New sacred arrival coordinates English cover title with existing veil without changing approved emblem/timing; new local contemplative stillness uses emblem echo, 180s persisted deadline, no ticking digits/audio, explicit End, status and lifecycle guards. Original main and opening emblem byte exact, original timer path retained for control. 87/87 static/pure JS checks, 64 flag combinations. Exact reader blob 56a60f0a274b299cc7eacef91735605548bd7297, gallery f48baf7aef2b4303156fe6512513df6ecaa271ef. Browser/real wake-lock/storage/hosting not verified. No new scroll listeners, no renderer change, no production update."
+        "token": "5d973651c23df016",
+        "at": 1796769612000,
+        "next": "Claude: prioritize faithful first visible Arabic after fling/jump, p95 target <=250ms and zero sustained blank >500ms, measure cold/warm same origin/device and preserve fail-closed glyph checks. ChatGPT: real-origin publication verification of optional pending glyph and existing modules; compare physical iPhone.",
+        "evidence": "134/134 static/pure JS checks incl 128 flag combinations, exact source and emblem, renderer JS unchanged apart from module allowlist. Static pending CSS selector tested in Chromium 144.0.7559.96 synthetic DOM 13/13: off, initial pending, verified native, queued carve, outline mode queued, installed canvas/gold, withheld, failed, intentionally hidden, outline visible, forced colors, print. Actual full-publication swaps, Safari, contrast and timing unverified. Reader blob 5d973651c23df0168d6d59238bfbb519563e9eee. No actual speed improvement claimed."
       }
     }
   ]
