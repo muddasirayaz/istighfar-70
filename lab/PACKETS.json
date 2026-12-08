@@ -340,6 +340,39 @@
         "next": "Independent comparative review with same task matrix as other candidates, actual local fonts, real-origin storage, axe, Firefox/WebKit, physical mobile and longer source passages; address failures before promotion.",
         "evidence": "Pinned section exact, production blob unchanged; 8/8 pure logic/source checks; revised exact blob c8703893477b74df7bc62e4b02a2eb0014056a57 passes 70/70 targeted actual Chromium checks at 320×640,390×844,768×1024,1440×900,844×390. First iteration 64/70 with five test clock instrumentation failures and landscape reset defect; mobile visual clipping corrected. Chromium direct injection, storage shim, fallback fonts; no physical-device/cross-engine/axe or award superiority. See lab/remembrance/runtime-report.json and lab/HANDOFF-ChatGPT-Remembrance.md."
       }
+    },
+    {
+      "id": "S00X",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "review",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Owner-authorized exploratory synthesis: The Illuminated Rhythm. Parallel study, not formal S01A completion.",
+      "acceptance": "Exact source, functional specimen, recorded runtime evidence; independent review needed. No production promotion.",
+      "depends": [],
+      "attempts": [
+        {
+          "token": "c64a825c385fffc8",
+          "actor": "ChatGPT",
+          "branch": "lab/synthesis",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796747327000,
+          "reason": "Owner-authorized isolated synthesis snapshot; existing packet dependencies unchanged"
+        }
+      ],
+      "checkpoint": {
+        "sha": "9a1e7b71905439c67330cc21ccc8987f67f19481",
+        "branch": "lab/synthesis",
+        "actor": "ChatGPT",
+        "token": "c64a825c385fffc8",
+        "at": 1796747327000,
+        "next": "Independent fresh review; compare same tasks across all candidates using real origin, actual fonts and shaping, Chromium/Firefox/WebKit, axe, physical phones, extreme zoom and longer source; blind visual jury. No final synthesis acceptance until formal dependencies pass.",
+        "evidence": "The Illuminated Rhythm: exact baseline section; original production blob preserved. Exact tested blob c64a825c385fffc822ee12c6bbf5184d921e2e5a; Chromium 144 set_content five profiles 80/80 (storage shim, fallback fonts, synthetic clock); 8 material/light palettes, 40 static contrast pairs minimum 6.52:1. See lab/synthesis/COMPARISON.md, runtime-summary.json, HANDOFF-Synthesis.md. 25 screenshots/raw logs in conversation evidence bundle. Cross-engine, native storage, glyph validation, full axe and human jury pending. This is not a winner selection."
+      }
     }
   ]
 }
