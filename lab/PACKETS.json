@@ -178,7 +178,7 @@
         "Gemini",
         "Codex"
       ],
-      "state": "active",
+      "state": "ready",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Correct one verified instrument browser failure; repeat relevant gate.",
       "acceptance": "Reproduced failure, minimal patch, test evidence.",
@@ -195,12 +195,19 @@
           "at": 1796739185000
         }
       ],
-      "lease": {
+      "checkpoint": {
+        "sha": "53c8c4a8138b479369bd4d5370cd5747baec92e1",
+        "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
         "actor": "ChatGPT",
         "token": "9c7e8a1206d3b4f1",
-        "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
-        "until": 1796740685000,
-        "start": "56a2f24cf0652685854699549fca58a58b443d44"
+        "next": "Run the same Claude three-engine browser matrix against this checkpoint, including actual user mode-control click, visual keyboard focus, 320px dock clearance, portrait/landscape, 200% zoom and long text. If the reading anchor still moves, inspect real viewport rectangles and fix before finishing.",
+        "evidence": "CSS-only reachability patch targeting <=779px: persistent bottom mode dock, safe-area padding, responsive grid, 44px targets, bottom scroll clearance. Static checks: byte-identical Daily Wird section and exact unchanged inline JavaScript against tested bf3dec2. Browser retest not performed here; prior runner restriction remains. Claude report confirms 9 mobile/tablet reachability failures, not anchor algorithm failure. No claim of resolved browser gate. Source and production unchanged.",
+        "at": 1796739305000
+      },
+      "lastYield": {
+        "actor": "ChatGPT",
+        "note": "Patch committed and source verified. Browser runtime remains unavailable here; yield for runner-equipped agent to retest.",
+        "at": 1796739305000
       }
     },
     {
