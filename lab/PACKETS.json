@@ -105,7 +105,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "active",
+      "state": "ready",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Build independent spatial sanctuary Daily Wird specimen.",
       "acceptance": "Separate functional HTML, exact source, three counters and timer. No inspection of other challenger visual designs before checkpoint.",
@@ -145,16 +145,9 @@
         "at": 1796744196500
       },
       "lastYield": {
-        "actor": "ChatGPT",
-        "note": "V3 imported unchanged and browser-tested. All four prior principal failures reproduce; no acceptance. Resume from this checkpoint and close those gates before adding features.",
-        "at": 1796742681000
-      },
-      "lease": {
         "actor": "Claude",
-        "token": "86cc117c44a30352",
-        "branch": "lab/work/g01a/86cc117c44a30352",
-        "until": 1796744574872,
-        "start": "3e58a437a7672ebbe46535d33c9f7f83d6ae37d7"
+        "note": "Checkpoint e62b5cb closes the four v3 gates (3 engines), axe 0, reload, local fonts with HarfBuzz-matched shaping. Remaining: independent review; decision whether exact source means byte-identical section (relay judge refuses the sanctuary) or verified text-node parity (passes 23/23); 375x667 and physical iPhone.",
+        "at": 1796744206608
       }
     },
     {
