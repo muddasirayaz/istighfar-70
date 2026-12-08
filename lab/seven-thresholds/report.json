@@ -1,0 +1,72 @@
+{
+  "blob": "d72eab125be0e444dcd660d9aea44abdf914915b",
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "sourceMainSHA256": "a843328cb9936e17367abbac213ba25c2a467bf1c626deac1eafa090107db946",
+  "sourceExact": true,
+  "method": "Actual Chromium, full HTML via set_content, storage shim, reduced motion, repository assets unavailable",
+  "checks": [
+    "seven_rooms",
+    "175_data_marks",
+    "seven_threshold_scores",
+    "atlas_visible",
+    "no_atlas_overflow",
+    "all_links_have_44px_height_and_width",
+    "keyboard_section_navigation",
+    "selected_section_near_viewport",
+    "return_to_index"
+  ],
+  "profiles": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "passed": 9,
+      "total": 9,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "passed": 9,
+      "total": 9,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": 9,
+      "total": 9,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "passed": 9,
+      "total": 9,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "passed": 9,
+      "total": 9,
+      "pageErrors": []
+    }
+  ],
+  "limits": [
+    "Only atlas interactions tested, not original recitation functionality",
+    "No native storage, bundled fonts, glyph shaping, full axe, other engines, performance or physical phones",
+    "Mobile index intentionally scrolls",
+    "No full 140-page collation",
+    "No independent aesthetic judgment"
+  ]
+}
