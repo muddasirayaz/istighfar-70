@@ -1,0 +1,61 @@
+paper  dawn   ink     on paper  13.11:1  need 7.0  PASS  Arabic & body text (AAA)
+paper  dawn   ink     on paper2 11.81:1  need 7.0  PASS  text on shaded paper (AAA)
+paper  dawn   inkSoft on paper   8.27:1  need 7.0  PASS  transliteration & translation (AAA)
+paper  dawn   red     on paper   5.55:1  need 4.5  PASS  rubric labels (AA)
+paper  dawn   gold    on paper   3.69:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+paper  dawn   rule    on paper  12.13:1  need 7.0  PASS  hairline ruling
+paper  day    ink     on paper  13.80:1  need 7.0  PASS  Arabic & body text (AAA)
+paper  day    ink     on paper2 12.38:1  need 7.0  PASS  text on shaded paper (AAA)
+paper  day    inkSoft on paper   8.49:1  need 7.0  PASS  transliteration & translation (AAA)
+paper  day    red     on paper   5.36:1  need 4.5  PASS  rubric labels (AA)
+paper  day    gold    on paper   3.66:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+paper  day    rule    on paper  12.72:1  need 7.0  PASS  hairline ruling
+paper  dusk   ink     on paper  13.48:1  need 7.0  PASS  Arabic & body text (AAA)
+paper  dusk   ink     on paper2 12.18:1  need 7.0  PASS  text on shaded paper (AAA)
+paper  dusk   inkSoft on paper   8.32:1  need 7.0  PASS  transliteration & translation (AAA)
+paper  dusk   red     on paper   4.94:1  need 4.5  PASS  rubric labels (AA)
+paper  dusk   gold    on paper   3.56:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+paper  dusk   rule    on paper  12.42:1  need 7.0  PASS  hairline ruling
+paper  night  ink     on paper  10.71:1  need 7.0  PASS  Arabic & body text (AAA)
+paper  night  ink     on paper2  9.65:1  need 7.0  PASS  text on shaded paper (AAA)
+paper  night  inkSoft on paper   7.24:1  need 7.0  PASS  transliteration & translation (AAA)
+paper  night  red     on paper   4.55:1  need 4.5  PASS  rubric labels (AA)
+paper  night  gold    on paper   3.39:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+paper  night  rule    on paper  10.06:1  need 7.0  PASS  hairline ruling
+indigo dawn   ink     on paper   9.91:1  need 7.0  PASS  Arabic & body text (AAA)
+indigo dawn   ink     on paper2 10.48:1  need 7.0  PASS  text on shaded paper (AAA)
+indigo dawn   inkSoft on paper   9.09:1  need 7.0  PASS  transliteration & translation (AAA)
+indigo dawn   red     on paper   4.97:1  need 4.5  PASS  rubric labels (AA)
+indigo dawn   gold    on paper   7.01:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+indigo dawn   rule    on paper   9.91:1  need 7.0  PASS  hairline ruling
+indigo day    ink     on paper  10.64:1  need 7.0  PASS  Arabic & body text (AAA)
+indigo day    ink     on paper2 11.24:1  need 7.0  PASS  text on shaded paper (AAA)
+indigo day    inkSoft on paper   9.66:1  need 7.0  PASS  transliteration & translation (AAA)
+indigo day    red     on paper   5.42:1  need 4.5  PASS  rubric labels (AA)
+indigo day    gold    on paper   7.52:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+indigo day    rule    on paper  10.64:1  need 7.0  PASS  hairline ruling
+indigo dusk   ink     on paper  10.64:1  need 7.0  PASS  Arabic & body text (AAA)
+indigo dusk   ink     on paper2 11.24:1  need 7.0  PASS  text on shaded paper (AAA)
+indigo dusk   inkSoft on paper   9.58:1  need 7.0  PASS  transliteration & translation (AAA)
+indigo dusk   red     on paper   5.64:1  need 4.5  PASS  rubric labels (AA)
+indigo dusk   gold    on paper   7.58:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+indigo dusk   rule    on paper  10.64:1  need 7.0  PASS  hairline ruling
+indigo night  ink     on paper   8.40:1  need 7.0  PASS  Arabic & body text (AAA)
+indigo night  ink     on paper2  8.78:1  need 7.0  PASS  text on shaded paper (AAA)
+indigo night  inkSoft on paper   7.57:1  need 7.0  PASS  transliteration & translation (AAA)
+indigo night  red     on paper   4.56:1  need 4.5  PASS  rubric labels (AA)
+indigo night  gold    on paper   6.04:1  need 3.0  PASS  gilt rules & large numerals (non-text / large, AA)
+indigo night  rule    on paper   8.40:1  need 7.0  PASS  hairline ruling
+paper  paper dawn  vs day    dE00  10.6  need 4.0  PASS  the lights must be told apart
+paper  paper dawn  vs dusk   dE00  15.7  need 4.0  PASS  the lights must be told apart
+paper  paper dawn  vs night  dE00  15.3  need 4.0  PASS  the lights must be told apart
+paper  paper day   vs dusk   dE00   7.0  need 4.0  PASS  the lights must be told apart
+paper  paper day   vs night  dE00  10.2  need 4.0  PASS  the lights must be told apart
+paper  paper dusk  vs night  dE00   7.2  need 4.0  PASS  the lights must be told apart
+indigo ink   dawn  vs day    dE00   4.7  need 4.0  PASS  the lights must be told apart
+indigo ink   dawn  vs dusk   dE00   8.7  need 4.0  PASS  the lights must be told apart
+indigo ink   dawn  vs night  dE00   9.4  need 4.0  PASS  the lights must be told apart
+indigo ink   day   vs dusk   dE00   4.8  need 4.0  PASS  the lights must be told apart
+indigo ink   day   vs night  dE00   8.4  need 4.0  PASS  the lights must be told apart
+indigo ink   dusk  vs night  dE00   7.0  need 4.0  PASS  the lights must be told apart
+ALL PASS

@@ -1,17 +1,17 @@
 {
- "dawn": {
-  "paper": "#E2E1DD",
-  "paper2": "#D9D5CC",
-  "ink": "#201913",
-  "inkSoft": "#453B31",
-  "gold": "#8B6D31",
-  "goldHi": "#DCCA8C",
-  "red": "#9E3121",
-  "rule": "#282019",
+ "paper.dawn": {
+  "paper": "#DEE0E2",
+  "paper2": "#D6D5D1",
+  "ink": "#201914",
+  "inkSoft": "#443B32",
+  "gold": "#896D32",
+  "goldHi": "#D8CA90",
+  "red": "#9C3022",
+  "rule": "#27201A",
   "az": 20,
   "el": 28
  },
- "day": {
+ "paper.day": {
   "paper": "#F0E6D1",
   "paper2": "#E7DAC1",
   "ink": "#231A12",
@@ -23,27 +23,75 @@
   "az": 90,
   "el": 55
  },
- "dusk": {
-  "paper": "#F9E1C3",
-  "paper2": "#F0D5B4",
-  "ink": "#251910",
-  "inkSoft": "#4E3B2A",
-  "gold": "#9A6D2A",
-  "goldHi": "#F3CB7B",
-  "red": "#AF311C",
-  "rule": "#2D2014",
+ "paper.dusk": {
+  "paper": "#FCE0BF",
+  "paper2": "#F3D5B0",
+  "ink": "#26190F",
+  "inkSoft": "#4F3B29",
+  "gold": "#9D6D29",
+  "goldHi": "#F6CA79",
+  "red": "#B2311B",
+  "rule": "#2E2014",
   "az": 160,
   "el": 22
  },
- "night": {
-  "paper": "#141826",
-  "paper2": "#0F121E",
-  "ink": "#EFC377",
-  "inkSoft": "#CFB58D",
-  "gold": "#D5A24D",
-  "goldHi": "#FFD98E",
-  "red": "#E66E55",
-  "rule": "#EFC377",
+ "paper.night": {
+  "paper": "#DEC3AA",
+  "paper2": "#D5B99D",
+  "ink": "#20140C",
+  "inkSoft": "#443223",
+  "gold": "#895E23",
+  "goldHi": "#D8B06B",
+  "red": "#9C2917",
+  "rule": "#271A10",
+  "az": 230,
+  "el": 35
+ },
+ "indigo.dawn": {
+  "paper": "#10172D",
+  "paper2": "#0B1123",
+  "ink": "#D2C188",
+  "inkSoft": "#BCBAAB",
+  "gold": "#BBA059",
+  "goldHi": "#E1D6A2",
+  "red": "#CA6D61",
+  "rule": "#D2C188",
+  "az": 20,
+  "el": 28
+ },
+ "indigo.day": {
+  "paper": "#121829",
+  "paper2": "#0D1220",
+  "ink": "#E3C67D",
+  "inkSoft": "#CBBF9D",
+  "gold": "#CAA451",
+  "goldHi": "#F3DC96",
+  "red": "#DA7059",
+  "rule": "#E3C67D",
+  "az": 90,
+  "el": 55
+ },
+ "indigo.dusk": {
+  "paper": "#141724",
+  "paper2": "#0E111C",
+  "ink": "#EFC171",
+  "inkSoft": "#D6BA8F",
+  "gold": "#D4A049",
+  "goldHi": "#FFD788",
+  "red": "#E56D51",
+  "rule": "#EFC171",
+  "az": 160,
+  "el": 22
+ },
+ "indigo.night": {
+  "paper": "#10131F",
+  "paper2": "#0B0D18",
+  "ink": "#D2A865",
+  "inkSoft": "#BBA280",
+  "gold": "#BA8B41",
+  "goldHi": "#E0BB79",
+  "red": "#C95E47",
+  "rule": "#D2A865",
   "az": 230,
   "el": 35
  }

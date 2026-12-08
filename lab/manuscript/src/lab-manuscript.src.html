@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-light="day" data-optics="lit" data-face="probe" data-layers="ar tr tl">
+<html lang="en" data-light="day" data-folio="paper" data-optics="lit" data-face="probe" data-layers="ar tr tl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,14 +14,15 @@
 (function () {
   var d = document.documentElement, K = 'lab-lm:v1:';
   function g(k) { try { return JSON.parse(localStorage.getItem(K + k)); } catch (e) { return null; } }
-  var p = g('prefs') || {}, L = p.light || 'auto';
-  if (L === 'auto') {
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, t = new Date(), h = t.getHours() + t.getMinutes() / 60;
-    L = dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night';
-  }
+  var p = g('prefs') || {}, L = p.light || 'auto', F = p.folio || 'auto', mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+  if (L === 'auto') { var t = new Date(), h = t.getHours() + t.getMinutes() / 60; L = (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night'; }
   if (!/^(dawn|day|dusk|night)$/.test(L)) L = 'day';
-  d.setAttribute('data-light', L);
-  d.setAttribute('data-optics', p.optics === 'plain' ? 'plain' : 'lit');
+  if (F === 'auto') F = mm('(prefers-color-scheme: dark)') ? 'indigo' : 'paper';
+  if (!/^(paper|indigo)$/.test(F)) F = 'paper';
+  d.setAttribute('data-light', L); d.setAttribute('data-folio', F);
+  var can = !!(window.CSS && CSS.supports && CSS.supports('background-blend-mode', 'soft-light') && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'));
+  var off = mm('(forced-colors: active)') || mm('(prefers-contrast: more)') || mm('(prefers-reduced-transparency: reduce)') || !can;
+  d.setAttribute('data-optics', off || p.optics === 'plain' ? 'plain' : 'lit');
   var s = +p.scale; if (s >= 0.8 && s <= 1.7) d.style.setProperty('--scale', s);
   var ly = p.layers || {}, on = [];
   if (ly.ar !== false) on.push('ar'); if (ly.tr !== false) on.push('tr'); if (ly.tl !== false) on.push('tl');
@@ -60,7 +61,7 @@
   --veil: rgba(22, 14, 6, .56);
   color-scheme: light;
 }
-[data-light=night] { color-scheme: dark; --lamp-shade: rgba(0, 0, 6, .30); --lamp-glow: rgba(255, 196, 110, .05); --veil: rgba(0, 0, 4, .62); }
+[data-folio=indigo] { color-scheme: dark; --lamp-shade: rgba(0, 0, 6, .30); --lamp-glow: rgba(255, 196, 110, .05); --veil: rgba(0, 0, 4, .62); }
 html[data-face=madinah] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', serif; }
 html[data-face=amiri] { --ff-ar: 'Amiri', serif; }
 html[data-face=outline] { --ff-ar: 'KFGQPC Uthmanic Script HAFS', serif; }
@@ -345,11 +346,16 @@ dialog { color: var(--ink); }
       <label><input type="radio" name="light" value="dawn"> Dawn</label>
       <label><input type="radio" name="light" value="day"> Day</label>
       <label><input type="radio" name="light" value="dusk"> Dusk</label>
-      <label><input type="radio" name="light" value="night"> Night</label></div>
-      <p class="note">Dawn, day and dusk: one paper, ink, gold and red under the light of the hour. Night: a second folio, gold on indigo, under a lamp.</p></fieldset>
+      <label><input type="radio" name="light" value="night"> Night lamp</label></div></fieldset>
+    <fieldset><legend>Folio</legend><div class="opts">
+      <label><input type="radio" name="folio" value="auto"> As the device</label>
+      <label><input type="radio" name="folio" value="paper"> Laid paper</label>
+      <label><input type="radio" name="folio" value="indigo"> Indigo</label></div>
+      <p class="note">Two folios, four lights: laid paper in iron-gall ink, or indigo parchment written in gold, each seen under the light of the hour.</p></fieldset>
     <fieldset><legend>Optics</legend><div class="opts">
       <label><input type="radio" name="optics" value="lit"> Material &amp; light</label>
       <label><input type="radio" name="optics" value="plain"> Plain type</label></div>
+      <p class="note" id="optics-why" hidden></p>
       <p class="note">Either way the words are live text: only the paper, the light and the gilding change.</p></fieldset>
     <fieldset><legend>Touch</legend><div class="opts"><label><input type="checkbox" name="haptics" checked> Haptics where the device allows</label></div></fieldset>
     <div class="row"><button type="button" class="anew-all">Begin the Wird anew</button><button value="close">Done</button></div>
@@ -380,46 +386,64 @@ dialog { color: var(--ink); }
   function say(msg) { clearTimeout(liveT); live.textContent = ''; liveT = setTimeout(function () { live.textContent = msg; }, 60); }
 
   /* ── prefs ── */
-  var prefs = Object.assign({ light: 'auto', optics: 'lit', scale: 1, layers: { ar: true, tr: true, tl: true }, haptics: true }, get('prefs') || {});
+  var prefs = Object.assign({ light: 'auto', folio: 'auto', optics: 'lit', scale: 1, layers: { ar: true, tr: true, tl: true }, haptics: true }, get('prefs') || {});
   if (!prefs.layers || typeof prefs.layers !== 'object') prefs.layers = { ar: true, tr: true, tl: true };
   function savePrefs() { put('prefs', prefs); }
 
-  /* ── light: where the lamp stands and what it does to the paper; only the fixed sheet of light and the folio's own tiles change ── */
-  var LIGHTS = { dawn: [20, 28], day: [90, 55], dusk: [160, 22], night: [230, 35] }, grainCache = {};
-  function hourLight() { var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, t = new Date(), h = t.getHours() + t.getMinutes() / 60;
-    return dark ? 'night' : (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night'; }
-  function grain(name) {
-    if (grainCache[name]) return grainCache[name];
-    var a = LIGHTS[name], night = name === 'night', k = night ? .5 : .72, el = a[1] * Math.PI / 180, base = Math.sin(el);
-    var b = (0.5 - k * base).toFixed(3);
-    /* laid paper by day: fibres lit by the hour's lamp, laid lines every 4 px and chain lines every 120 px; by night parchment mottle */
+  /* ── light: one model (lab/manuscript/palette.py). Every colour on the page is one of two materials under one of four lights; the
+        light's direction (azimuth, elevation) comes from the same emitted CSS and drives everything that depends on it: the paper's
+        lit fibres, the fixed sheet of lamplight, the shadow of what is raised (gilt band and title on the page; the sheet on its desk). ── */
+  var LIGHT_NAMES = ['dawn', 'day', 'dusk', 'night'], grainCache = {};
+  function hourLight() { var t = new Date(), h = t.getHours() + t.getMinutes() / 60;
+    return (h >= 4 && h < 7) ? 'dawn' : (h >= 7 && h < 17) ? 'day' : (h >= 17 && h < 19.5) ? 'dusk' : 'night'; }
+  function systemFolio() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'indigo' : 'paper'; }
+  /* the optics are honoured only where they cannot cost legibility or be half-drawn; otherwise plain type, and the page says why */
+  function opticsOff() { var mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+    if (mm('(forced-colors: active)')) return 'forced colours are on';
+    if (mm('(prefers-contrast: more)')) return 'more contrast is asked for';
+    if (mm('(prefers-reduced-transparency: reduce)')) return 'reduced transparency is asked for';
+    if (!(window.CSS && CSS.supports && CSS.supports('background-blend-mode', 'soft-light') && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)'))) return 'this browser cannot lay light on paper';
+    return ''; }
+  function grain(folio, az, el) {
+    var key = folio + az + '/' + el; if (grainCache[key]) return grainCache[key];
+    var parch = folio === 'indigo', k = parch ? .5 : .72, b = (0.5 - k * Math.sin(el * Math.PI / 180)).toFixed(3);
+    /* laid paper: fibres lit from the light's direction, laid lines every 4 px, chain lines every 120 px; indigo parchment: a slow mottle */
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'>" +
-      "<feTurbulence type='fractalNoise' baseFrequency='" + (night ? '.022 .03' : '.62 .9') + "' numOctaves='" + (night ? 4 : 3) + "' seed='" + (night ? 11 : 4) + "' stitchTiles='stitch'/>" +
-      "<feDiffuseLighting surfaceScale='" + (night ? 1.6 : .9) + "' diffuseConstant='1' lighting-color='#fff'><feDistantLight azimuth='" + (360 - a[0]) + "' elevation='" + a[1] + "'/></feDiffuseLighting>" +
+      "<feTurbulence type='fractalNoise' baseFrequency='" + (parch ? '.022 .03' : '.62 .9') + "' numOctaves='" + (parch ? 4 : 3) + "' seed='" + (parch ? 11 : 4) + "' stitchTiles='stitch'/>" +
+      "<feDiffuseLighting surfaceScale='" + (parch ? 1.6 : .9) + "' diffuseConstant='1' lighting-color='#fff'><feDistantLight azimuth='" + (360 - az) + "' elevation='" + el + "'/></feDiffuseLighting>" +
       "<feComponentTransfer><feFuncR type='linear' slope='" + k + "' intercept='" + b + "'/><feFuncG type='linear' slope='" + k + "' intercept='" + b + "'/><feFuncB type='linear' slope='" + k + "' intercept='" + b + "'/></feComponentTransfer>" +
       "</filter><rect width='240' height='240' filter='url(#f)'/>" +
-      (night ? '' : "<g fill='#000' fill-opacity='.022'>" + (function () { var s = ''; for (var y = 1; y < 240; y += 4) s += "<rect y='" + y + "' width='240' height='1'/>"; return s; })() + "</g><g fill='#000' fill-opacity='.03'><rect x='59' width='2' height='240'/><rect x='179' width='2' height='240'/></g>") +
+      (parch ? '' : "<g fill='#000' fill-opacity='.022'>" + (function () { var s = ''; for (var y = 1; y < 240; y += 4) s += "<rect y='" + y + "' width='240' height='1'/>"; return s; })() + "</g><g fill='#000' fill-opacity='.03'><rect x='59' width='2' height='240'/><rect x='179' width='2' height='240'/></g>") +
       "</svg>";
-    return (grainCache[name] = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    return (grainCache[key] = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
   }
-  var curLight = null;
+  var curLight = null, curFolio = null, offWhy = '';
   function applyLight() {
-    var name = prefs.light === 'auto' ? hourLight() : prefs.light; if (!LIGHTS[name]) name = 'day';
-    var a = LIGHTS[name], az = a[0] * Math.PI / 180, el = a[1] * Math.PI / 180, dx = Math.cos(az), dy = -Math.sin(az);
-    d.setAttribute('data-light', name);
-    var s = d.style, r = 0.75 + (1 - Math.sin(el)) * 0.6;                                   // a lower lamp throws a longer shadow
-    s.setProperty('--grain', grain(name));
+    var name = prefs.light === 'auto' ? hourLight() : prefs.light; if (LIGHT_NAMES.indexOf(name) < 0) name = 'day';
+    var folio = !prefs.folio || prefs.folio === 'auto' ? systemFolio() : prefs.folio; if (folio !== 'indigo') folio = 'paper';
+    d.setAttribute('data-light', name); d.setAttribute('data-folio', folio);
+    offWhy = opticsOff(); d.setAttribute('data-optics', offWhy || prefs.optics === 'plain' ? 'plain' : 'lit');
+    var cs = getComputedStyle(d), azd = parseFloat(cs.getPropertyValue('--az')), eld = parseFloat(cs.getPropertyValue('--el'));
+    if (!isFinite(azd) || !isFinite(eld)) { azd = 90; eld = 55; }
+    var az = azd * Math.PI / 180, el = eld * Math.PI / 180, dx = Math.cos(az), dy = -Math.sin(az), dark = folio === 'indigo';
+    var s = d.style, r = 0.75 + (1 - Math.sin(el)) * 0.6;                                   // a lower light throws a longer shadow
+    s.setProperty('--grain', grain(folio, azd, eld));
     s.setProperty('--lamp-x', (50 + dx * 46).toFixed(1) + '%'); s.setProperty('--lamp-y', (50 + dy * 62).toFixed(1) + '%');
     s.setProperty('--relief-x', (-dx * r).toFixed(2) + 'px'); s.setProperty('--relief-y', (-dy * r).toFixed(2) + 'px');
-    s.setProperty('--relief-c', name === 'night' ? 'rgba(0,0,0,.55)' : 'rgba(60,38,10,.30)');
-    s.setProperty('--sheet-shadow', (-dx * 10).toFixed(1) + 'px ' + (-dy * 10 + 14).toFixed(1) + 'px 42px -20px ' + (name === 'night' ? 'rgba(0,0,0,.7)' : 'rgba(40,24,8,.42)'));
-    var m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', getComputedStyle(d).getPropertyValue('--paper-2').trim() || '#F0E6D1');
+    s.setProperty('--relief-c', dark ? 'rgba(0,0,0,.55)' : 'rgba(60,38,10,.30)');
+    s.setProperty('--sheet-shadow', (-dx * r * 12).toFixed(1) + 'px ' + (-dy * r * 12 + 14).toFixed(1) + 'px 42px -20px ' + (dark ? 'rgba(0,0,0,.7)' : 'rgba(40,24,8,.42)'));
+    var m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', cs.getPropertyValue('--paper-2').trim() || '#F0E6D1');
     frames.forEach(function (f) { f.light(dx, dy); });
-    if (curLight !== name) { curLight = name; optNote(); }
+    curLight = name; curFolio = folio; optNote();
   }
-  function optNote() { $('#c-optics').textContent = prefs.optics === 'lit'
-      ? 'Optics: material & light. Paper, lamp and gilding are drawn around the live text under ' + curLight + ' light; on the page only what is raised, the gold, casts a shadow (the sheet itself lies on a desk). The words are never images.'
-      : 'Optics: plain type. The same live text with no paper, light or relief.'; }
+  function optNote() {
+    var what = (curFolio === 'indigo' ? 'indigo parchment written in gold' : 'laid paper written in iron-gall ink') + ' under ' + (curLight === 'night' ? 'a night lamp' : curLight + ' light');
+    $('#c-optics').textContent = offWhy ? 'Optics: plain type, because ' + offWhy + '. The colours are still those of ' + what + '; no paper texture, lamplight or relief is drawn.'
+      : prefs.optics === 'lit' ? 'Optics: material & light — ' + what + '. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.'
+      : 'Optics: plain type, by choice. The colours are those of ' + what + '; no paper texture, lamplight or relief is drawn.';
+    var n = $('#optics-why'); if (n) { n.hidden = !offWhy; n.textContent = offWhy ? 'Material & light is off here because ' + offWhy + '.' : ''; }
+    $$('input[name=optics]').forEach(function (i) { i.disabled = !!offWhy; });
+  }
 
   /* ── the jadwal: one drawing for a panel or for the lectern's whole screen ── */
   var frames = [], gid = 0;
@@ -763,7 +787,7 @@ dialog { color: var(--ink); }
   }
   sBtn.addEventListener('click', function () { if (sil.running) silFinish(false); else silStart(); });
   function toSilence(start) { sec.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' }); sBtn.focus({ preventScroll: true }); if (start && !sil.running) silStart(); }
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { wakeSync(); silTick(); if (prefs.light === 'auto') applyLight(); } });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { wakeSync(); silTick(); applyLight(); } });
 
   /* ── the reader's place: kept by what is being read (the heading, a dhikr, the silence) and how far into it, not by pixels,
         so it survives a relaunch, a new size, another face or hidden layers. A link or hash wins over the kept place. ── */
@@ -785,17 +809,18 @@ dialog { color: var(--ink); }
   function syncForm() {
     form.ar.checked = prefs.layers.ar !== false; form.tr.checked = prefs.layers.tr !== false; form.tl.checked = prefs.layers.tl !== false;
     $$('input[name=light]', form).forEach(function (i) { i.checked = i.value === prefs.light; });
+    $$('input[name=folio]', form).forEach(function (i) { i.checked = i.value === (prefs.folio || 'auto'); });
     $$('input[name=optics]', form).forEach(function (i) { i.checked = i.value === prefs.optics; });
     form.haptics.checked = !!prefs.haptics; form.szout.value = Math.round(prefs.scale * 100) + '%';
     var on = ['ar', 'tr', 'tl'].filter(function (k) { return form[k].checked; }); ['ar', 'tr', 'tl'].forEach(function (k) { form[k].disabled = on.length === 1 && form[k].checked; });
   }
   function applyPrefs() {
     var on = ['ar', 'tr', 'tl'].filter(function (k) { return prefs.layers[k] !== false; }); d.setAttribute('data-layers', (on.length ? on : ['ar', 'tr', 'tl']).join(' '));
-    d.style.setProperty('--scale', prefs.scale); d.setAttribute('data-optics', prefs.optics === 'plain' ? 'plain' : 'lit'); applyLight(); optNote();
+    d.style.setProperty('--scale', prefs.scale); applyLight();
   }
   form.addEventListener('change', function (e) { var t = e.target;
     if (/^(ar|tr|tl)$/.test(t.name)) prefs.layers[t.name] = t.checked;
-    else if (t.name === 'light') prefs.light = t.value; else if (t.name === 'optics') prefs.optics = t.value; else if (t.name === 'haptics') prefs.haptics = t.checked;
+    else if (t.name === 'light') prefs.light = t.value; else if (t.name === 'folio') prefs.folio = t.value; else if (t.name === 'optics') prefs.optics = t.value; else if (t.name === 'haptics') prefs.haptics = t.checked;
     savePrefs(); keepPlace(applyPrefs); syncForm(); });
   $$('.sz', form).forEach(function (b) { b.addEventListener('click', function () {
     prefs.scale = Math.max(0.85, Math.min(1.6, Math.round((prefs.scale + (+b.dataset.d) * 0.075) * 1000) / 1000)); savePrefs(); keepPlace(applyPrefs); syncForm(); }); });
@@ -809,7 +834,9 @@ dialog { color: var(--ink); }
   /* ── begin ── */
   silRail(0, 'Silence, three minutes. Go to it.'); storeNote(); applyPrefs(); silLoad(); runProbe(); anewCheck();
   setInterval(function () { if (prefs.light === 'auto') applyLight(); anewCheck(); }, 300000);
-  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { if (prefs.light === 'auto') applyLight(); }); }
+  window.__lm_light = function () { return { light: curLight, folio: curFolio, optics: d.getAttribute('data-optics'), why: offWhy }; };
+  if (window.matchMedia) ['(prefers-color-scheme: dark)', '(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)'].forEach(function (q) {
+    var mq = matchMedia(q); (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { keepPlace(applyLight); }); });
   window.__lm = { counts: function () { return JSON.parse(JSON.stringify(counts)); }, face: function () { return faceInfo; }, silence: function () { return sil.rec && JSON.parse(JSON.stringify(sil.rec)); }, SPAN: SPAN };
 })();
 </script>

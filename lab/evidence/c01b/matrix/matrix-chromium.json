@@ -1,0 +1,285 @@
+{
+ "rows": [
+  {
+   "name": "paper-dawn",
+   "prefs": {
+    "folio": "paper",
+    "light": "dawn",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "dawn",
+   "folio": "paper",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "dawn",
+    "folio": "paper",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — laid paper written in iron-gall ink under dawn light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#DEE0E2",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "paper-day",
+   "prefs": {
+    "folio": "paper",
+    "light": "day",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "day",
+   "folio": "paper",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "day",
+    "folio": "paper",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — laid paper written in iron-gall ink under day light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#F0E6D1",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "paper-dusk",
+   "prefs": {
+    "folio": "paper",
+    "light": "dusk",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "dusk",
+   "folio": "paper",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "dusk",
+    "folio": "paper",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — laid paper written in iron-gall ink under dusk light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#FCE0BF",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "paper-night",
+   "prefs": {
+    "folio": "paper",
+    "light": "night",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "night",
+   "folio": "paper",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "night",
+    "folio": "paper",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — laid paper written in iron-gall ink under a night lamp. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#DEC3AA",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "indigo-dawn",
+   "prefs": {
+    "folio": "indigo",
+    "light": "dawn",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "dawn",
+   "folio": "indigo",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "dawn",
+    "folio": "indigo",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — indigo parchment written in gold under dawn light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#10172D",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "indigo-day",
+   "prefs": {
+    "folio": "indigo",
+    "light": "day",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "day",
+   "folio": "indigo",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "day",
+    "folio": "indigo",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — indigo parchment written in gold under day light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#121829",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "indigo-dusk",
+   "prefs": {
+    "folio": "indigo",
+    "light": "dusk",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "dusk",
+   "folio": "indigo",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "dusk",
+    "folio": "indigo",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — indigo parchment written in gold under dusk light. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#141724",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "indigo-night",
+   "prefs": {
+    "folio": "indigo",
+    "light": "night",
+    "optics": "lit"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "night",
+   "folio": "indigo",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "night",
+    "folio": "indigo",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — indigo parchment written in gold under a night lamp. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#10131F",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "fallback-more-contrast",
+   "prefs": {
+    "folio": "paper",
+    "light": "dusk",
+    "optics": "lit"
+   },
+   "emu": {
+    "contrast": "more"
+   },
+   "errs": [],
+   "light": "dusk",
+   "folio": "paper",
+   "optics": "plain",
+   "why": "more contrast is asked for",
+   "html": {
+    "light": "dusk",
+    "folio": "paper",
+    "optics": "plain"
+   },
+   "colophon": "Optics: plain type, because more contrast is asked for. The colours are still those of laid paper written in iron-gall ink under dusk light; no paper texture, lamplight or relief is drawn.",
+   "paper": "#FCE0BF",
+   "grain": "none",
+   "lamp": "none"
+  },
+  {
+   "name": "fallback-forced-colors",
+   "prefs": {
+    "folio": "paper",
+    "light": "day",
+    "optics": "lit"
+   },
+   "emu": {
+    "forcedColors": "active"
+   },
+   "errs": [],
+   "light": "day",
+   "folio": "paper",
+   "optics": "plain",
+   "why": "forced colours are on",
+   "html": {
+    "light": "day",
+    "folio": "paper",
+    "optics": "plain"
+   },
+   "colophon": "Optics: plain type, because forced colours are on. The colours are still those of laid paper written in iron-gall ink under day light; no paper texture, lamplight or relief is drawn.",
+   "paper": "#F0E6D1",
+   "grain": "none",
+   "lamp": "none"
+  },
+  {
+   "name": "auto-dark-device",
+   "prefs": {
+    "light": "night"
+   },
+   "emu": {
+    "colorScheme": "dark"
+   },
+   "errs": [],
+   "light": "night",
+   "folio": "indigo",
+   "optics": "lit",
+   "why": "",
+   "html": {
+    "light": "night",
+    "folio": "indigo",
+    "optics": "lit"
+   },
+   "colophon": "Optics: material & light — indigo parchment written in gold under a night lamp. Everything raised casts a shadow away from the light: the gilt band and title on the page, the sheet on its desk. The words are never images.",
+   "paper": "#10131F",
+   "grain": "url(\"data:image/svg+",
+   "lamp": "block"
+  },
+  {
+   "name": "plain-by-choice",
+   "prefs": {
+    "folio": "indigo",
+    "light": "dawn",
+    "optics": "plain"
+   },
+   "emu": {},
+   "errs": [],
+   "light": "dawn",
+   "folio": "indigo",
+   "optics": "plain",
+   "why": "",
+   "html": {
+    "light": "dawn",
+    "folio": "indigo",
+    "optics": "plain"
+   },
+   "colophon": "Optics: plain type, by choice. The colours are those of indigo parchment written in gold under dawn light; no paper texture, lamplight or relief is drawn.",
+   "paper": "#10172D",
+   "grain": "none",
+   "lamp": "none"
+  }
+ ],
+ "fails": []
+}

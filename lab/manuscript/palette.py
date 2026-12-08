@@ -1,4 +1,4 @@
-"""Living Manuscript light model: the same pigments under four illuminants.
+"""Living Manuscript light model: two materials (laid paper, indigo parchment) x four illuminants = eight appearances.
 pigment (sRGB reflectance, as seen under D65) x illuminant (Planckian CCT, partially adapted) x exposure -> sRGB.
 Asserts WCAG contrast for every text role. Output: CSS custom properties. Deterministic, no AI, no network."""
 import json, sys
@@ -32,23 +32,25 @@ def lit(pig, E, k):  return tohex([l2s(s2l(c)*e*k) for c,e in zip(hx(pig),E)])
 # Pigments as they are on the desk (D65 appearance). Day folio: laid paper, iron-gall ink, shell/leaf gold, vermilion.
 P = dict(paper='#EFE6D3', paper2='#E6DAC3', ink='#231A12', inkSoft='#4A3D2E', gold='#94702E', goldHi='#E9CF86', red='#A8321F', rule='#2B2117')
 # Night folio: indigo-dyed parchment written in gold (the Blue Qur'an's materials), silvered gloss for secondary lines.
-N = dict(paper='#121829', paper2='#0D1220', ink='#E2C67E', inkSoft='#C3B796', gold='#C9A452', goldHi='#F2DC97', red='#D9705A', rule='#E2C67E')
-LIGHTS = {  # name: (CCT K, adaptation, exposure, azimuth deg [0=right,90=top], elevation deg, pigments)
-  'dawn': (11000, .62, .945, 20, 28, P),
-  'day':  (5600, .86, 1.00, 90, 55, P),
-  'dusk': (3300, .78, .975, 160, 22, P),
-  'night':(2500, .86, 1.00, 230, 35, N),
+N = dict(paper='#121829', paper2='#0D1220', ink='#E2C67E', inkSoft='#CABF9F', gold='#C9A452', goldHi='#F2DC97', red='#D9705A', rule='#E2C67E')
+MATERIALS = {'paper': P, 'indigo': N}       # two folios; nothing on the page is coloured except by one of them under one light
+LIGHTS = {  # name: (CCT K, eye adaptation, exposure after adaptation, azimuth deg [0=right, 90=top], elevation deg) - shared by every material
+  'dawn':  (12000, .52, .94, 20, 28),
+  'day':   (5600, .86, 1.00, 90, 55),
+  'dusk':  (3300, .72, .975, 160, 22),
+  'night': (2400, .84, .72, 230, 35),       # a lamp on the desk, low and warm
 }
 ROLES = [('ink','paper',7.0,'Arabic & body text (AAA)'),('ink','paper2',7.0,'text on shaded paper (AAA)'),
          ('inkSoft','paper',7.0,'transliteration & translation (AAA)'),('red','paper',4.5,'rubric labels (AA)'),
          ('gold','paper',3.0,'gilt rules & large numerals (non-text / large, AA)'),('rule','paper',7.0,'hairline ruling')]
 out, report, ok = {}, [], True
-for name,(T,ad,ex,az,el,pig) in LIGHTS.items():
-    E=illum(T,ad); c={k:lit(v,E,ex) for k,v in pig.items()}
-    c['az'],c['el']=az,el; out[name]=c
-    for fg,bg,need,why in ROLES:
-        r=cr(hx(c[fg]),hx(c[bg])); passed=r>=need; ok&=passed
-        report.append(f"{name:6} {fg:7} on {bg:6} {r:5.2f}:1  need {need}  {'PASS' if passed else 'FAIL'}  {why}")
+for mat, pig in MATERIALS.items():
+    for name,(T,ad,ex,az,el) in LIGHTS.items():
+        E=illum(T,ad); c={k:lit(v,E,ex) for k,v in pig.items()}
+        c['az'],c['el']=az,el; out[f'{mat}.{name}']=c
+        for fg,bg,need,why in ROLES:
+            r=cr(hx(c[fg]),hx(c[bg])); passed=r>=need; ok&=passed
+            report.append(f"{mat:6} {name:6} {fg:7} on {bg:6} {r:5.2f}:1  need {need}  {'PASS' if passed else 'FAIL'}  {why}")
 def lab(h):
     r,g,b=[s2l(c) for c in hx(h)]
     X=(0.4124*r+0.3576*g+0.1805*b)/0.95047; Y=0.2126*r+0.7152*g+0.0722*b; Z=(0.0193*r+0.1192*g+0.9505*b)/1.08883
@@ -69,14 +71,17 @@ def de2000(a,b):
     SL=1+0.015*(Lm-50)**2/math.sqrt(20+(Lm-50)**2); SC=1+0.045*Cmp; SH=1+0.015*Cmp*T
     RT=-2*math.sqrt(Cmp**7/(Cmp**7+25**7))*math.sin(math.radians(60*math.exp(-((hm-275)/25)**2)))
     return math.sqrt((dL/SL)**2+(dC/SC)**2+(dH/SH)**2+RT*(dC/SC)*(dH/SH))
-names=list(out)
-for i in range(len(names)):
-    for j in range(i+1,len(names)):
-        e=de2000(out[names[i]]['paper'],out[names[j]]['paper']); passed=e>=4.0; ok&=passed
-        report.append(f"paper {names[i]:5} vs {names[j]:5}  dE00 {e:5.1f}  need 4.0  {'PASS' if passed else 'FAIL'}  the lights must be told apart")
+SEEN = {'paper': 'paper', 'indigo': 'ink'}   # where a change of light is seen: the brightest pigment of each folio (paper; the gold ink on indigo)
+for mat in MATERIALS:
+    names=[n for n in LIGHTS]; key=SEEN[mat]
+    for i in range(len(names)):
+        for j in range(i+1,len(names)):
+            e=de2000(out[f'{mat}.{names[i]}'][key],out[f'{mat}.{names[j]}'][key]); passed=e>=4.0; ok&=passed
+            report.append(f"{mat:6} {key:5} {names[i]:5} vs {names[j]:5}  dE00 {e:5.1f}  need 4.0  {'PASS' if passed else 'FAIL'}  the lights must be told apart")
 css=[]
-for name,c in out.items():
-    sel=f":root:not([data-light]),[data-light={name}]" if name=='day' else f"[data-light={name}]"
+for key,c in out.items():
+    mat,name=key.split('.')
+    sel=f"[data-folio={mat}][data-light={name}]" + (",:root:not([data-light])" if key=='paper.day' else "")
     css.append(f"{sel}{{--paper:{c['paper']};--paper-2:{c['paper2']};--ink:{c['ink']};--ink-soft:{c['inkSoft']};"
                f"--gold:{c['gold']};--gold-hi:{c['goldHi']};--red:{c['red']};--rule:{c['rule']};--az:{c['az']};--el:{c['el']}}}")
 print('\n'.join(report)); print('ALL PASS' if ok else 'CONTRAST FAILURE')

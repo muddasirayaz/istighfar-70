@@ -1,4 +1,8 @@
-[data-light=dawn]{--paper:#E2E1DD;--paper-2:#D9D5CC;--ink:#201913;--ink-soft:#453B31;--gold:#8B6D31;--gold-hi:#DCCA8C;--red:#9E3121;--rule:#282019;--az:20;--el:28}
-:root:not([data-light]),[data-light=day]{--paper:#F0E6D1;--paper-2:#E7DAC1;--ink:#231A12;--ink-soft:#4A3D2D;--gold:#95702D;--gold-hi:#EACF85;--red:#A9321F;--rule:#2B2117;--az:90;--el:55}
-[data-light=dusk]{--paper:#F9E1C3;--paper-2:#F0D5B4;--ink:#251910;--ink-soft:#4E3B2A;--gold:#9A6D2A;--gold-hi:#F3CB7B;--red:#AF311C;--rule:#2D2014;--az:160;--el:22}
-[data-light=night]{--paper:#141826;--paper-2:#0F121E;--ink:#EFC377;--ink-soft:#CFB58D;--gold:#D5A24D;--gold-hi:#FFD98E;--red:#E66E55;--rule:#EFC377;--az:230;--el:35}
+[data-folio=paper][data-light=dawn]{--paper:#DEE0E2;--paper-2:#D6D5D1;--ink:#201914;--ink-soft:#443B32;--gold:#896D32;--gold-hi:#D8CA90;--red:#9C3022;--rule:#27201A;--az:20;--el:28}
+[data-folio=paper][data-light=day],:root:not([data-light]){--paper:#F0E6D1;--paper-2:#E7DAC1;--ink:#231A12;--ink-soft:#4A3D2D;--gold:#95702D;--gold-hi:#EACF85;--red:#A9321F;--rule:#2B2117;--az:90;--el:55}
+[data-folio=paper][data-light=dusk]{--paper:#FCE0BF;--paper-2:#F3D5B0;--ink:#26190F;--ink-soft:#4F3B29;--gold:#9D6D29;--gold-hi:#F6CA79;--red:#B2311B;--rule:#2E2014;--az:160;--el:22}
+[data-folio=paper][data-light=night]{--paper:#DEC3AA;--paper-2:#D5B99D;--ink:#20140C;--ink-soft:#443223;--gold:#895E23;--gold-hi:#D8B06B;--red:#9C2917;--rule:#271A10;--az:230;--el:35}
+[data-folio=indigo][data-light=dawn]{--paper:#10172D;--paper-2:#0B1123;--ink:#D2C188;--ink-soft:#BCBAAB;--gold:#BBA059;--gold-hi:#E1D6A2;--red:#CA6D61;--rule:#D2C188;--az:20;--el:28}
+[data-folio=indigo][data-light=day]{--paper:#121829;--paper-2:#0D1220;--ink:#E3C67D;--ink-soft:#CBBF9D;--gold:#CAA451;--gold-hi:#F3DC96;--red:#DA7059;--rule:#E3C67D;--az:90;--el:55}
+[data-folio=indigo][data-light=dusk]{--paper:#141724;--paper-2:#0E111C;--ink:#EFC171;--ink-soft:#D6BA8F;--gold:#D4A049;--gold-hi:#FFD788;--red:#E56D51;--rule:#EFC171;--az:160;--el:22}
+[data-folio=indigo][data-light=night]{--paper:#10131F;--paper-2:#0B0D18;--ink:#D2A865;--ink-soft:#BBA280;--gold:#BA8B41;--gold-hi:#E0BB79;--red:#C95E47;--rule:#D2A865;--az:230;--el:35}
