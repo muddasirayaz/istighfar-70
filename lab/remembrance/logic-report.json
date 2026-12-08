@@ -1,0 +1,38 @@
+{
+  "scope": "Pure reducer tests in JS isolate and source equality; browser pending",
+  "tests": [
+    {
+      "name": "100 target and no time debounce",
+      "pass": true
+    },
+    {
+      "name": "undo and lower bound",
+      "pass": true
+    },
+    {
+      "name": "station independence and explicit next",
+      "pass": true
+    },
+    {
+      "name": "reset only active station",
+      "pass": true
+    },
+    {
+      "name": "wall clock silence, pause, resume and completion",
+      "pass": true
+    },
+    {
+      "name": "reload state clamps corrupt values",
+      "pass": true
+    },
+    {
+      "name": "timer restored across step selection",
+      "pass": true
+    },
+    {
+      "name": "exact immutable source",
+      "pass": true
+    }
+  ],
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd"
+}
