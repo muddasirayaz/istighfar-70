@@ -60,3 +60,13 @@ See `lab/judge/evidence/j02/README.md`: instrument `bf3dec2` 170/180 (anchor fai
 3. Only now compare blind against the other challengers' evidence (V01A) and propose one falsifiable improvement.
 
 Remote resource use: pushes to `lab/living-manuscript` and packet attempt branches; ledger commits via `lab/relay/cli.cjs` (touch `lab/PACKETS.json` only — the judge workflow's path filter is `lab/judge/**`, so no CI). No paid usage, no deployment, no secrets.
+
+---
+# C01B — one light model, explicit fallback (2026-12-08, packet branch `lab/work/c01b/68729335bf81e3b5`)
+Answers the C01A review and the independent judge's objection that "same pigments under four lights" was overstated.
+- **Model:** every colour on the page = material (laid paper in iron-gall ink / indigo parchment written in gold) × illuminant (dawn 12000 K, day 5600 K, dusk 3300 K, night lamp 2400 K; each with an adapted-eye factor, exposure, azimuth, elevation). `palette.py` emits all eight; the page reads direction from that CSS (the duplicate JS table is gone) and derives the paper's lit fibres, the lamp sheet, the relief of the gilt band and title, and the sheet's shadow from it.
+- **Gates (ALL PASS):** WCAG AAA for every text role in all 8 cells; ΔE00 ≥ 4 between every pair of lights on the pigment where light is seen (paper; the gold ink on indigo — a near-black ground compresses ΔE, so it is not the honest measure there). Night lamp on paper retuned after visual review (was bright salmon, now a dim amber `#DEC3AA`).
+- **Settings:** Light (by the hour / chosen) and Folio (as the device / chosen) are independent; a dark device gets indigo.
+- **Explicit fallback:** forced colours, `prefers-contrast: more`, `prefers-reduced-transparency`, or no `background-blend-mode`/`color-mix` → plain type; the reason is shown in settings and the colophon; the optics choice is disabled while it applies.
+- **Evidence:** `lab/evidence/c01b/matrix` (2 folios × 4 lights + more-contrast, forced-colours, dark-device, plain-by-choice; Chromium 158 and WebKit 26.6; assertions PASS — 8 distinct papers, fallbacks state their reason, no optics drawn in fallback); `lab/evidence/c01b/judge` (relay judge + manuscript adapter, 3 engines × 4 viewports: **263/264**, sole failure the baseline's WebKit-768 instability, as before); palette and source gates.
+- **Not done:** `prefers-reduced-transparency` cannot be emulated by Playwright (code path only, untested); offline/installable; physical devices; human visual review.

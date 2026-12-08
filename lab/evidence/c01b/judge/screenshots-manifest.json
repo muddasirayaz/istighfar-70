@@ -1,0 +1,1427 @@
+[
+ {
+  "file": "chromium-1440-baseline-daily.webp",
+  "original": "chromium-1440-baseline-daily.png",
+  "original_sha256": "e73caff445273a2eccedc4bf6b0ec3fb2463921d315093decfee19ceb865ed81",
+  "original_bytes": 1752106,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-baseline-home.webp",
+  "original": "chromium-1440-baseline-home.png",
+  "original_sha256": "b0de6dc65bc72ac5a73dbc38b2dfb3dc0439ef73931d6f12ac11121d4ec8b100",
+  "original_bytes": 1741160,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-after-adapter.webp",
+  "original": "chromium-1440-candidate-after-adapter.png",
+  "original_sha256": "74b29d372963564e99d528fba3c9b4bb9cd19f88318662373a5d0d83a1afa4a2",
+  "original_bytes": 1133353,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-dark.webp",
+  "original": "chromium-1440-candidate-dark.png",
+  "original_sha256": "52fce92ae204961373c7a116f4a9f6a0885c4e144e2f1fc5289a3774a597d547",
+  "original_bytes": 722656,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-home.webp",
+  "original": "chromium-1440-candidate-home.png",
+  "original_sha256": "6db5a16a29370fc0fcb9e2dddf74c554ec65ae800f1aef8fe99fbf86576112a5",
+  "original_bytes": 1127674,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-large-type.webp",
+  "original": "chromium-1440-candidate-large-type.png",
+  "original_sha256": "0da7dd26acd2ab9cc004c3cc9b6fbd6165e3ae6372ab4e4cbec0601f91fc3c19",
+  "original_bytes": 1196861,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-lectern.webp",
+  "original": "chromium-1440-candidate-lectern.png",
+  "original_sha256": "e72a0cda944b90fda33827a2ed47c1afc80447c8fbbaf7df4e50cccc9718fed1",
+  "original_bytes": 548520,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-1440-candidate-silence.webp",
+  "original": "chromium-1440-candidate-silence.png",
+  "original_sha256": "2f75ea564aa8f91a657387843905c001d9a1da5805648b4d08f610dbdbf2f532",
+  "original_bytes": 827177,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-baseline-daily.webp",
+  "original": "chromium-320-baseline-daily.png",
+  "original_sha256": "f3a5514348a28b178361ce1400a5bd53abd18b5da43e53009e0e2285659b1f71",
+  "original_bytes": 1040146,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-baseline-home.webp",
+  "original": "chromium-320-baseline-home.png",
+  "original_sha256": "4de0ce1283063199f89658596fcdea61789822d896c6086d94b1f2234a72636a",
+  "original_bytes": 1057089,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-after-adapter.webp",
+  "original": "chromium-320-candidate-after-adapter.png",
+  "original_sha256": "9d9deafb86be28a1a2842348d40d61b624aa161f84fd10d315466319e9d2634f",
+  "original_bytes": 1286492,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-dark.webp",
+  "original": "chromium-320-candidate-dark.png",
+  "original_sha256": "5730b009cfae45ced91c39dd827eadfc5802773852db748c0099479b8d5e9566",
+  "original_bytes": 656704,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-home.webp",
+  "original": "chromium-320-candidate-home.png",
+  "original_sha256": "3ca055dbd749a3241969ac419da3f62f14041c501cabeb1a35213299cabc801c",
+  "original_bytes": 1299938,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-large-type.webp",
+  "original": "chromium-320-candidate-large-type.png",
+  "original_sha256": "1c809edbac269a8133eb4193143b16b9507d3d693c14aae317fd6c890cfe536b",
+  "original_bytes": 1285238,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-lectern.webp",
+  "original": "chromium-320-candidate-lectern.png",
+  "original_sha256": "88cc04568ec80e1dc032a90633fe1a62afc6a9016e19d4c581effea8daeb50f3",
+  "original_bytes": 1183014,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-320-candidate-silence.webp",
+  "original": "chromium-320-candidate-silence.png",
+  "original_sha256": "2792fe76817dfe46fc9029672ff129d0c78055946cbb6df717d1bcb7e5acc394",
+  "original_bytes": 825684,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-baseline-daily.webp",
+  "original": "chromium-390-baseline-daily.png",
+  "original_sha256": "1ff46590714a02437fe21ff1a4b4a5f2e2244b65fd05d6a7e1a7e7577fadcd07",
+  "original_bytes": 1680673,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-baseline-home.webp",
+  "original": "chromium-390-baseline-home.png",
+  "original_sha256": "887938adc28c4893405a9c5441f9eef3fb0ac509f80c3c5d118fecae91d6d17d",
+  "original_bytes": 1694361,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-after-adapter.webp",
+  "original": "chromium-390-candidate-after-adapter.png",
+  "original_sha256": "93df54d3ef2632bd78d031144024df4465c706188ed9a543f6b8ac94ced8aca1",
+  "original_bytes": 2129780,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-dark.webp",
+  "original": "chromium-390-candidate-dark.png",
+  "original_sha256": "4fabdb0c2698c8e59dc3ab9dcf370821342b440c12a40731a6e2de5498ebf656",
+  "original_bytes": 1080404,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-home.webp",
+  "original": "chromium-390-candidate-home.png",
+  "original_sha256": "e5d405a4443505ca7fdd55e6cdd854652865724f35c470ec40163eb544738b8d",
+  "original_bytes": 2105999,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-large-type.webp",
+  "original": "chromium-390-candidate-large-type.png",
+  "original_sha256": "bc60ca207e162522971d632f416ccda3087b8125cfa26e34a4ff9dfc4729fbb0",
+  "original_bytes": 2130638,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-lectern.webp",
+  "original": "chromium-390-candidate-lectern.png",
+  "original_sha256": "0b834fcb91be25041f9468e77e77ab0ec308e5581734d47619d32b85de75ceb5",
+  "original_bytes": 1621275,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-390-candidate-silence.webp",
+  "original": "chromium-390-candidate-silence.png",
+  "original_sha256": "b92fdd8ae758a13af4c948d2e5825438de26ef10482526eacd4d67041595c4cb",
+  "original_bytes": 1467467,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-baseline-daily.webp",
+  "original": "chromium-768-baseline-daily.png",
+  "original_sha256": "2579413ec0f358237f28eae98c3faf673d97e32f0e47896b6dea4c3cf5b7f0bd",
+  "original_bytes": 4007622,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-baseline-home.webp",
+  "original": "chromium-768-baseline-home.png",
+  "original_sha256": "4c5a4fad5c39a4dc8b1b6c4e077fdd04cc1c4c069076f4b166ec1012e115c43b",
+  "original_bytes": 3920092,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-after-adapter.webp",
+  "original": "chromium-768-candidate-after-adapter.png",
+  "original_sha256": "f926ad3a3cac4738150e9719bc4152bb37a8d2f9f5c0500710a3dd944ae8476a",
+  "original_bytes": 4332264,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-dark.webp",
+  "original": "chromium-768-candidate-dark.png",
+  "original_sha256": "a21efbaf96136353d012660da37126606edc08a8b1f9db7429d115376c7bb3af",
+  "original_bytes": 2153464,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-home.webp",
+  "original": "chromium-768-candidate-home.png",
+  "original_sha256": "658958fe270e8d81fab21cc2f470bea00ceabd211981234d4d6663b87c400655",
+  "original_bytes": 4279384,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-large-type.webp",
+  "original": "chromium-768-candidate-large-type.png",
+  "original_sha256": "9687d72b704db0bf8e6655016ae2a7b9bc52f56ec4e884688506ad169ffb850c",
+  "original_bytes": 4440606,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-lectern.webp",
+  "original": "chromium-768-candidate-lectern.png",
+  "original_sha256": "7ca27956047f71b7a9accec9bfb5b6445d40c03e3bd3df49ce925c70d2d6fdaf",
+  "original_bytes": 2200392,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "chromium-768-candidate-silence.webp",
+  "original": "chromium-768-candidate-silence.png",
+  "original_sha256": "4a35062f13f589e92be3ffce14a0c225a8614bebca36ae5c4084f842a05ed938",
+  "original_bytes": 3136377,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-baseline-daily.webp",
+  "original": "firefox-1440-baseline-daily.png",
+  "original_sha256": "559ccc53dc84f7c52c083fdd0c1e4359c8d1c46e5b361d27f4e6121fd99e0dcd",
+  "original_bytes": 1510534,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-baseline-home.webp",
+  "original": "firefox-1440-baseline-home.png",
+  "original_sha256": "f3233154f02e44edc2fa7e20434149d05a65817d6b6eedc15f015c4d56e4ce69",
+  "original_bytes": 1588423,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-after-adapter.webp",
+  "original": "firefox-1440-candidate-after-adapter.png",
+  "original_sha256": "df3f1b0a37c447679b91be24a4b9da445b543bf829523a2a92ef84042d3a25c1",
+  "original_bytes": 505492,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-dark.webp",
+  "original": "firefox-1440-candidate-dark.png",
+  "original_sha256": "dd92df0fd56bb1662dee62d8d76528e943bb3ea0ad6ad0100ea6d8dc41a90c2d",
+  "original_bytes": 327554,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-home.webp",
+  "original": "firefox-1440-candidate-home.png",
+  "original_sha256": "97992ed215a99b70ca6133aec06b241faf5af061b55915eeb30e92750f2c815c",
+  "original_bytes": 483081,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-large-type.webp",
+  "original": "firefox-1440-candidate-large-type.png",
+  "original_sha256": "97071fce0712ca485550498b98b5aa88738014d997dfa62bbae8c3f19a90e1f6",
+  "original_bytes": 535078,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-lectern.webp",
+  "original": "firefox-1440-candidate-lectern.png",
+  "original_sha256": "d1e9b346228eb0d5bcfac4c6026e7e008fb3a80207d4d89aaf54d6da9caf3d69",
+  "original_bytes": 435112,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-1440-candidate-silence.webp",
+  "original": "firefox-1440-candidate-silence.png",
+  "original_sha256": "2e9fcd7426898fe638a2ae24dc4fd98b367c5569e7670db0419743309019b9fb",
+  "original_bytes": 454799,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-baseline-daily.webp",
+  "original": "firefox-320-baseline-daily.png",
+  "original_sha256": "bf16e2425d470c6c1c5d1c0c3a9cd79a9252a6dfccc7d73ba921ab815d83a5e1",
+  "original_bytes": 941054,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-baseline-home.webp",
+  "original": "firefox-320-baseline-home.png",
+  "original_sha256": "bc19c181c00f13649decb0bdbfd62ff0d605e00c506686a3fc218147301c1ff2",
+  "original_bytes": 959285,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-after-adapter.webp",
+  "original": "firefox-320-candidate-after-adapter.png",
+  "original_sha256": "7dd62dd3f3d5b49371b4cfc3a174aa69fda7186575ece0295757bb4f95b4d057",
+  "original_bytes": 763208,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-dark.webp",
+  "original": "firefox-320-candidate-dark.png",
+  "original_sha256": "d41d8cb31a8750de8ce487ffd2ef97f75cf677dfca6e533823fa278e9ccba257",
+  "original_bytes": 341442,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-home.webp",
+  "original": "firefox-320-candidate-home.png",
+  "original_sha256": "13ab2a3d3e64c41524d8f563de83f5678b7fa4c3b7e0967249dd26a02b608a30",
+  "original_bytes": 763085,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-large-type.webp",
+  "original": "firefox-320-candidate-large-type.png",
+  "original_sha256": "cfe334934bc8e6794d4eb12b6468039ee445c5f837e94e2aff452f6d31e98202",
+  "original_bytes": 785494,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-lectern.webp",
+  "original": "firefox-320-candidate-lectern.png",
+  "original_sha256": "344fdd1d810a66fbc11051e4d941b7e4ba464f09d5ad82393ce9edf740cd4462",
+  "original_bytes": 814504,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-320-candidate-silence.webp",
+  "original": "firefox-320-candidate-silence.png",
+  "original_sha256": "419f44af39760855935cef977428cf46d7ea1da60ba671f90a50370fbec70b1e",
+  "original_bytes": 499422,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-baseline-daily.webp",
+  "original": "firefox-390-baseline-daily.png",
+  "original_sha256": "f96a14986f4e7e5a7971c24fbcdf0c6b2dcac46e7d650b40b44f3d1f0a3f0edc",
+  "original_bytes": 1460497,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-baseline-home.webp",
+  "original": "firefox-390-baseline-home.png",
+  "original_sha256": "084d61d6b652b2ecfc0b8999c5cc36883ff4c0b5489e18db06ff7efe9464340d",
+  "original_bytes": 1507856,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-after-adapter.webp",
+  "original": "firefox-390-candidate-after-adapter.png",
+  "original_sha256": "b6869d9a34ecc0fd419965bce22164dd61afaa9ed9003ca81070e5646994639b",
+  "original_bytes": 1217400,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-dark.webp",
+  "original": "firefox-390-candidate-dark.png",
+  "original_sha256": "4ee455e68dbab6c7fda36d11d29a4a6a48fc9bbaa7139e1681688a0dba2477aa",
+  "original_bytes": 569474,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-home.webp",
+  "original": "firefox-390-candidate-home.png",
+  "original_sha256": "34ff1407727f58a13e08366069400c33c6f9c78aebd8fb0330ae723377b3c794",
+  "original_bytes": 1164734,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-large-type.webp",
+  "original": "firefox-390-candidate-large-type.png",
+  "original_sha256": "0cce0c62014791cfd0846d919934e73f5da44b929e8c4cb878ac5a7e08211f81",
+  "original_bytes": 1224004,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-lectern.webp",
+  "original": "firefox-390-candidate-lectern.png",
+  "original_sha256": "f2749a78e0ec959898dbf1509419fd5e1b0835cc18797daa94406aa1c54ed760",
+  "original_bytes": 1123422,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-390-candidate-silence.webp",
+  "original": "firefox-390-candidate-silence.png",
+  "original_sha256": "562e2b2a744151ba2384be18455d601b938eebbb4299058f03185e162910e942",
+  "original_bytes": 871409,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-baseline-daily.webp",
+  "original": "firefox-768-baseline-daily.png",
+  "original_sha256": "3dfd5e0c7ae3b3b3fdd41b3731f53112b94248fee16d6b98ac9f88a120c47cdd",
+  "original_bytes": 3209276,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-baseline-home.webp",
+  "original": "firefox-768-baseline-home.png",
+  "original_sha256": "24fc8b392391aa5ccd9a40e861cac9e096a9ad3f6e88b96a4c0262875a67469b",
+  "original_bytes": 3240488,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-after-adapter.webp",
+  "original": "firefox-768-candidate-after-adapter.png",
+  "original_sha256": "271476695e33358da4ebcde6cf48a5fc566566228ce038ce7b11390dcbd3a9f5",
+  "original_bytes": 2015219,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-dark.webp",
+  "original": "firefox-768-candidate-dark.png",
+  "original_sha256": "dec773636564606a8101e6f42d55ee9c310c4717ad276d80888d3c92d21aef26",
+  "original_bytes": 994697,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-home.webp",
+  "original": "firefox-768-candidate-home.png",
+  "original_sha256": "5f6cf1cd713de04e3f4451f1b20f2becc0b91ce6b5b780b4b94a3b9d946d3e42",
+  "original_bytes": 1938761,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-large-type.webp",
+  "original": "firefox-768-candidate-large-type.png",
+  "original_sha256": "3801b945d829dc53076f3081edb86d88280b46474d9067ddd39557b3bb2391ea",
+  "original_bytes": 2182976,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-lectern.webp",
+  "original": "firefox-768-candidate-lectern.png",
+  "original_sha256": "d37a4fc51862a74beb1eecfc49421c93c2e9e35da08ce7c2929fa414530589d2",
+  "original_bytes": 1585572,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "firefox-768-candidate-silence.webp",
+  "original": "firefox-768-candidate-silence.png",
+  "original_sha256": "e5b02bae8b497dce1161bc249b826bd56a9d8a78f354b67caf7011eda98d48b1",
+  "original_bytes": 1660138,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-baseline-daily.webp",
+  "original": "webkit-1440-baseline-daily.png",
+  "original_sha256": "2d1657af93284d09f0b26bc3a24d1519a72cd2a6e410b09880a9b26d4f7bf06a",
+  "original_bytes": 1272252,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-baseline-home.webp",
+  "original": "webkit-1440-baseline-home.png",
+  "original_sha256": "159e6d498698b037a3284234a1bc2cae7845bdb12639ffbe1978fb7be096d381",
+  "original_bytes": 1288851,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-after-adapter.webp",
+  "original": "webkit-1440-candidate-after-adapter.png",
+  "original_sha256": "7d62f82e5999d40a0d4421413abc20182ebbe4db39a879bef1a3a8216f7107f5",
+  "original_bytes": 513700,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-dark.webp",
+  "original": "webkit-1440-candidate-dark.png",
+  "original_sha256": "7d62f82e5999d40a0d4421413abc20182ebbe4db39a879bef1a3a8216f7107f5",
+  "original_bytes": 513700,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-home.webp",
+  "original": "webkit-1440-candidate-home.png",
+  "original_sha256": "35514dd17b5932b9870cc98d204f5fcfcc07470266d8b0dbd0723945c76428fa",
+  "original_bytes": 476141,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-large-type.webp",
+  "original": "webkit-1440-candidate-large-type.png",
+  "original_sha256": "f158d5a72f348eb1f82ada28e44f4e7c91d2315d0f2e792441b263d683ab07d6",
+  "original_bytes": 583587,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-lectern.webp",
+  "original": "webkit-1440-candidate-lectern.png",
+  "original_sha256": "07af7756a340410a0a17e5e40d4242dc2d33fe13a1fe79ed66c940674048c20b",
+  "original_bytes": 365789,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-1440-candidate-silence.webp",
+  "original": "webkit-1440-candidate-silence.png",
+  "original_sha256": "0170672108cd7147ab988dfec89d2b3c9f34d6d399ae147a9ba4a392d4f86480",
+  "original_bytes": 460827,
+  "original_px": [
+   1440,
+   900
+  ],
+  "packed_px": [
+   600,
+   375
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-baseline-daily.webp",
+  "original": "webkit-320-baseline-daily.png",
+  "original_sha256": "ba2aded861146bef7e01d82e18ade91e2aecbd18fc56bf3bde679fb2495df53c",
+  "original_bytes": 669887,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-baseline-home.webp",
+  "original": "webkit-320-baseline-home.png",
+  "original_sha256": "71f7578d2fe967918dc4a3fad272c5cc82c1b386379092c1edf3ae252514c111",
+  "original_bytes": 715426,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-after-adapter.webp",
+  "original": "webkit-320-candidate-after-adapter.png",
+  "original_sha256": "5a352bc48cf0095e59059d769ec779400e17e0b240530b66e93f61efcbc8832c",
+  "original_bytes": 539870,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-dark.webp",
+  "original": "webkit-320-candidate-dark.png",
+  "original_sha256": "4109752978194c33a89738f9c245396ac51c6155265cf177b71e09ba751e78b6",
+  "original_bytes": 274644,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-home.webp",
+  "original": "webkit-320-candidate-home.png",
+  "original_sha256": "3934b1c367f48ec947e0dd9ff3b8547b65e692adb1ff9d5d453fa0c861e80683",
+  "original_bytes": 532500,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-large-type.webp",
+  "original": "webkit-320-candidate-large-type.png",
+  "original_sha256": "ddd12d810abf6029632c813ed1ae66926f49a1d198f4ad13a38ab770f59e78de",
+  "original_bytes": 542298,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-lectern.webp",
+  "original": "webkit-320-candidate-lectern.png",
+  "original_sha256": "ff4306aa0af26190d4b408d2d0637460ce4d19395509a47d2f4c276addd83b9e",
+  "original_bytes": 517909,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-320-candidate-silence.webp",
+  "original": "webkit-320-candidate-silence.png",
+  "original_sha256": "0912c2106c2a64a91bb7cf640037aa6f4fb4e243c5b036af27cb2af99a3cfc6d",
+  "original_bytes": 388999,
+  "original_px": [
+   640,
+   1280
+  ],
+  "packed_px": [
+   600,
+   1200
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-baseline-daily.webp",
+  "original": "webkit-390-baseline-daily.png",
+  "original_sha256": "63720116563a080edb1617f721da0280c11d1541b0b7e871697f4734bf62ec86",
+  "original_bytes": 1062817,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-baseline-home.webp",
+  "original": "webkit-390-baseline-home.png",
+  "original_sha256": "98dc016cf49dc799d34278b74a6b7f7ac79e75d2a984b5396b6c40456b0b0752",
+  "original_bytes": 1134353,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-after-adapter.webp",
+  "original": "webkit-390-candidate-after-adapter.png",
+  "original_sha256": "9d6fce89eb3690b1a58c4cb3cacc6dc433c18872045262ce32cbce3333d2cd42",
+  "original_bytes": 853019,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-dark.webp",
+  "original": "webkit-390-candidate-dark.png",
+  "original_sha256": "a8d938418fde66b03303cb1112846d93b3bcb141342f16873a7e5a981646502c",
+  "original_bytes": 437809,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-home.webp",
+  "original": "webkit-390-candidate-home.png",
+  "original_sha256": "8a2f0f696fc3ca055a0487e15e81d1a72c8207af838b5e535361ef5f73f08766",
+  "original_bytes": 789266,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-large-type.webp",
+  "original": "webkit-390-candidate-large-type.png",
+  "original_sha256": "8342a66b5ef39795108400fa42f0053f23949d9cdc85f6a68b738dc0bfbb1e74",
+  "original_bytes": 837056,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-lectern.webp",
+  "original": "webkit-390-candidate-lectern.png",
+  "original_sha256": "ad93b52500ace0ef9fe0ab870fe038cc734952bbb1911172f1fa2d1587a97c5e",
+  "original_bytes": 699105,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-390-candidate-silence.webp",
+  "original": "webkit-390-candidate-silence.png",
+  "original_sha256": "1784a5257ecae8d3ffd14a1d8fd97cb4e4b20f12300503a68850efa7779f1aff",
+  "original_bytes": 663769,
+  "original_px": [
+   780,
+   1688
+  ],
+  "packed_px": [
+   600,
+   1298
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-baseline-home.webp",
+  "original": "webkit-768-baseline-home.png",
+  "original_sha256": "a29bf15d1d774dea7a0171b98eb7844343622faabdd80642705457eac7252eaa",
+  "original_bytes": 2260964,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-after-adapter.webp",
+  "original": "webkit-768-candidate-after-adapter.png",
+  "original_sha256": "eaf3577e268ff4abc341608b5a6209b09aa0b7a8d4f89b570f3c10a30d601c37",
+  "original_bytes": 1349679,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-dark.webp",
+  "original": "webkit-768-candidate-dark.png",
+  "original_sha256": "6aafaf445704dc4d9392eb2d8590ee49a055ea3300c10d8d085b69ec068603b9",
+  "original_bytes": 254860,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-home.webp",
+  "original": "webkit-768-candidate-home.png",
+  "original_sha256": "56e57679195ea60791eff4748d6c3fc946109f1e401bb8bdba6fc7c0ae26b6a3",
+  "original_bytes": 1264141,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-large-type.webp",
+  "original": "webkit-768-candidate-large-type.png",
+  "original_sha256": "7b0e3f46dc36f1c1037f22204e86748d6cecc6ce9cd3bc5eaecb45d70a564c92",
+  "original_bytes": 1445673,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-lectern.webp",
+  "original": "webkit-768-candidate-lectern.png",
+  "original_sha256": "a73e38ad18c5644113d4f59b5b3527c46f4a82d6bc20ae733a80822722264d1e",
+  "original_bytes": 957440,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ },
+ {
+  "file": "webkit-768-candidate-silence.webp",
+  "original": "webkit-768-candidate-silence.png",
+  "original_sha256": "5fedf46660e0f621299b57e95a46f690edcd4bc942ff58c05716693e70f2d04d",
+  "original_bytes": 1216794,
+  "original_px": [
+   1536,
+   2048
+  ],
+  "packed_px": [
+   600,
+   800
+  ],
+  "cropped": false
+ }
+]
