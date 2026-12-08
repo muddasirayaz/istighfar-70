@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-layer="recite" data-light="day" data-folio="paper">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>The Illuminated Rhythm — experimental Daily Wird</title>
+<style>@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/amiri_v30_J7aRnpd8CGxBHpUrtLMA7w.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/amiri_v30_J7aRnpd8CGxBHpUgtLMA7w.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/amiri_v30_J7aRnpd8CGxBHpUutLM.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{color-scheme:light;--paper:#f5f0e5;--ink:#242e2c;--muted:#505e58;--rule:#b7bcaa;--accent:#77511e;--field:#e8e7d9;--action:#243f39;--on:#fffdf6;--ar:1;--serif:'Cormorant Garamond',Georgia,serif;--arabic:'Amiri','Geeza Pro','Traditional Arabic',serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#171e20;--ink:#f0eee3;--muted:#b9c5bc;--rule:#59675d;--accent:#e4bd82;--field:#222d2c;--action:#d4e1cf;--on:#192c25}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button[aria-disabled=true]{opacity:.75;cursor:default}button:disabled{opacity:.6;cursor:default}[hidden]{display:none!important}
+.app{max-width:1500px;margin:auto;padding:clamp(16px,4vw,52px)}.toolbar,.rail,.dock,.reader-label{display:none}.source-notice{max-width:65ch;color:var(--muted);font-size:.9rem}.section-head{max-width:55rem;margin:0 auto 2rem}.section-eyebrow,.reader-label,.eyebrow{font-size:.69rem;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);font-weight:650}.section-title-ar{font:400 2rem/1.8 var(--arabic);margin:.15em 0}.section-title-en{font:400 2.2rem/1.05 var(--serif);margin:0}.section-meta{font-size:.83rem;color:var(--muted);margin:.6em 0}.wird-entry,.muraqabah{max-width:60rem;margin:0 auto 2rem;padding:1.5rem 0;border-top:1px solid var(--rule)}.ar{font:400 calc(clamp(2rem,5vw,4.5rem)*var(--ar))/1.95 var(--arabic);text-align:center;overflow-wrap:break-word;margin:.1em 0;direction:rtl;font-feature-settings:"kern","liga","calt","mark","mkmk"}.translit,.transl{max-width:52ch;margin:.9em auto;text-align:center}.translit{font-size:1rem;color:var(--muted)}.transl{font:400 clamp(1.2rem,2vw,1.6rem)/1.45 var(--serif)}.muraqabah-label{font:400 2.5rem/1.1 var(--serif)}.muraqabah-desc{max-width:38ch;margin:auto;font:400 1.5rem/1.5 var(--serif)}.muraqabah-time{font:400 3rem var(--serif);font-variant-numeric:tabular-nums}.tashbih,.muraqabah-btn{display:none}
+.js .app{height:100vh;height:100dvh;max-width:none;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.js .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid var(--rule);padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));flex-wrap:wrap}.wordmark{display:flex;align-items:baseline;gap:.55rem}.wordmark strong{font:400 1.4rem/1 var(--serif)}.toolbar-actions{display:flex;gap:.25rem;flex-wrap:wrap}.quiet{border:1px solid transparent;background:none;padding:6px 10px;border-radius:2px;font-size:.82rem}.quiet[aria-pressed=true]{border-color:var(--rule);background:var(--field)}.js .source-notice{display:none}.workspace{min-height:0;min-width:0;display:grid;grid-template-columns:minmax(180px,20vw) minmax(0,1fr)}.js .rail{display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--rule);padding:clamp(12px,3vw,42px);overflow:auto;gap:1rem}.rail-title{font:400 1.6rem var(--serif);margin:0}.rail nav{display:grid;gap:.3rem}.step{display:grid;grid-template-columns:1.6rem 1fr;gap:.65rem;align-items:center;background:transparent;border:0;text-align:left;padding:.55rem .35rem;position:relative}.step::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:100%;height:1px;background:var(--rule);opacity:.5}.step[aria-current=step]{color:var(--accent);font-weight:650}.step-index{font:400 1.6rem var(--serif);color:var(--accent)}.step-state{display:block;font-size:.75rem;color:var(--muted);font-weight:400}.rail-note{font:400 1.1rem/1.4 var(--serif);color:var(--muted);margin:0}
+.reader{overflow:auto;min-height:0;min-width:0;overscroll-behavior:contain;padding:clamp(18px,4.2vw,72px) clamp(18px,6vw,100px);scroll-padding:1rem}.js .reader-label{display:block;margin:0 auto 1.2rem;max-width:60rem}.js .section-head{margin:0 auto clamp(1.1rem,4vh,3rem)}.js .section-title-ar{font-size:1.25rem}.js .section-title-en{font-size:clamp(1.6rem,3vw,2.65rem)}.js .wird-entry,.js .muraqabah{min-height: min(42vh,400px);display:grid;align-content:center;border:0;padding:0;margin:0 auto 1rem}.js .muraqabah{text-align:center}.js .wird-entry[hidden],.js .muraqabah[hidden]{display:none}.js:not(.all) .section-head{border-bottom:1px solid var(--rule);padding-bottom:1rem}.js[data-layer=recite]:not(.all) .translit,.js[data-layer=recite]:not(.all) .transl{display:none}.js[data-layer=meaning]:not(.all) .translit{display:none}.js .muraqabah-time{display:none}.js.all .wird-entry,.js.all .muraqabah{min-height:0;border-top:1px solid var(--rule);padding:2rem 0}
+.js .dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px 30px;padding:12px max(20px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:var(--field);border-top:1px solid var(--rule)}.measurement{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;min-width:0}.numeral{font:400 clamp(2.5rem,5vw,4.8rem)/.88 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}.measure-caption{color:var(--muted);font-size:.76rem}.track{display:block;width:100%;height:5px;appearance:none;border:0;background:var(--rule);border-radius:0}.track::-webkit-progress-bar{background:var(--rule)}.track::-webkit-progress-value{background:var(--accent)}.track::-moz-progress-bar{background:var(--accent)}.actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:stretch}.primary{background:var(--action);color:var(--on);border:1px solid var(--action);border-radius:3px;font-size:1rem;min-height:58px;padding:10px 12px}.secondary{border:1px solid var(--rule);background:transparent;padding:8px 12px;font-size:.8rem;border-radius:3px}.reset-row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}.reset-row .quiet{min-height:44px}.status{font-size:.75rem;color:var(--muted)}.js.all .dock{display:none}.js.all .app{grid-template-rows:auto minmax(0,1fr)}.silence .reader{background:var(--field)}.silence .section-head,.silence .reader-label{opacity:.65}
+@media(max-width:700px){.js .app{grid-template-rows:auto minmax(0,1fr) auto}.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.js .rail{border-right:0;border-bottom:1px solid var(--rule);padding:0 10px;overflow:visible}.rail-title,.rail-note{display:none}.rail nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.step{grid-template-columns:1fr;text-align:center;gap:0;font-size:.72rem;padding:6px 2px;min-width:0;overflow-wrap:anywhere}.step-index{font-size:1rem;line-height:1}.step-state{font-size:.68rem}.reader{padding:16px 20px}.js .reader-label{margin-bottom:.7rem}.js .section-head{margin-bottom:1rem;padding-bottom:.7rem}.js .wird-entry,.js .muraqabah{min-height:0;padding:clamp(10px,3vh,28px) 0}.ar{font-size:calc(clamp(1.8rem,7vw,3rem)*var(--ar));line-height:1.85}.js .dock{grid-template-columns:1fr;gap:8px;padding:10px 14px max(8px,env(safe-area-inset-bottom))}.measurement{gap:12px}.numeral{font-size:2.6rem}.reset-row{gap:4px}.status{font-size:.7rem}.toolbar .wordmark .eyebrow{display:none}.wordmark strong{font-size:1.2rem}.toolbar-actions .quiet{padding:5px 7px;font-size:.73rem}}
+/* Iteration 2: keep text and controls visible; avoid a dock overlay. */
+html:not(.js) .workspace{display:block}.measure-caption{margin:0 0 6px}.step[aria-current=step]::after{height:3px;background:var(--accent);opacity:1}.wordmark strong{letter-spacing:-.025em}.reader:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.js.all .muraqabah-time{display:block}.js.all #layer{display:none}.js:not(.all) .section-head{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.js:not(.all) .section-head .section-eyebrow{display:none}.js:not(.all) .section-title-ar{grid-column:2;grid-row:1;margin:0}.js:not(.all) .section-title-en{grid-column:1;grid-row:1}.js:not(.all) .section-meta{grid-column:1/-1;margin:.25em 0 0}
+@media(max-width:700px){.js .rail>div{display:none}.js .toolbar{padding:5px 10px;gap:0}.wordmark{flex:1 1 auto}.toolbar-actions{gap:0}.toolbar-actions .quiet{min-width:44px;padding:4px 6px}.js .reader-label{margin:0 0 .6rem}.js:not(.all) .section-head{margin:0 0 .6rem;padding-bottom:.5rem}.js:not(.all) .section-title-en{font-size:1.18rem}.js:not(.all) .section-title-ar{font-size:1.03rem}.js:not(.all) .section-meta{font-size:.72rem}.js .wird-entry,.js .muraqabah{padding:10px 0;margin-bottom:0}.js .dock{gap:6px;padding:8px 12px max(8px,env(safe-area-inset-bottom))}.primary{min-height:54px}.reset-row .quiet{padding:4px 6px}.reader{padding:12px 18px}.step{min-height:48px}.step-state{font-size:.66rem}}
+@media(max-height:430px) and (min-width:701px){.js .toolbar{padding-block:2px}.js .rail{padding:8px 12px;justify-content:center}.rail>div,.rail-note{display:none}.rail nav{gap:0}.step{padding:2px}.reader{padding:12px 22px}.js .reader-label{margin:0 0 .35rem}.js .section-head{margin:0 0 .4rem;padding-bottom:.4rem}.js .wird-entry,.js .muraqabah{min-height:0;margin:0}.ar{font-size:calc(2.2rem*var(--ar));line-height:1.7}.js .dock{padding:5px 12px;gap:3px 12px}.numeral{font-size:2.6rem}.primary{min-height:44px}.reset-row .quiet{min-height:44px}}
+@media(max-height:300px){.js .app{height:auto;overflow:visible;min-height:100vh;display:block}.workspace{display:block}.reader{overflow:visible}.js .dock{position:static}.js .rail{border-right:0}.rail nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Synthesis: C01B palette tokens, with independent accessible control roles. */
+:root[data-folio=paper][data-light=dawn]{--paper:#DEE0E2;--field:#D6D5D1;--ink:#201914;--muted:#443B32;--metal:#896D32;--accent:#201914;--rule:#443B32;--action:#201914;--on:#DEE0E2}
+:root[data-folio=paper][data-light=day]{--paper:#F0E6D1;--field:#E7DAC1;--ink:#231A12;--muted:#4A3D2D;--metal:#95702D;--accent:#231A12;--rule:#4A3D2D;--action:#231A12;--on:#F0E6D1}
+:root[data-folio=paper][data-light=dusk]{--paper:#FCE0BF;--field:#F3D5B0;--ink:#26190F;--muted:#4F3B29;--metal:#9D6D29;--accent:#26190F;--rule:#4F3B29;--action:#26190F;--on:#FCE0BF}
+:root[data-folio=paper][data-light=night]{--paper:#DEC3AA;--field:#D5B99D;--ink:#20140C;--muted:#443223;--metal:#895E23;--accent:#20140C;--rule:#443223;--action:#20140C;--on:#DEC3AA}
+:root[data-folio=indigo][data-light=dawn]{--paper:#10172D;--field:#0B1123;--ink:#D2C188;--muted:#BCBAAB;--metal:#BBA059;--accent:#D2C188;--rule:#BCBAAB;--action:#D2C188;--on:#10172D}
+:root[data-folio=indigo][data-light=day]{--paper:#121829;--field:#0D1220;--ink:#E3C67D;--muted:#CBBF9D;--metal:#CAA451;--accent:#E3C67D;--rule:#CBBF9D;--action:#E3C67D;--on:#121829}
+:root[data-folio=indigo][data-light=dusk]{--paper:#141724;--field:#0E111C;--ink:#EFC171;--muted:#D6BA8F;--metal:#D4A049;--accent:#EFC171;--rule:#D6BA8F;--action:#EFC171;--on:#141724}
+:root[data-folio=indigo][data-light=night]{--paper:#10131F;--field:#0B0D18;--ink:#D2A865;--muted:#BBA280;--metal:#BA8B41;--accent:#D2A865;--rule:#BBA280;--action:#D2A865;--on:#10131F}
+[data-folio=paper]{color-scheme:light}[data-folio=indigo]{color-scheme:dark}
+.js .reader{background:var(--field);padding:clamp(12px,2.6vw,42px);}.js #daily-wird{background:var(--paper);border:1px solid var(--metal);padding:clamp(16px,3vw,52px);max-width:1050px;margin:auto;position:relative;}.js #daily-wird::before{content:"";position:absolute;inset:5px;border:1px solid var(--metal);opacity:.4;pointer-events:none}.js .section-head{max-width:none}.js .reader-label{max-width:1050px;margin:0 auto .65rem}.js .rail{background:var(--paper)}.js .dock{background:var(--paper)}.ar{font-synthesis:none}.js:not(.plain) #daily-wird{box-shadow:0 8px 24px #00000014;background-image:linear-gradient(120deg,transparent 40%,#ffffff0b 100%)}.js:not(.all) .section-head{border-color:var(--metal)}.js .wordmark strong{font-size:1.25rem}.js .toolbar-actions{gap:0}.step[aria-current=step]::after{background:var(--metal)}.numeral{font-size:clamp(2.4rem,4vw,3.8rem)}.js .dock .primary{letter-spacing:.02em}.js .dock .track{height:4px}.js .reader-label{font-size:.65rem}.silence .reader{background:var(--field)}.silence #daily-wird{box-shadow:none}.silence .section-head,.silence .reader-label{opacity:1}dialog{background:var(--paper);color:var(--ink);border:1px solid var(--metal);padding:20px;max-width:min(90vw,420px);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0008}dialog h2{font:400 1.8rem var(--serif);margin:0 0 .6rem}dialog label{display:block;margin:.7rem 0}dialog select{display:block;width:100%;min-height:44px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:6px}dialog .secondary{width:100%;margin-top:10px}
+@media(max-width:700px){.js .reader{padding:8px 10px}.js #daily-wird{padding:12px 14px}.js .reader-label{margin-bottom:4px}.js .wordmark strong{font-size:1rem}.js .toolbar .wordmark{flex:0 0 auto}.js .toolbar-actions .quiet{font-size:.7rem;padding:4px 5px;min-width:36px}.js .toolbar{justify-content:space-between}.js .dock .numeral{font-size:2.4rem}.js .dock{padding-top:6px;gap:4px}.js .dock .reset-row .quiet{min-height:44px}.js .section-head .section-title-en{font-size:1.08rem}.js .section-head .section-title-ar{font-size:1rem}.js .rail nav .step{min-height:44px}.js .ar{line-height:1.85}}
+@media(max-height:430px) and (min-width:701px){.js .reader{padding:6px 12px}.js #daily-wird{padding:10px 16px}.js .reader-label{margin-bottom:4px}.js .dock{padding-block:4px}.js .dock .numeral{font-size:2.4rem}}
+@media(forced-colors:active),(prefers-contrast:more),(prefers-reduced-transparency:reduce){.js #daily-wird{box-shadow:none!important;background-image:none!important}.js #daily-wird::before{display:none}}
+</style></head>
+<body><div class="app">
+<header class="toolbar"><div class="wordmark"><span class="eyebrow">Weekly Awraad</span><strong>Awraad</strong></div><div class="toolbar-actions"><button class="quiet" id="layer" aria-label="Cycle reading language layers">Arabic</button><button class="quiet" id="smaller" aria-label="Decrease Arabic text size">A−</button><button class="quiet" id="larger" aria-label="Increase Arabic text size">A+</button><button class="quiet" id="view" aria-pressed="false">Read all</button><button type="button" class="quiet" id="appearance-open">Light</button></div></header>
+<div class="workspace"><aside class="rail"><div><p class="eyebrow">The Daily Wird</p><p class="rail-title">The illuminated<br>rhythm.</p></div><nav aria-label="Daily Wird passages"><button class="step" type="button"><span class="step-index">01</span><span>Istighfār<span class="step-state">0/100</span></span></button><button class="step" type="button"><span class="step-index">02</span><span>Tahlīl<span class="step-state">0/100</span></span></button><button class="step" type="button"><span class="step-index">03</span><span>Ṣalawāt<span class="step-state">0/100</span></span></button><button class="step" type="button"><span class="step-index">04</span><span>Murāqabah<span class="step-state">3:00</span></span></button></nav><p class="rail-note">A passage at a time. Continue at your own pace.</p></aside>
+<main class="reader" tabindex="0" aria-label="Devotional reading"><p class="source-notice">Experimental Daily Wird specimen. JavaScript enables counting and silence controls; the complete source remains readable without it.</p><p class="reader-label"></p>
+<!-- IMMUTABLE DAILY SPECIMEN BEGIN -->
+<section id="daily-wird" aria-labelledby="daily-wird-title" class="section reveal">
+  <div class="section-head">
+    <span class="section-eyebrow">Daily Practice</span>
+    <h2 id="daily-wird-title" class="section-title-ar" lang="ar" dir="rtl">الْوِرْدُ الْيَوْمِيُّ</h2>
+    <p class="section-title-en">The Daily Wird</p>
+    <p class="section-meta">After Fajr &amp; after Maghrib / ʿIshāʾ</p>
+  </div>
+
+  <div class="wird-entry" data-id="istighfar">
+    <div class="wird-text">
+      <p class="ar" lang="ar" dir="rtl">أَسْتَغْفِرُ ٱللَّهَ ٱلْعَظِيمَ</p>
+      <p class="translit">Astaghfiru <span class="zw-nw">Allāha al-ʿAẓīm</span></p>
+      <p class="transl">I seek forgiveness of Allah, <span class="zw-nw">the Magnificent</span></p>
+    </div>
+    <button type="button" class="tashbih tashbih-wird" data-target="100" data-key="istighfar" aria-label="Istighfar counter, tap to advance"></button>
+  </div>
+
+  <div class="wird-entry" data-id="tahlil">
+    <div class="wird-text">
+      <p class="ar" lang="ar" dir="rtl">لَا إِلَٰهَ إِلَّا ٱللَّهُ</p>
+      <p class="translit">Lā ilāha <span class="zw-nw">illā Allāh</span></p>
+      <p class="transl">There is no god <span class="zw-nw">but Allah</span></p>
+    </div>
+    <button type="button" class="tashbih tashbih-wird" data-target="100" data-key="tahlil" aria-label="Tahlil counter, tap to advance"></button>
+  </div>
+
+  <div class="wird-entry" data-id="salawat">
+    <div class="wird-text">
+      <p class="ar" lang="ar" dir="rtl">اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ ٱلنُّورِ وَآلِهِ وَصَحْبِهِ وَسَلِّمْ</p>
+      <p class="translit">Allāhumma ṣalli ʿalā Sayyidinā Muḥammadin al-Nūr wa ālihi wa ṣaḥbihi <span class="zw-nw">wa sallim</span></p>
+      <p class="transl">O Allah, send blessings upon our Master Muḥammad, the Light, and upon his family and companions, and grant <span class="zw-nw">them peace</span></p>
+    </div>
+    <button type="button" class="tashbih tashbih-wird" data-target="100" data-key="salawat" aria-label="Salawat counter, tap to advance"></button>
+  </div>
+
+  <div class="muraqabah">
+    <p class="muraqabah-label">Murāqabah</p>
+    <p class="muraqabah-desc">Three minutes of silence after completing the Wird, with presence of heart</p>
+    <button type="button" class="muraqabah-btn" id="muraq-btn">Begin Silence</button>
+    <p class="muraqabah-time" id="muraq-time">3:00</p>
+  </div>
+</section>
+<!-- IMMUTABLE DAILY SPECIMEN END -->
+</main></div>
+<footer class="dock" aria-label="Practice controls"><div class="measurement"><span class="numeral" id="number" aria-hidden="true">00</span><div><p class="measure-caption" id="measure-caption">100 remaining</p><progress class="track" id="meter" value="0" max="100" aria-label="Recitation progress"></progress></div></div><div class="actions"><button type="button" id="activate" class="primary">Count remembrance</button><button type="button" id="undo" class="secondary">Undo</button><button type="button" id="next" class="secondary">Next</button></div><div class="reset-row"><span class="status" id="status"></span><button class="quiet" id="reset" type="button">Reset this step</button></div></footer>
+<div id="announcement" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div></div>
+<dialog id="appearance" aria-labelledby="appearance-title"><h2 id="appearance-title">Light &amp; material</h2><p>Choose an illumination, not a prayer-time calculation.</p><label>Light<select id="light"><option value="auto">By local hour</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night lamp</option></select></label><label>Folio<select id="folio"><option value="auto">Follow device</option><option value="paper">Paper</option><option value="indigo">Indigo</option></select></label><label><input type="checkbox" id="plain"> Plain type (no optical decoration)</label><button type="button" class="secondary" id="appearance-close">Done</button></dialog>
+<script>
+const IDS=['istighfar','tahlil','salawat','silence'],LABELS=['Istighfār','Tahlīl','Ṣalawāt','Murāqabah'],DURATION=180000;
+function fresh(){return {counts:[0,0,0],step:0,layer:'recite',scale:1,remaining:DURATION,end:null}}
+function hydrate(raw){const s=fresh();if(!raw||typeof raw!=='object')return s;if(Array.isArray(raw.counts))s.counts=s.counts.map((n,i)=>Number.isInteger(raw.counts[i])?Math.max(0,Math.min(100,raw.counts[i])):0);if(Number.isInteger(raw.step)&&raw.step>=0&&raw.step<4)s.step=raw.step;if(['recite','meaning','study'].includes(raw.layer))s.layer=raw.layer;if(Number.isFinite(raw.scale))s.scale=Math.max(.8,Math.min(1.6,raw.scale));if(Number.isFinite(raw.remaining))s.remaining=Math.max(0,Math.min(DURATION,raw.remaining));if(Number.isFinite(raw.end)&&raw.end>0&&s.remaining>0)s.end=raw.end;return s}
+function settle(s,now){const n={...s,counts:[...s.counts]};if(n.end!==null){n.remaining=Math.max(0,Math.min(DURATION,n.end-now));if(n.remaining===0)n.end=null}return n}
+function reduce(s,a,now){const n=settle(s,now),i=n.step;switch(a.type){case 'select':if(Number.isInteger(a.step)&&a.step>=0&&a.step<4)n.step=a.step;break;case 'next':n.step=Math.min(3,i+1);break;case 'activate':if(i<3)n.counts[i]=Math.min(100,n.counts[i]+1);else if(n.end!==null)n.end=null;else {if(n.remaining===0)n.remaining=DURATION;n.end=now+n.remaining}break;case 'undo':if(i<3)n.counts[i]=Math.max(0,n.counts[i]-1);break;case 'reset':if(i<3)n.counts[i]=0;else{n.remaining=DURATION;n.end=null}break;case 'layer':n.layer=['recite','meaning','study'][( ['recite','meaning','study'].indexOf(n.layer)+1)%3];break;case 'scale':n.scale=Math.max(.8,Math.min(1.6,Math.round((n.scale+a.delta)*10)/10));break}return n}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,KEY='awraad-synthesis-v1';
+let state=fresh(),storageOK=true,all=false,confirmUntil=0,lastStep=-1;
+try{state=hydrate(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){storageOK=false}
+const entries=[...$$('.wird-entry'),$('.muraqabah')],steps=$$('.step'),reader=$('.reader');
+const fmt=ms=>{const t=Math.ceil(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}}
+function draw(){const i=state.step,done=i<3?state.counts[i]===100:state.remaining===0;
+root.dataset.layer=state.layer;root.style.setProperty('--ar',state.scale);root.classList.toggle('all',all);root.classList.toggle('silence',i===3&&state.end!==null&&!all);
+entries.forEach((e,k)=>e.hidden=!all&&k!==i);steps.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.querySelector('.step-state').textContent=k<3?state.counts[k]+'/100':fmt(state.remaining)});
+$('#layer').textContent=({recite:'Arabic',meaning:'Meaning',study:'All text'})[state.layer];$('#layer').setAttribute('aria-label',$('#layer').textContent+', change reading layer');$('#view').setAttribute('aria-pressed',String(all));$('#view').textContent=all?'Return to practice':'Read all';
+$('.reader-label').textContent=all?'Complete Daily Wird':String(i+1).padStart(2,'0')+' / 04  ·  '+LABELS[i];
+const value=i<3?state.counts[i]:180-Math.ceil(state.remaining/1000);
+$('#number').textContent=i<3?String(value).padStart(2,'0'):fmt(state.remaining);
+$('#meter').max=i<3?100:180;$('#meter').value=value;$('#meter').setAttribute('aria-label',LABELS[i]+' progress');$('#measure-caption').textContent=i<3?(100-value)+' remaining · '+LABELS[i]:(state.end!==null?'Silence in progress':done?'Silence complete':'Three minutes of silence');
+$('#activate').textContent=i<3?(done?'Complete':'Count remembrance'):state.end!==null?'Pause silence':done?'Begin again':state.remaining<DURATION?'Resume silence':'Begin silence';
+$('#activate').setAttribute('aria-label',i<3?(done?LABELS[i]+' complete, 100 of 100':'Count '+LABELS[i]+', '+value+' of 100'):$('#activate').textContent);$('#activate').setAttribute('aria-disabled',String(i<3&&done));$('#undo').hidden=i===3;$('#undo').disabled=i<3&&value===0;
+$('#next').hidden=i===3;$('#next').textContent='Next';$('#reset').textContent=confirmUntil>Date.now()?'Confirm reset':'Reset this step';
+$('#status').textContent=storageOK?'Progress saved on this device':'Storage unavailable · progress only for this visit';
+if(lastStep!==i){reader.scrollTop=0;lastStep=i}}
+function send(a){confirmUntil=0;state=reduce(state,a,Date.now());save();draw()}
+function bind(sel,fn){$(sel).addEventListener('click',fn)}
+root.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target.closest('button'))e.preventDefault()});
+steps.forEach((b,k)=>b.addEventListener('click',()=>{all=false;send({type:'select',step:k})}));
+bind('#activate',()=>send({type:'activate'}));bind('#undo',()=>send({type:'undo'}));bind('#next',()=>{send({type:'next'});$('#activate').focus({preventScroll:true})});
+bind('#reset',()=>{if(confirmUntil>Date.now())send({type:'reset'});else{confirmUntil=Date.now()+4000;draw()}});
+bind('#layer',()=>send({type:'layer'}));bind('#smaller',()=>send({type:'scale',delta:-.1}));bind('#larger',()=>send({type:'scale',delta:.1}));bind('#view',()=>{all=!all;confirmUntil=0;reader.scrollTop=0;draw()});
+function tick(){if(state.end!==null){const was=state.end;state=settle(state,Date.now());if(was!==null&&state.end===null){save();$('#announcement').textContent='Silence complete'}draw()}else if(confirmUntil&&confirmUntil<=Date.now()){confirmUntil=0;draw()}}
+document.addEventListener('visibilitychange',tick);window.addEventListener('pagehide',()=>{state=settle(state,Date.now());save()});
+state=settle(state,Date.now());save();root.classList.add('js');draw();setInterval(tick,250);
+const APPEARANCE_KEY='awraad-synthesis-appearance-v1';let appearance={light:'auto',folio:'auto',plain:false};try{let a=JSON.parse(localStorage.getItem(APPEARANCE_KEY)||'null');if(a){if(['auto','dawn','day','dusk','night'].includes(a.light))appearance.light=a.light;if(['auto','paper','indigo'].includes(a.folio))appearance.folio=a.folio;appearance.plain=a.plain===true}}catch(e){}
+const scheme=matchMedia('(prefers-color-scheme:dark)');function applyAppearance(){const h=new Date().getHours();root.dataset.light=appearance.light==='auto'?(h>=4&&h<7?'dawn':h>=7&&h<17?'day':h>=17&&h<20?'dusk':'night'):appearance.light;root.dataset.folio=appearance.folio==='auto'?(scheme.matches?'indigo':'paper'):appearance.folio;root.classList.toggle('plain',appearance.plain);$('#light').value=appearance.light;$('#folio').value=appearance.folio;$('#plain').checked=appearance.plain}
+function updateAppearance(){appearance={light:$('#light').value,folio:$('#folio').value,plain:$('#plain').checked};try{localStorage.setItem(APPEARANCE_KEY,JSON.stringify(appearance))}catch(e){}applyAppearance()}
+bind('#appearance-open',()=>$('#appearance').showModal());bind('#appearance-close',()=>$('#appearance').close());$('#appearance').addEventListener('close',()=>$('#appearance-open').focus());['#light','#folio','#plain'].forEach(s=>$(s).addEventListener('change',updateAppearance));if(scheme.addEventListener)scheme.addEventListener('change',applyAppearance);document.addEventListener('visibilitychange',applyAppearance);applyAppearance();setInterval(applyAppearance,60000);
+
+
+</script></body></html>

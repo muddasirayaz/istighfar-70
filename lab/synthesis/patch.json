@@ -1,0 +1,46 @@
+[
+  [
+    "<html lang=\"en\" data-layer=\"recite\">",
+    "<html lang=\"en\" data-layer=\"recite\" data-light=\"day\" data-folio=\"paper\">"
+  ],
+  [
+    "Architecture of Remembrance — Daily Wird experiment",
+    "The Illuminated Rhythm — experimental Daily Wird"
+  ],
+  [
+    "</style>",
+    "\n/* Synthesis: C01B palette tokens, with independent accessible control roles. */\n:root[data-folio=paper][data-light=dawn]{--paper:#DEE0E2;--field:#D6D5D1;--ink:#201914;--muted:#443B32;--metal:#896D32;--accent:#201914;--rule:#443B32;--action:#201914;--on:#DEE0E2}\n:root[data-folio=paper][data-light=day]{--paper:#F0E6D1;--field:#E7DAC1;--ink:#231A12;--muted:#4A3D2D;--metal:#95702D;--accent:#231A12;--rule:#4A3D2D;--action:#231A12;--on:#F0E6D1}\n:root[data-folio=paper][data-light=dusk]{--paper:#FCE0BF;--field:#F3D5B0;--ink:#26190F;--muted:#4F3B29;--metal:#9D6D29;--accent:#26190F;--rule:#4F3B29;--action:#26190F;--on:#FCE0BF}\n:root[data-folio=paper][data-light=night]{--paper:#DEC3AA;--field:#D5B99D;--ink:#20140C;--muted:#443223;--metal:#895E23;--accent:#20140C;--rule:#443223;--action:#20140C;--on:#DEC3AA}\n:root[data-folio=indigo][data-light=dawn]{--paper:#10172D;--field:#0B1123;--ink:#D2C188;--muted:#BCBAAB;--metal:#BBA059;--accent:#D2C188;--rule:#BCBAAB;--action:#D2C188;--on:#10172D}\n:root[data-folio=indigo][data-light=day]{--paper:#121829;--field:#0D1220;--ink:#E3C67D;--muted:#CBBF9D;--metal:#CAA451;--accent:#E3C67D;--rule:#CBBF9D;--action:#E3C67D;--on:#121829}\n:root[data-folio=indigo][data-light=dusk]{--paper:#141724;--field:#0E111C;--ink:#EFC171;--muted:#D6BA8F;--metal:#D4A049;--accent:#EFC171;--rule:#D6BA8F;--action:#EFC171;--on:#141724}\n:root[data-folio=indigo][data-light=night]{--paper:#10131F;--field:#0B0D18;--ink:#D2A865;--muted:#BBA280;--metal:#BA8B41;--accent:#D2A865;--rule:#BBA280;--action:#D2A865;--on:#10131F}\n[data-folio=paper]{color-scheme:light}[data-folio=indigo]{color-scheme:dark}\n.js .reader{background:var(--field);padding:clamp(12px,2.6vw,42px);}.js #daily-wird{background:var(--paper);border:1px solid var(--metal);padding:clamp(16px,3vw,52px);max-width:1050px;margin:auto;position:relative;}.js #daily-wird::before{content:\"\";position:absolute;inset:5px;border:1px solid var(--metal);opacity:.4;pointer-events:none}.js .section-head{max-width:none}.js .reader-label{max-width:1050px;margin:0 auto .65rem}.js .rail{background:var(--paper)}.js .dock{background:var(--paper)}.ar{font-synthesis:none}.js:not(.plain) #daily-wird{box-shadow:0 8px 24px #00000014;background-image:linear-gradient(120deg,transparent 40%,#ffffff0b 100%)}.js:not(.all) .section-head{border-color:var(--metal)}.js .wordmark strong{font-size:1.25rem}.js .toolbar-actions{gap:0}.step[aria-current=step]::after{background:var(--metal)}.numeral{font-size:clamp(2.4rem,4vw,3.8rem)}.js .dock .primary{letter-spacing:.02em}.js .dock .track{height:4px}.js .reader-label{font-size:.65rem}.silence .reader{background:var(--field)}.silence #daily-wird{box-shadow:none}.silence .section-head,.silence .reader-label{opacity:1}dialog{background:var(--paper);color:var(--ink);border:1px solid var(--metal);padding:20px;max-width:min(90vw,420px);max-height:90dvh;overflow:auto}dialog::backdrop{background:#0008}dialog h2{font:400 1.8rem var(--serif);margin:0 0 .6rem}dialog label{display:block;margin:.7rem 0}dialog select{display:block;width:100%;min-height:44px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:6px}dialog .secondary{width:100%;margin-top:10px}\n@media(max-width:700px){.js .reader{padding:8px 10px}.js #daily-wird{padding:12px 14px}.js .reader-label{margin-bottom:4px}.js .wordmark strong{font-size:1rem}.js .toolbar .wordmark{flex:0 0 auto}.js .toolbar-actions .quiet{font-size:.7rem;padding:4px 5px;min-width:36px}.js .toolbar{justify-content:space-between}.js .dock .numeral{font-size:2.4rem}.js .dock{padding-top:6px;gap:4px}.js .dock .reset-row .quiet{min-height:44px}.js .section-head .section-title-en{font-size:1.08rem}.js .section-head .section-title-ar{font-size:1rem}.js .rail nav .step{min-height:44px}.js .ar{line-height:1.85}}\n@media(max-height:430px) and (min-width:701px){.js .reader{padding:6px 12px}.js #daily-wird{padding:10px 16px}.js .reader-label{margin-bottom:4px}.js .dock{padding-block:4px}.js .dock .numeral{font-size:2.4rem}}\n@media(forced-colors:active),(prefers-contrast:more),(prefers-reduced-transparency:reduce){.js #daily-wird{box-shadow:none!important;background-image:none!important}.js #daily-wird::before{display:none}}\n</style>"
+  ],
+  [
+    "<strong>Remembrance</strong>",
+    "<strong>Awraad</strong>"
+  ],
+  [
+    "aria-pressed=\"false\">Read all</button></div></header>",
+    "aria-pressed=\"false\">Read all</button><button type=\"button\" class=\"quiet\" id=\"appearance-open\">Light</button></div></header>"
+  ],
+  [
+    "A sequence<br>of remembrance.",
+    "The illuminated<br>rhythm."
+  ],
+  [
+    "A passage at a time. Continue at your own pace.",
+    "A passage at a time. Continue at your own pace."
+  ],
+  [
+    "awraad-remembrance-v1",
+    "awraad-synthesis-v1"
+  ],
+  [
+    "<script>\nconst IDS=",
+    "<dialog id=\"appearance\" aria-labelledby=\"appearance-title\"><h2 id=\"appearance-title\">Light &amp; material</h2><p>Choose an illumination, not a prayer-time calculation.</p><label>Light<select id=\"light\"><option value=\"auto\">By local hour</option><option value=\"dawn\">Dawn</option><option value=\"day\">Day</option><option value=\"dusk\">Dusk</option><option value=\"night\">Night lamp</option></select></label><label>Folio<select id=\"folio\"><option value=\"auto\">Follow device</option><option value=\"paper\">Paper</option><option value=\"indigo\">Indigo</option></select></label><label><input type=\"checkbox\" id=\"plain\"> Plain type (no optical decoration)</label><button type=\"button\" class=\"secondary\" id=\"appearance-close\">Done</button></dialog>\n<script>\nconst IDS="
+  ],
+  [
+    "$('#layer').textContent=({recite:'Arabic',meaning:'Meaning',study:'All text'})[state.layer];",
+    "$('#layer').textContent=({recite:'Arabic',meaning:'Meaning',study:'All text'})[state.layer];$('#layer').setAttribute('aria-label',$('#layer').textContent+', change reading layer');"
+  ],
+  [
+    "setInterval(tick,250);",
+    "setInterval(tick,250);\nconst APPEARANCE_KEY='awraad-synthesis-appearance-v1';let appearance={light:'auto',folio:'auto',plain:false};try{let a=JSON.parse(localStorage.getItem(APPEARANCE_KEY)||'null');if(a){if(['auto','dawn','day','dusk','night'].includes(a.light))appearance.light=a.light;if(['auto','paper','indigo'].includes(a.folio))appearance.folio=a.folio;appearance.plain=a.plain===true}}catch(e){}\nconst scheme=matchMedia('(prefers-color-scheme:dark)');function applyAppearance(){const h=new Date().getHours();root.dataset.light=appearance.light==='auto'?(h>=4&&h<7?'dawn':h>=7&&h<17?'day':h>=17&&h<20?'dusk':'night'):appearance.light;root.dataset.folio=appearance.folio==='auto'?(scheme.matches?'indigo':'paper'):appearance.folio;root.classList.toggle('plain',appearance.plain);$('#light').value=appearance.light;$('#folio').value=appearance.folio;$('#plain').checked=appearance.plain}\nfunction updateAppearance(){appearance={light:$('#light').value,folio:$('#folio').value,plain:$('#plain').checked};try{localStorage.setItem(APPEARANCE_KEY,JSON.stringify(appearance))}catch(e){}applyAppearance()}\nbind('#appearance-open',()=>$('#appearance').showModal());bind('#appearance-close',()=>$('#appearance').close());$('#appearance').addEventListener('close',()=>$('#appearance-open').focus());['#light','#folio','#plain'].forEach(s=>$(s).addEventListener('change',updateAppearance));if(scheme.addEventListener)scheme.addEventListener('change',applyAppearance);document.addEventListener('visibilitychange',applyAppearance);applyAppearance();setInterval(applyAppearance,60000);\n"
+  ]
+]

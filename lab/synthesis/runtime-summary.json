@@ -1,0 +1,64 @@
+{
+  "candidateBlob": "c64a825c385fffc822ee12c6bbf5184d921e2e5a",
+  "sourceExact": true,
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "from": "bfae04162d3fd8309054ccfa1c7326b2c1c77a93",
+  "method": "Actual Chromium via Playwright set_content, in-memory storage shim, synthetic clock, reduced motion, fallback fonts. No real-origin reload, axe, physical-device or other-engine run.",
+  "profiles": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "passed": 16,
+      "total": 16
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "passed": 16,
+      "total": 16
+    }
+  ],
+  "palette": {
+    "combinations": 8,
+    "foregroundBackgroundPairs": 40,
+    "minContrast": 6.5201180140699,
+    "scope": "ink/muted on paper/field and action label; token calculation, not comprehensive computed contrast audit"
+  },
+  "observed": "320px screenshot shows Arabic and count dock together; desktop screenshot shows folio and rail. Independent visual judging not done.",
+  "limits": [
+    "Toolbar target width can be below 44px; inspect actual touch/zoom",
+    "No font probe/outline fallback ported",
+    "All five profiles from one browser",
+    "No full publication scalability or offline certification",
+    "No independent human jury",
+    "Evidence files provided in conversation bundle, not raw logs committed here"
+  ]
+}
