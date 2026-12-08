@@ -1,0 +1,25 @@
+{
+  "packet": "G01A",
+  "version": "v2",
+  "actor": "Gemini",
+  "base_commit_target": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "files": {
+    "weekly-awraad/lab-digital-sanctuary.html": {
+      "bytes": 72502,
+      "sha256": "bf4ecaaea6218c0952f65218fe980fc3267df622185c7848133fed24464bcbe5"
+    },
+    "lab/verify_digital_sanctuary.py": {
+      "bytes": 12099,
+      "sha256": "75147d6df896e0f9ae9507572fe834703c7f9cd07eca9478a0526b31a853cecd"
+    },
+    "lab/HANDOFF-gemini.md": {
+      "bytes": 8359,
+      "sha256": "5bef6b21c52861581c0008241e577eab466afe7859edef98b32068f1db51fffe"
+    }
+  },
+  "audit_summary": {
+    "passed": 19,
+    "total": 19,
+    "all_passed": true
+  }
+}
