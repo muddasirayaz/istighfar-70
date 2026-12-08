@@ -1,5 +1,5 @@
 {
-  "blob": "d72eab125be0e444dcd660d9aea44abdf914915b",
+  "blob": "2736c9a5ab95018d74a1e8f60ac9bb432227ee9f",
   "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
   "sourceMainSHA256": "a843328cb9936e17367abbac213ba25c2a467bf1c626deac1eafa090107db946",
   "sourceExact": true,
@@ -68,5 +68,6 @@
     "Mobile index intentionally scrolls",
     "No full 140-page collation",
     "No independent aesthetic judgment"
-  ]
+  ],
+  "iteration2": "Visual inspection exposed overlap of original ornament and atlas motif. Original decorative header ornament hidden in experimental CSS; atlas bars aligned. Reran five profiles 45/45. Arabic absent in local threshold screenshot because asset-dependent baseline renderer was not verified; cannot judge devotional rendering."
 }
