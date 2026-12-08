@@ -492,16 +492,24 @@
           "start": "94453efdd55128590087ba779675136938c30832",
           "at": 1796769612000,
           "reason": "Owner reported up to five seconds of blank Arabic during fast scrolling"
+        },
+        {
+          "token": "d6e4e000cfaf4e00",
+          "actor": "ChatGPT",
+          "branch": "lab/preview",
+          "start": "990504efe538382e7a1730f06d0a4d6d48225f65",
+          "at": 1796770448000,
+          "reason": "Owner authorized isolated devotional illumination after rejecting pending glyph"
         }
       ],
       "checkpoint": {
-        "sha": "990504efe538382e7a1730f06d0a4d6d48225f65",
+        "sha": "9ad31c113dfb5b63b4f94ce44b0c6369c89790ec",
         "branch": "lab/preview",
         "actor": "ChatGPT",
-        "token": "5d973651c23df016",
-        "at": 1796769612000,
-        "next": "Claude: prioritize faithful first visible Arabic after fling/jump, p95 target <=250ms and zero sustained blank >500ms, measure cold/warm same origin/device and preserve fail-closed glyph checks. ChatGPT: real-origin publication verification of optional pending glyph and existing modules; compare physical iPhone.",
-        "evidence": "134/134 static/pure JS checks incl 128 flag combinations, exact source and emblem, renderer JS unchanged apart from module allowlist. Static pending CSS selector tested in Chromium 144.0.7559.96 synthetic DOM 13/13: off, initial pending, verified native, queued carve, outline mode queued, installed canvas/gold, withheld, failed, intentionally hidden, outline visible, forced colors, print. Actual full-publication swaps, Safari, contrast and timing unverified. Reader blob 5d973651c23df0168d6d59238bfbb519563e9eee. No actual speed improvement claimed."
+        "token": "d6e4e000cfaf4e00",
+        "at": 1796770448000,
+        "next": "Review actual original publication with illumination only, automatic phase and manual surface-only comparisons in light/dark. Check real-font contrast, physical iPhone, Chromium/WebKit and scroll performance before approval. Claude retains renderer responsibility.",
+        "evidence": "140/140 static/JS checks, 128 configurations; exact source main and emblem, original renderer scripts unchanged. 56/56 isolated Chromium 144.0.7559.96 CSS checks at 390/1440 with dark/light; CSS blob a24e7d43bf7d3db2038d1e12270436f52a6df195 matches tested local CSS. Reuses existing zw-light layer, original pigments and clock, optional manual surface-only phase. Retired pending flag removed from active gallery/allowlist/CSS. Reader d6e4e000cfaf4e00846c931d0f4df00c7d3de2d6, gallery bd189918833c869f75f55967fad8c7631b7444eb. Full-page actual glyph/contrast/performance/Safari unverified; no production update."
       }
     }
   ]
