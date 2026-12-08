@@ -17,7 +17,7 @@ Start: `3e58a43` (Gemini v3 as imported by ChatGPT). Architecture kept: Chamber/
 Gemini verifier: 21/21 after updating the dimming check to the new single-predicate mechanism. `weekly-awraad/index.html` unchanged vs `98dfcec`.
 
 ## Open (not closed by this attempt)
-- After switching station in Chamber at 390×844 the Ṣalawāt pad sits at 861–933 (Tahlīl 752–824 in view; at 360×800 Tahlīl 751–823 just out). 375×667 (iPhone SE) initial pad 698–770: out of view. Real iOS toolbars shrink the viewport further.
+- Station switch (tab, arrow keys, 1–4) in Chamber now scrolls the minimum needed to show that station's pad or silence toggle (`revealPrimaryControl`; never on load, gate asserts `scrollY` 0 at load). Ṣalawāt pad after switch: 760–832 @390×844, 716–788 @360×800 (was 861–933 unreachable). 375×667 (iPhone SE) remains out of scope: initial pad 699–771; real iOS toolbars shrink every viewport further.
 - Relay judge cannot score this page: its static gate requires one byte-identical `<section id="daily-wird">`, and the sanctuary re-sets the text in its own station markup (`ValueError: Expected exactly one complete Daily Wird specimen`). Text-level parity is proven above; byte-identical embedding would need a structural change. Decision needed.
 - Shaping check compares advance width (face used + GSUB/GPOS advances), not mark placement [MED confidence that marks are right; no ink-level probe here]. Physical device: not tested.
 

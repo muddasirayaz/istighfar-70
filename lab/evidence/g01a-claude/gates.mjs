@@ -44,13 +44,14 @@ const pad = '[data-count-btn=istighfar]';
   const r = { sizes: {} }; let ok = true;
   for (const [w, h, need] of [[390, 844, true], [360, 800, true], [430, 932, true], [375, 667, false]]) {
     const p = await fresh({ width: w, height: h }, eng === 'firefox' ? {} : { hasTouch: true });
-    const m = await p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); const ar = document.querySelector('#station-istighfar .ar, #station-istighfar [lang=ar]').getBoundingClientRect();
-      return { padTop: Math.round(r.top), padBottom: Math.round(r.bottom), arTop: Math.round(ar.top), vh: innerHeight, sx: scrollX, docW: document.documentElement.scrollWidth }; }, pad);
+    const m = await p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); const sy = scrollY; const ar = document.querySelector('#station-istighfar .ar, #station-istighfar [lang=ar]').getBoundingClientRect();
+      return { scrollYAtLoad: sy, padTop: Math.round(r.top), padBottom: Math.round(r.bottom), arTop: Math.round(ar.top), vh: innerHeight, sx: scrollX, docW: document.documentElement.scrollWidth }; }, pad);
     m.inView = m.padBottom <= m.vh && m.padTop >= 0;
     m.otherStations = {};
-    for (const k of ['tahlil', 'salawat']) { await p.evaluate(k => document.getElementById('tab-' + k).click(), k); await p.evaluate(() => scrollTo(0, 0));
-      m.otherStations[k] = await p.evaluate(k => { const r = document.querySelector('[data-count-btn=' + k + ']').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }, k); } m.noHScroll = m.docW <= w; r.sizes[`${w}x${h}`] = m;
-    if (need) ok = ok && m.inView && m.noHScroll; await p.ctx.close();
+    for (const k of ['tahlil', 'salawat', 'muraqabah']) { await p.evaluate(() => scrollTo(0, 0)); await p.evaluate(k => document.getElementById('tab-' + k).click(), k); await p.waitForTimeout(700);
+      m.otherStations[k] = await p.evaluate(k => { const r = (k === 'muraqabah' ? document.getElementById('muraq-toggle') : document.querySelector('[data-count-btn=' + k + ']')).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), r.top >= 0 && r.bottom <= innerHeight]; }, k); }
+    m.switchReach = Object.values(m.otherStations).every(v => v[2]); m.noHScroll = m.docW <= w; r.sizes[`${w}x${h}`] = m;
+    if (need) ok = ok && m.inView && m.noHScroll && m.switchReach && m.scrollYAtLoad === 0; await p.ctx.close();
   }
   r.pass = ok; out.gates.G2_reach = r;
 }

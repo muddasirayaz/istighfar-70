@@ -12,6 +12,7 @@
   "G2_reach": {
    "sizes": {
     "390x844": {
+     "scrollYAtLoad": 0,
      "padTop": 701,
      "padBottom": 773,
      "arTop": 425,
@@ -22,16 +23,25 @@
      "otherStations": {
       "tahlil": [
        754,
-       826
+       826,
+       true
       ],
       "salawat": [
-       863,
-       935
+       760,
+       832,
+       true
+      ],
+      "muraqabah": [
+       677,
+       749,
+       true
       ]
      },
+     "switchReach": true,
      "noHScroll": true
     },
     "360x800": {
+     "scrollYAtLoad": 0,
      "padTop": 700,
      "padBottom": 772,
      "arTop": 424,
@@ -41,17 +51,26 @@
      "inView": true,
      "otherStations": {
       "tahlil": [
-       754,
-       826
+       716,
+       788,
+       true
       ],
       "salawat": [
-       862,
-       934
+       716,
+       788,
+       true
+      ],
+      "muraqabah": [
+       676,
+       748,
+       true
       ]
      },
+     "switchReach": true,
      "noHScroll": true
     },
     "430x932": {
+     "scrollYAtLoad": 0,
      "padTop": 701,
      "padBottom": 773,
      "arTop": 425,
@@ -62,16 +81,25 @@
      "otherStations": {
       "tahlil": [
        754,
-       826
+       826,
+       true
       ],
       "salawat": [
        826,
-       898
+       898,
+       true
+      ],
+      "muraqabah": [
+       691,
+       763,
+       true
       ]
      },
+     "switchReach": true,
      "noHScroll": true
     },
     "375x667": {
+     "scrollYAtLoad": 0,
      "padTop": 700,
      "padBottom": 772,
      "arTop": 424,
@@ -81,14 +109,22 @@
      "inView": false,
      "otherStations": {
       "tahlil": [
-       754,
-       826
+       583,
+       655,
+       true
       ],
       "salawat": [
-       862,
-       934
+       583,
+       655,
+       true
+      ],
+      "muraqabah": [
+       676,
+       748,
+       false
       ]
      },
+     "switchReach": false,
      "noHScroll": true
     }
    },

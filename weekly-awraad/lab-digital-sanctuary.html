@@ -2178,11 +2178,29 @@ body.silence-active .breath-star {
     if (ctrl) ctrl.focus();
   }
 
+  /* Chamber: after a station change, bring its primary control (count pad or silence toggle)
+     fully into the visual viewport with the smallest scroll; no scroll when it is already visible,
+     and never so far that the control's own top would leave the screen. */
+  function revealPrimaryControl(stationKey) {
+    var ctrl = stationKey === 'muraqabah'
+      ? document.getElementById('muraq-toggle')
+      : document.querySelector('[data-count-btn="' + stationKey + '"]');
+    if (!ctrl) return;
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var r = ctrl.getBoundingClientRect();
+    var over = r.bottom + 12 - vh;
+    if (over > 0 && r.top - over >= 0) {
+      window.scrollBy({ top: over, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+  }
+
   function setStation(stationKey, focusTarget) {
     if (STATIONS.indexOf(stationKey) === -1) return;
     state.activeStation = stationKey;
     saveState();
     syncAriaSemantics();
+
+    if (state.view === 'chamber' && focusTarget !== 'init') revealPrimaryControl(stationKey);
 
     if (state.view === 'folio') {
       var target = document.getElementById('station-' + stationKey);
@@ -2506,7 +2524,7 @@ body.silence-active .breath-star {
   /* Initial Render */
   restoreMuraqOnLoad();
   applyPreferences();
-  setStation(state.activeStation, null);
+  setStation(state.activeStation, 'init'); /* 'init': restore station without scrolling the page */
   renderSummary();
 })();
 </script>
