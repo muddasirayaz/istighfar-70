@@ -373,6 +373,39 @@
         "next": "Independent fresh review; compare same tasks across all candidates using real origin, actual fonts and shaping, Chromium/Firefox/WebKit, axe, physical phones, extreme zoom and longer source; blind visual jury. No final synthesis acceptance until formal dependencies pass.",
         "evidence": "The Illuminated Rhythm: exact baseline section; original production blob preserved. Exact tested blob c64a825c385fffc822ee12c6bbf5184d921e2e5a; Chromium 144 set_content five profiles 80/80 (storage shim, fallback fonts, synthetic clock); 8 material/light palettes, 40 static contrast pairs minimum 6.52:1. See lab/synthesis/COMPARISON.md, runtime-summary.json, HANDOFF-Synthesis.md. 25 screenshots/raw logs in conversation evidence bundle. Cross-engine, native storage, glyph validation, full axe and human jury pending. This is not a winner selection."
       }
+    },
+    {
+      "id": "F01A",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "review",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Seven Folios: test full existing online publication rather than Daily Wird alone",
+      "acceptance": "Entire original main exact, all source sections and counters retained, seven editorial treatments, durable navigation and executable stress judge; independent runtime review required. Not certification of 140-page source completeness.",
+      "depends": [],
+      "attempts": [
+        {
+          "token": "f61aecd0c728d94c",
+          "actor": "ChatGPT",
+          "branch": "lab/full-publication",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796749538000,
+          "reason": "Owner-authorized separate full-publication experiment"
+        }
+      ],
+      "checkpoint": {
+        "sha": "2f844d1f91a2d7f3eb7b3dbf22585bfcf3878d47",
+        "branch": "lab/full-publication",
+        "actor": "ChatGPT",
+        "token": "f61aecd0c728d94c",
+        "at": 1796749538000,
+        "next": "Run lab/full-publication/judge.py --engine all in full repo checkout, verify long Arabic blocks and original renderer/glyph fallbacks, all counters, Lane gloss, actual zoom, physical devices, axe and baseline comparison. Report first failing gate, not score alone. Preserve source. No deployment.",
+        "evidence": "Exact full <main> of pinned index, seven sections, 175 Arabic blocks, 25 repetition targets, 67 couplets, stable keys. Static/pure JS checks 14/14, original index blob unchanged. Browser harness committed but not executed. Existing original glyph and lexicon engine preserved; not full-source typography certification. Colophon describes representative passages of 140-page source. See lab/full-publication/HANDOFF.md and JUDGE.md."
+      }
     }
   ]
 }
