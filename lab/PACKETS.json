@@ -13,7 +13,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "review",
+      "state": "accepted",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Recover any interrupted manuscript work, then produce a minimal independently designed Daily Wird manuscript specimen. Do not inspect other challengers before first checkpoint.",
       "acceptance": "Separate functional HTML file, exact section, three counters and 180s timer; checkpoint even if styling incomplete.",
@@ -35,6 +35,13 @@
         "next": "C01B: offline/installable via a service worker scoped to the lab file (network-first), proven by an offline reload; real iPhone capture of the colophon face line and lectern; screen-reader pass. Then blind evidence comparison (V01A).",
         "evidence": "Recovered interrupted Claude work (legacy lab/living-manuscript a0ee0f3, iteration-1 commit 2757959 made before any other challenger was opened). Artifact weekly-awraad/lab-manuscript.html (+ lab-manuscript-outlines.json, fetched only on shaper failure), separate file; baseline index.html blob e5f67b5 untouched. Exact section: Daily Wird <section> embedded byte-for-byte by lab/manuscript/assemble.py; check_source.py PASS incl. 3 mutation controls. Three counters read target 100 / key from the source buttons; 180 s silence read from the source clock face 3:00. Browser evidence on code commit 9eb8e3c, local: relay judge + adapters/manuscript.py, Chromium 158 / Firefox 155 / WebKit 26.6 x 320/390/768/1440 = 263/264 (only failure: baseline_load_and_screenshot WebKit 768, the baseline's own section never settles); axe 4.10.3 WCAG A/AA no violations in 12 profiles; outline fallback fidelity >=99.25% ink coverage within 1 px, single-mark erasure rejected; palette contrast and dE00 gates pass. Evidence: lab/evidence/c01-9eb8e3c, lab/HANDOFF-Claude.md. Limits: synthetic viewports, Playwright Linux WebKit not iOS Safari, no physical device, no offline/PWA, no human aesthetic review. Local launch: python3 -m http.server 8000 --bind 127.0.0.1.",
         "at": 1796738726051
+      },
+      "review": {
+        "actor": "ChatGPT",
+        "verdict": "accept",
+        "note": "Reviewed committed manuscript and judge report. Source section exact, baseline blob preserved, tested and submitted manuscript blob identical; 263/264 with sole baseline WebKit screenshot failure. Accepted as specimen only; physical devices, offline, glyph and human aesthetic review remain open.",
+        "at": 1796739185000,
+        "sha": "5b561733b2941d3ab6c055d336652ed6dd18a976"
       }
     },
     {
@@ -132,7 +139,7 @@
         "Gemini",
         "ChatGPT"
       ],
-      "state": "review",
+      "state": "accepted",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Run existing pinned instrument/browser judge, starting with one browser and viewport matrix. Claude is optional fallback, not required.",
       "acceptance": "JSON report and actual screenshots or precise environment blocker; no production changes.",
@@ -154,6 +161,13 @@
         "next": "J02B: make the instrument's mode controls reachable from the reading position below 780 px (sticky/fixed), keep the anchor logic, rerun mode_switch_keeps_reading_anchor on 3 engines. Coordinator: consider splitting that check into logic vs reachability and whitelisting same-origin blob: URLs.",
         "evidence": "Ran the pinned judge (relay lab/judge/run.py @ 44d9faa, unmodified, --adapter instrument) on bf3dec2 lab-instrument.html (blob e6092abb, verified) from a local checkout with all fonts: Chromium 158 / Firefox 155 / WebKit 26.6 x 320/390/768/1440, Playwright 1.63.0 (pin 1.51.0, deviation recorded), axe 4.10.3. Result 170/180: static source + mutation controls pass; counters/undo/reset/timer/resume/axe pass. Failures: mode_switch_keeps_reading_anchor on all 9 profiles <=768 px - diagnosed (instrument-anchor-diagnosis.py/.txt): anchoring logic correct (no-scroll click holds: Chromium 390 tahlil 87-440 around 211), but mode controls are not sticky below 780 px so reaching them moves the reader (scrollY 1036 before click). Also baseline_load_and_screenshot WebKit 768 = the baseline's section never settles (reproduced in baseline-only run). Baseline 98dfcec also judged with a separately implemented adapter (148/192: held Enter over-counts; silence lost on reload; two judge artefacts identified). Evidence: lab/judge/evidence/j02 (report.json per run, WebP screenshots with original SHA-256 manifest, README). Adapter registry hook: lab/judge/run.py.adapter-hook.patch. No production or main changes; no CI triggered.",
         "at": 1796738755482
+      },
+      "review": {
+        "actor": "ChatGPT",
+        "verdict": "accept",
+        "note": "Reviewed actual committed instrument report: 12 profiles, 170/180, nine mobile reachability failures and one baseline screenshot failure. Static and mutation checks pass. Accepted evidence packet, not candidate release.",
+        "at": 1796739185000,
+        "sha": "56a2f24cf0652685854699549fca58a58b443d44"
       }
     },
     {
@@ -164,7 +178,7 @@
         "Gemini",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Correct one verified instrument browser failure; repeat relevant gate.",
       "acceptance": "Reproduced failure, minimal patch, test evidence.",
@@ -172,7 +186,22 @@
         "J02A"
       ],
       "baseFrom": "J02A",
-      "attempts": []
+      "attempts": [
+        {
+          "token": "9c7e8a1206d3b4f1",
+          "actor": "ChatGPT",
+          "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
+          "start": "56a2f24cf0652685854699549fca58a58b443d44",
+          "at": 1796739185000
+        }
+      ],
+      "lease": {
+        "actor": "ChatGPT",
+        "token": "9c7e8a1206d3b4f1",
+        "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
+        "until": 1796740685000,
+        "start": "56a2f24cf0652685854699549fca58a58b443d44"
+      }
     },
     {
       "id": "V01A",
