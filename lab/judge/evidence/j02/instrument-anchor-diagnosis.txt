@@ -1,0 +1,4 @@
+chromium 390 {'playwright_click': {'top': 778, 'bottom': 1131, 'y': 211, 'holds': False, 'scrollY_before': 1036}, 'dom_click_no_scroll': {'top': 87, 'bottom': 440, 'y': 211, 'holds': True, 'scrollY_before': 1036}}
+chromium 1440 {'playwright_click': {'top': 101, 'bottom': 455, 'y': 225, 'holds': True, 'scrollY_before': 596}, 'dom_click_no_scroll': {'top': 101, 'bottom': 455, 'y': 225, 'holds': True, 'scrollY_before': 596}}
+webkit 390 {'playwright_click': {'top': 783, 'bottom': 1140, 'y': 211, 'holds': False, 'scrollY_before': 1041}, 'dom_click_no_scroll': {'top': 86, 'bottom': 443, 'y': 211, 'holds': True, 'scrollY_before': 1041}}
+webkit 1440 {'playwright_click': {'top': 101, 'bottom': 459, 'y': 225, 'holds': True, 'scrollY_before': 598}, 'dom_click_no_scroll': {'top': 101, 'bottom': 459, 'y': 225, 'holds': True, 'scrollY_before': 598}}

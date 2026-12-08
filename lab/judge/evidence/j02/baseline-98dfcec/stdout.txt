@@ -1,0 +1,1052 @@
+{
+  "baseline_commit": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "baseline_blob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "candidate_blob": "e5f67b5aa30757c0f604fd4f13ea0a20714db4ef",
+  "static": {
+    "pinned_baseline_blob": true,
+    "original_preserved": true,
+    "exact_specimen": true,
+    "exact_language_text": true,
+    "repetition_targets": true,
+    "nine_language_blocks": true
+  },
+  "negative_controls": {
+    "diacritic_mutation_detected": true,
+    "counter_mutation_detected": true,
+    "baseline_mutation_detected": true
+  },
+  "profiles": [
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 244,
+        "cls": 0.05210078430175781
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 340,
+        "cls": 0.0004541450188588618
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 380,
+        "cls": 0.0038067975159113607
+      }
+    },
+    {
+      "engine": "chromium",
+      "browser_version": "158.0.8127.88",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 468,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": null,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "browser_version": "155.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": true
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [],
+      "lab_performance_observation": {
+        "lcp": 108,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        320,
+        640
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": false,
+          "detail": "['blob:http://127.0.0.1:46469/26f45bdd-cedd-4451-973d-e07502159bc9', 'blob:http://127.0.0.1:46469/0f83c17e-b03c-4848-8579-cbe6caa3e5d7', 'blob:http://127.0.0.1:46469/6e7d715f-82e5-43bf-80f3-5830c6783495', 'blob:http://127.0.0.1:46469/c397bfc0-5fbb-439a-95c3-2d4f7bd5de81']"
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:44959/d0859ab3-1547-497a-b5fa-a2421233bfe1"
+      ],
+      "lab_performance_observation": {
+        "lcp": 2080,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": false,
+          "detail": "ended early"
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": false,
+          "detail": "['blob:http://127.0.0.1:46469/9a3f8484-90fd-4722-9570-56f26a8a2a8b', 'blob:http://127.0.0.1:46469/ff8a5920-6146-490a-aab7-669d85f216c4', 'blob:http://127.0.0.1:46469/cbe04da1-b2de-450e-843a-64d0c02e1b51', 'blob:http://127.0.0.1:46469/d3ac3975-6b65-4d3c-9633-2d62c32dcad9']"
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:44959/62e5d51e-da75-4e5f-b501-d11ac0fe1515"
+      ],
+      "lab_performance_observation": {
+        "lcp": 3866,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        768,
+        1024
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": false,
+          "detail": "Locator.scroll_into_view_if_needed: Timeout 2892ms exceeded.\nCall log:\n  - attempting scroll into view action\n    - waiting for element to be stable\n"
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": false,
+          "detail": "ended early"
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": false,
+          "detail": "['blob:http://127.0.0.1:46469/ea3260ea-fe0f-4d3a-9093-3442dcfefe37', 'blob:http://127.0.0.1:46469/837267f3-69fc-4c19-99c7-d5f2710eae46', 'blob:http://127.0.0.1:46469/27e21f02-bbdf-49b3-8595-e8144112ed45', 'blob:http://127.0.0.1:46469/bd07c7f6-abc1-4fd1-ac14-c19a1ddcf29f']"
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:44959/e31c4db2-c5a2-45e1-8fe5-ad3857c6b96c"
+      ],
+      "lab_performance_observation": {
+        "lcp": 9209,
+        "cls": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "browser_version": "26.6",
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "name": "baseline_load_and_screenshot",
+          "pass": true
+        },
+        {
+          "name": "candidate_load",
+          "pass": true
+        },
+        {
+          "name": "runtime_exact_text",
+          "pass": true
+        },
+        {
+          "name": "layout_no_horizontal_overflow",
+          "pass": true
+        },
+        {
+          "name": "candidate_screenshot",
+          "pass": true
+        },
+        {
+          "name": "count_keyboard_click_undo_reload",
+          "pass": true
+        },
+        {
+          "name": "held_key_counts_once",
+          "pass": false,
+          "detail": "a held Enter (1 press + 2 auto-repeats) counted 3"
+        },
+        {
+          "name": "cap_undo_reset_toast_undo",
+          "pass": true
+        },
+        {
+          "name": "semantic_resume",
+          "pass": true
+        },
+        {
+          "name": "silence_complete_and_cancel",
+          "pass": true
+        },
+        {
+          "name": "silence_resume_after_reload",
+          "pass": false,
+          "detail": "silence not resumed after reload: button says BEGIN SILENCE"
+        },
+        {
+          "name": "dark_mode_screenshot",
+          "pass": false,
+          "detail": "Arabic block horizontally clipped"
+        },
+        {
+          "name": "axe_critical_serious",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_js_errors",
+          "pass": true
+        },
+        {
+          "name": "no_candidate_http_errors",
+          "pass": true
+        },
+        {
+          "name": "no_external_requests",
+          "pass": false,
+          "detail": "['blob:http://127.0.0.1:46469/daa0d839-b00c-4898-bc38-09655fae3263', 'blob:http://127.0.0.1:46469/72487347-49eb-43fb-8e33-1d8030ba57a6', 'blob:http://127.0.0.1:46469/e17b3ded-bf56-4f9a-970b-8eda5827b66b', 'blob:http://127.0.0.1:46469/8bd3b271-a8cb-4079-bf4b-0f7f206630be']"
+        }
+      ],
+      "baseline_errors": [],
+      "baseline_http": [],
+      "baseline_outside": [
+        "blob:http://127.0.0.1:44959/ca659cf6-f6e3-4543-acd6-c10b2d2f1b74"
+      ],
+      "lab_performance_observation": {
+        "lcp": 6720,
+        "cls": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic viewport/device input, not physical devices",
+    "No aesthetic or cultural validation",
+    "Lab performance sample, not field Core Web Vitals",
+    "Exact source comparison is not independent manuscript or rendered glyph validation",
+    "Baseline interaction adapter not implemented; baseline screenshots and error observations only"
+  ],
+  "status": "failed_or_incomplete"
+}
