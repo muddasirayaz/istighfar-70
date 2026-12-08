@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
-<script>(function(){const MODULES=["translation","references","rhythm"],SECTIONS=["daily-wird","s1","s2","s3","s4","s5","s6"];
+<script>(function(){const MODULES=["translation","references","rhythm","jadwal"],SECTIONS=["daily-wird","s1","s2","s3","s4","s5","s6"];
 function parseFlags(search){let m=String(search).match(/(?:^\?|&)mods=([^&]*)/);let a=[];try{a=m?decodeURIComponent(m[1]).split(','):[]}catch(e){}return MODULES.filter(k=>a.includes(k))}
 function queryFor(flags){let a=MODULES.filter(k=>flags.includes(k));return a.length?'?mods='+a.join(','):''}
 function sectionFor(v){return SECTIONS.includes(v)?v:'daily-wird'};parseFlags(location.search).forEach(k=>document.documentElement.setAttribute('data-lab-'+k,'on'));})();</script></head><body>
@@ -7237,4 +7237,5 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 
 <style id="review-module-css">html[data-lab-translation="on"] #reading .transl{font-style:normal;font-size:1.18rem;line-height:1.72;max-width:58ch}
 html[data-lab-references="on"] #reading .passage-source{font-size:.82rem;letter-spacing:.035em;color:var(--ink-soft);line-height:1.35}html[data-lab-references="on"] #reading .section-meta{font-size:.8rem;letter-spacing:.055em;line-height:1.45;color:var(--ink-soft)}
-html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .passage{padding-block:clamp(1.9rem,4vw,2.7rem)}html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .translit{margin-bottom:.8rem}</style></body></html>
+html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .passage{padding-block:clamp(1.9rem,4vw,2.7rem)}html[data-lab-rhythm="on"] #reading :is(#s1,#s2,#s3,#s6) .translit{margin-bottom:.8rem}
+html[data-lab-jadwal="on"] #daily-wird .section-head::before{border-width:1px}html[data-lab-jadwal="on"] #daily-wird .wird-entry::before{left:0;right:0;height:1px;background:var(--gold-faint)}html[data-lab-jadwal="on"] #daily-wird .wird-text :is(.translit,.transl){max-width:56ch;margin-inline:clamp(0px,2vw,18px) auto;text-align:start;padding-inline-start:clamp(8px,1.5vw,18px);border-inline-start:1px solid var(--gold-faint)}</style></body></html>

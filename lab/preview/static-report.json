@@ -1,43 +1,75 @@
 {
-  "checks": [
+  "tests": [
     {
-      "name": "configuration 0",
+      "name": "flag combination 0",
       "pass": true
     },
     {
-      "name": "configuration 1",
+      "name": "flag combination 1",
       "pass": true
     },
     {
-      "name": "configuration 2",
+      "name": "flag combination 2",
       "pass": true
     },
     {
-      "name": "configuration 3",
+      "name": "flag combination 3",
       "pass": true
     },
     {
-      "name": "configuration 4",
+      "name": "flag combination 4",
       "pass": true
     },
     {
-      "name": "configuration 5",
+      "name": "flag combination 5",
       "pass": true
     },
     {
-      "name": "configuration 6",
+      "name": "flag combination 6",
       "pass": true
     },
     {
-      "name": "configuration 7",
+      "name": "flag combination 7",
       "pass": true
     },
     {
-      "name": "unknown/duplicate flags",
+      "name": "flag combination 8",
       "pass": true
     },
     {
-      "name": "malformed percent encoding",
+      "name": "flag combination 9",
+      "pass": true
+    },
+    {
+      "name": "flag combination 10",
+      "pass": true
+    },
+    {
+      "name": "flag combination 11",
+      "pass": true
+    },
+    {
+      "name": "flag combination 12",
+      "pass": true
+    },
+    {
+      "name": "flag combination 13",
+      "pass": true
+    },
+    {
+      "name": "flag combination 14",
+      "pass": true
+    },
+    {
+      "name": "flag combination 15",
+      "pass": true
+    },
+    {
+      "name": "reject unknown flags",
+      "pass": true
+    },
+    {
+      "name": "malformed flag encoding",
       "pass": true
     },
     {
@@ -45,33 +77,37 @@
       "pass": true
     },
     {
-      "name": "invalid section",
+      "name": "invalid section fallback",
       "pass": true
     },
     {
-      "name": "exact source main",
+      "name": "source exact",
       "pass": true
     },
     {
-      "name": "approved emblem exact",
+      "name": "emblem exact",
       "pass": true
     },
     {
-      "name": "no service worker register",
+      "name": "no new SW",
       "pass": true
     },
     {
-      "name": "isolated storage literals",
+      "name": "all CSS scoped",
       "pass": true
     },
     {
-      "name": "scoped module rules",
+      "name": "original storage keys isolated",
       "pass": true
     },
     {
-      "name": "gallery JS compiles",
+      "name": "only Daily Wird targeted",
+      "pass": true
+    },
+    {
+      "name": "gallery script compiles",
       "pass": true
     }
   ],
-  "scope": "Static and pure JavaScript; not browser verification"
+  "scope": "static and deterministic JS checks only; no actual browser run"
 }
