@@ -1,0 +1,59 @@
+{
+ "label": "toolbar-r3",
+ "how": "touch",
+ "wallMs": 4200,
+ "frames": {
+  "STATE_PRESENTED_ALL": 115,
+  "STATE_DROPPED": 3,
+  "STATE_PRESENTED_PARTIAL": 196
+ },
+ "droppedPct": 1,
+ "scrollLatency": {
+  "n": 449,
+  "p50": 19.2,
+  "p95": 35.9,
+  "p99": 42.5
+ },
+ "mainMs": {
+  "task": 6610,
+  "style": 655,
+  "layout": 176,
+  "script": 1072
+ },
+ "traceMs": {
+  "UpdateLayoutTree": 325,
+  "PrePaint": 219,
+  "Layerize": 272,
+  "FunctionCall": 2414,
+  "RasterTask": 1050,
+  "Paint": 892,
+  "Layout": 117
+ },
+ "layers": {
+  "count": 47,
+  "mpx": 132.35
+ },
+ "scrolledTo": 8907,
+ "runningAnimations": 32,
+ "infinite": [
+  "prog-gleam@read-progress::after[transform,opacity]",
+  "zw-breathe@zw-breath::before[opacity]",
+  "rosette-pulse@rosette-breathe[opacity]",
+  "star-drift@section reveal zw-asleep::before[transform]",
+  "gold-travel@section-num[backgroundPositionX,backgroundPositionY]",
+  "star-drift@section reveal zw-asleep::before[transform]",
+  "gold-travel@section-num[backgroundPositionX,backgroundPositionY]",
+  "star-drift@section reveal zw-verse zw-asleep::before[transform]",
+  "gold-travel@section-num[backgroundPositionX,backgroundPositionY]",
+  "star-drift@section reveal zw-asleep::before[transform]",
+  "gold-travel@section-num[backgroundPositionX,backgroundPositionY]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]",
+  "mote-float@dust-mote[transform,opacity]"
+ ]
+}

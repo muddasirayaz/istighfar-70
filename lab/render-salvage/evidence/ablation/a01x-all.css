@@ -1,0 +1,5 @@
+body .grain,body .mottle,body .foxing,body .stain,body .pointer-light,body .vignette{display:none!important}
+body .toolbar,body .toolbar.scrolled-away{transform:none!important;opacity:1!important;background:var(--paper-light);backdrop-filter:none;-webkit-backdrop-filter:none}
+body .folio{animation:none!important;transition:none!important}
+body .section{will-change:auto}
+body .section-head::after{content:none}body .section-head::before{content:none}body .section-head .zw-head{display:none!important}

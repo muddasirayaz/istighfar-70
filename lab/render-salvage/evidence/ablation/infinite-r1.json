@@ -1,0 +1,42 @@
+{
+ "label": "infinite-r1",
+ "how": "touch",
+ "wallMs": 3960,
+ "frames": {
+  "STATE_PRESENTED_ALL": 205,
+  "STATE_PRESENTED_PARTIAL": 140,
+  "STATE_DROPPED": 1
+ },
+ "droppedPct": 0.3,
+ "scrollLatency": {
+  "n": 448,
+  "p50": 18.1,
+  "p95": 33.5,
+  "p99": 42.4
+ },
+ "mainMs": {
+  "task": 4617,
+  "style": 439,
+  "layout": 154,
+  "script": 780
+ },
+ "traceMs": {
+  "UpdateLayoutTree": 293,
+  "PrePaint": 183,
+  "Layerize": 202,
+  "FunctionCall": 1375,
+  "Paint": 711,
+  "RasterTask": 786,
+  "Layout": 96
+ },
+ "layers": {
+  "count": 38,
+  "mpx": 132.37
+ },
+ "scrolledTo": 8909,
+ "runningAnimations": 12,
+ "infinite": [
+  "zw-breathe@zw-breath::before[opacity]",
+  "rosette-pulse@rosette-breathe[opacity]"
+ ]
+}
