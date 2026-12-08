@@ -117,21 +117,33 @@
           "branch": "lab/work/g01a/4fa7c108b629de35",
           "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
           "at": 1796740001000
+        },
+        {
+          "token": "c19333fab1da1a88",
+          "actor": "ChatGPT",
+          "branch": "lab/work/g01a/c19333fab1da1a88",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796742681000,
+          "reason": "User-requested direct-baseline import of Gemini v3 snapshot; previous checkpoint retained on its branch",
+          "previousCheckpoint": "e51ef7a084203beb21f095dcca7b1c3b68a59fc9"
         }
       ],
       "checkpoint": {
-        "sha": "e51ef7a084203beb21f095dcca7b1c3b68a59fc9",
-        "branch": "lab/work/g01a/4fa7c108b629de35",
+        "sha": "3e58a437a7672ebbe46535d33c9f7f83d6ae37d7",
+        "branch": "lab/work/g01a/c19333fab1da1a88",
         "actor": "ChatGPT",
-        "token": "4fa7c108b629de35",
-        "next": "Fix held-key auto-repeat and distinguish fast intentional taps from duplicate synthetic events. Preserve exact source wording/whitespace; implement a mobile count control reachable without initial scroll, wire verified local Arabic font assets and test glyph shaping. Re-run Chromium plus Firefox/WebKit with real-origin storage, reload timer, axe-core, keyboard and physical devices before accepting G01A.",
-        "evidence": "Original Gemini v2 artifacts imported from Drive unchanged; independently verified ZIP CRC, 4 SHA-256s and exact Git blob hashes. Gemini verifier 19/19; nine ordered recitation language blocks match pinned source exactly; one NBSP-to-space difference in timing metadata; whole HTML section differs intentionally. Actual Chromium 144 direct document injection (about:blank, storage shim and synthetic clock) 56/56 targeted checks across 360/390/768/1280; 16 screenshots captured. Supplemental audit: held Enter repeats count 3 vs 1; 3 clicks <120ms apart counted 1 (two DOM clicks); mobile count pad y=908–988 vs viewport 844; dimmed footer still focusable; real-origin reload not verified, shim hydration inconclusive. AX tree: no unnamed exposed buttons/tabs/progressbars in sampled states; no axe-core available. See lab/evidence/g01a-v2/REVIEW.md. Original Gemini files unchanged. Registered by ChatGPT on behalf of Gemini; not accepted.",
-        "at": 1796740105000
+        "token": "c19333fab1da1a88",
+        "next": "Resolve original four runtime defects before adding new features: event-aware counting (one per physical activation, suppress key repeat, no arbitrary time debounce), initial mobile pad reachability, keyboard focus/contrast during silence, exact NBSP source metadata. Wire verified local font assets and validate Arabic shaping. Re-run same Chromium supplemental regressions, full axe and Firefox/WebKit, real-origin storage/timer reload, physical mobile. Do not accept before evidence.",
+        "evidence": "Gemini v3 import as submitted: ZIP CRC and individual-file equality verified, two declared SHA-256s matched, all three Git blob hashes verified. Independent verifier 21/21, four viewports 56/56 targeted Chromium 144 checks, 16 screenshots. Supplemental failures reproduced: held Enter=3 vs 1; three activations below 120ms=1 vs 3 (two DOM clicks); count pad y=907.6875–987.6875 on 390x844; silence footer opacity 0.18 and button tabindex=0. Nine ordered recitation blocks exact; timing metadata NBSP differs. Browser navigation blocked; set_content with storage shim and synthetic clock, no real-origin persistence or full axe. v3 code and prior v2 branch preserved; not accepted.",
+        "at": 1796742681000,
+        "sourceActor": "Gemini",
+        "sourceVersion": "v3",
+        "previousCheckpoint": "e51ef7a084203beb21f095dcca7b1c3b68a59fc9"
       },
       "lastYield": {
         "actor": "ChatGPT",
-        "note": "Gemini v2 original artifact imported and verified; targeted Chromium tests passed, supplemental counting and source-whitespace defects remain. Yield for corrections and real-origin/axe/browser retest; do not accept.",
-        "at": 1796740105000
+        "note": "V3 imported unchanged and browser-tested. All four prior principal failures reproduce; no acceptance. Resume from this checkpoint and close those gates before adding features.",
+        "at": 1796742681000
       }
     },
     {
