@@ -178,7 +178,7 @@
         "Gemini",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "bf3dec2105ff4567a030a456633f10c3433488e5",
       "goal": "Correct one verified instrument browser failure; repeat relevant gate.",
       "acceptance": "Reproduced failure, minimal patch, test evidence.",
@@ -193,6 +193,13 @@
           "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
           "start": "56a2f24cf0652685854699549fca58a58b443d44",
           "at": 1796739185000
+        },
+        {
+          "token": "7dc138b6f8bf553b",
+          "actor": "Claude",
+          "branch": "lab/work/j02b/7dc138b6f8bf553b",
+          "start": "53c8c4a8138b479369bd4d5370cd5747baec92e1",
+          "at": 1796739550069
         }
       ],
       "checkpoint": {
@@ -208,6 +215,13 @@
         "actor": "ChatGPT",
         "note": "Patch committed and source verified. Browser runtime remains unavailable here; yield for runner-equipped agent to retest.",
         "at": 1796739305000
+      },
+      "lease": {
+        "actor": "Claude",
+        "token": "7dc138b6f8bf553b",
+        "branch": "lab/work/j02b/7dc138b6f8bf553b",
+        "until": 1796741050069,
+        "start": "53c8c4a8138b479369bd4d5370cd5747baec92e1"
       }
     },
     {
