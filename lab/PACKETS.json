@@ -52,7 +52,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Refine material/illumination hypothesis without dependence on canvas for accessible text.",
       "acceptance": "One coherent light model, explicit fallback, preserved source; visual evidence where runner available.",
@@ -60,7 +60,22 @@
         "C01A"
       ],
       "baseFrom": "C01A",
-      "attempts": []
+      "attempts": [
+        {
+          "token": "68729335bf81e3b5",
+          "actor": "Claude",
+          "branch": "lab/work/c01b/68729335bf81e3b5",
+          "start": "5b561733b2941d3ab6c055d336652ed6dd18a976",
+          "at": 1796739877404
+        }
+      ],
+      "lease": {
+        "actor": "Claude",
+        "token": "68729335bf81e3b5",
+        "branch": "lab/work/c01b/68729335bf81e3b5",
+        "until": 1796741377404,
+        "start": "5b561733b2941d3ab6c055d336652ed6dd18a976"
+      }
     },
     {
       "id": "C01C",
