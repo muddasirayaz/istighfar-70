@@ -22,8 +22,8 @@
      "inView": true,
      "otherStations": {
       "tahlil": [
-       754,
-       826,
+       755,
+       827,
        true
       ],
       "salawat": [
@@ -32,8 +32,8 @@
        true
       ],
       "muraqabah": [
-       677,
-       749,
+       678,
+       750,
        true
       ]
      },
@@ -61,8 +61,8 @@
        true
       ],
       "muraqabah": [
-       676,
-       748,
+       677,
+       749,
        true
       ]
      },
@@ -80,8 +80,8 @@
      "inView": true,
      "otherStations": {
       "tahlil": [
-       754,
-       826,
+       755,
+       827,
        true
       ],
       "salawat": [
@@ -119,13 +119,33 @@
        true
       ],
       "muraqabah": [
-       676,
-       748,
+       677,
+       749,
        false
       ]
      },
      "switchReach": false,
      "noHScroll": true
+    }
+   },
+   "tabAfterSwitch": {
+    "1280x720": {
+     "id": "tab-salawat",
+     "top": 8,
+     "bottom": 71,
+     "visible": true
+    },
+    "320x568": {
+     "id": "tab-salawat",
+     "top": 8,
+     "bottom": 64,
+     "visible": true
+    },
+    "390x844": {
+     "id": "tab-salawat",
+     "top": 212,
+     "bottom": 268,
+     "visible": true
     }
    },
    "pass": true
@@ -145,6 +165,11 @@
    ],
    "silence": true,
    "lowOpacityStops": [],
+   "focusAfterRecede": {
+    "press1_tabI_End": "muraq-toggle",
+    "press1_tabI_ArrowLeft": "muraq-toggle"
+   },
+   "focusNeverBody": true,
    "stillRunning": true,
    "pass": true,
    "errors": []

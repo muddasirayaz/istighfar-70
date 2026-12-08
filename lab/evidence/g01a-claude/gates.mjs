@@ -53,6 +53,14 @@ const pad = '[data-count-btn=istighfar]';
     m.switchReach = Object.values(m.otherStations).every(v => v[2]); m.noHScroll = m.docW <= w; r.sizes[`${w}x${h}`] = m;
     if (need) ok = ok && m.inView && m.noHScroll && m.switchReach && m.scrollYAtLoad === 0; await p.ctx.close();
   }
+  r.tabAfterSwitch = {};
+  for (const [w, h] of [[1280, 720], [320, 568], [390, 844]]) {
+    const p = await fresh({ width: w, height: h });
+    for (const k of ['tahlil', 'salawat', 'muraqabah']) { await p.evaluate(k => document.getElementById('tab-' + k).click(), k); await p.waitForTimeout(700); }
+    await p.focus('#tab-muraqabah'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700);
+    r.tabAfterSwitch[`${w}x${h}`] = await p.evaluate(() => { const t = document.activeElement.getBoundingClientRect(); return { id: document.activeElement.id, top: Math.round(t.top), bottom: Math.round(t.bottom), visible: t.top >= 0 && t.bottom <= innerHeight }; });
+    if (!r.tabAfterSwitch[`${w}x${h}`].visible) ok = false; await p.ctx.close();
+  }
   r.pass = ok; out.gates.G2_reach = r;
 }
 // G3 — during silence, no keyboard focus stop lands on a receded (low-opacity) control
@@ -71,8 +79,15 @@ const pad = '[data-count-btn=istighfar]';
     if (!s) continue; const k = s.id + '|' + s.label; if (seen.has(k)) break; seen.add(k); r.stops.push(s);
   }
   r.lowOpacityStops = r.stops.filter(s => s.op < 0.99);
+  r.focusAfterRecede = {};
+  for (const [name, steps] of [['press1_tabI_End', async q => { await q.keyboard.press('1'); await q.focus('#tab-istighfar'); await q.keyboard.press('End'); }],
+                               ['press1_tabI_ArrowLeft', async q => { await q.keyboard.press('1'); await q.focus('#tab-istighfar'); await q.keyboard.press('ArrowLeft'); }]]) {
+    await steps(p); await p.waitForTimeout(150);
+    r.focusAfterRecede[name] = await p.evaluate(() => (document.activeElement && document.activeElement.id) || document.activeElement.tagName);
+  }
+  r.focusNeverBody = Object.values(r.focusAfterRecede).every(v => v !== 'BODY');
   r.stillRunning = await p.evaluate(() => document.body.classList.contains('silence-active'));
-  r.pass = r.silence && r.stops.length > 0 && r.lowOpacityStops.length === 0;
+  r.pass = r.silence && r.stops.length > 0 && r.lowOpacityStops.length === 0 && r.focusNeverBody;
   r.errors = p.errs; await p.ctx.close(); out.gates.G3_silence_focus = r;
 }
 await b.close();

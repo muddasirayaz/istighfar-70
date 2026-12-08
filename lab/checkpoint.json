@@ -1,7 +1,7 @@
 {
  "id": "G01A",
  "actor": "Claude",
- "token": "86cc117c44a30352",
- "next": "Independent fresh review of this checkpoint; user/coordinator decision on exact source (byte-identical section required by relay judge vs verified text-node parity, which passes); 375x667 and physical iPhone check open; then finish.",
- "evidence": "Four v3 gates reproduced then closed on 3e58a43 lineage. G1 held Enter/Space 9->1, 3 fast clicks 1->3, 3 taps 1->3 (time debounce removed, auto-repeat guard). G2 pad 888-968 -> 699-771 at 390x844, 951-1031 -> 698-770 at 360x800. G3 Tab stop at opacity 0.18 -> 0 (inert receded chrome, single predicate). G4 NBSP restored; 23/23 source text nodes verbatim, two mutation controls fail correctly. Chromium/Firefox/WebKit all PASS; Gemini verifier 21/21; index.html untouched. axe 4.10.3 0 violations in 36 runs after label-in-name fix; real-origin reload keeps counts and running silence in 3 engines. Local baseline fonts wired verbatim; all 6 visible Arabic runs match HarfBuzz advance of the same font within 0.05% in 3 engines; no synthetic bold. Station switch reveals the new pad with minimal scroll (Salawat 861-933 -> 760-832 at 390x844), no scroll at load. Relay judge refuses the page (no byte-identical section). Evidence lab/evidence/g01a-claude/."
+ "token": "142afcf0e6ca6f5d",
+ "next": "Coordinator review of acceptance (separate functional HTML, exact source as text-node parity per owner decision 2026-12-08, three 100 counters, 3:00 timer). Open: physical iPhone check, 375x667 reach, small-text nits; G01B may build on this.",
+ "evidence": "Attempt 2 closes independent review findings on e62b5cb: Amiri-first Arabic (KFGQPC lost WebKit marks; ink gate now passes 3 engines and fails e62b5cb), focus never falls to body on recession, reveal keeps active tab on screen (8px at 1280x720 and 320x568), lining numerals, readout inside ring. Re-run 3 engines: gates G1-G3 pass, axe 0, reload persists, HarfBuzz advance match within 0.05%, parity 23/23 with NBSP and two mutation controls, verifier 21/21, index.html and fonts untouched. lab/evidence/g01a-claude/."
 }

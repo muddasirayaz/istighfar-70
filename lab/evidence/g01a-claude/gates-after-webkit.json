@@ -14,9 +14,9 @@
    "sizes": {
     "390x844": {
      "scrollYAtLoad": 0,
-     "padTop": 699,
-     "padBottom": 771,
-     "arTop": 423,
+     "padTop": 700,
+     "padBottom": 772,
+     "arTop": 424,
      "vh": 844,
      "sx": 0,
      "docW": 390,
@@ -28,8 +28,8 @@
        true
       ],
       "salawat": [
-       760,
-       832,
+       761,
+       833,
        true
       ],
       "muraqabah": [
@@ -45,7 +45,7 @@
      "scrollYAtLoad": 0,
      "padTop": 699,
      "padBottom": 771,
-     "arTop": 422,
+     "arTop": 423,
      "vh": 800,
      "sx": 0,
      "docW": 360,
@@ -57,8 +57,8 @@
        true
       ],
       "salawat": [
-       716,
-       788,
+       717,
+       789,
        true
       ],
       "muraqabah": [
@@ -72,9 +72,9 @@
     },
     "430x932": {
      "scrollYAtLoad": 0,
-     "padTop": 699,
-     "padBottom": 771,
-     "arTop": 423,
+     "padTop": 700,
+     "padBottom": 772,
+     "arTop": 424,
      "vh": 932,
      "sx": 0,
      "docW": 430,
@@ -103,7 +103,7 @@
      "scrollYAtLoad": 0,
      "padTop": 699,
      "padBottom": 771,
-     "arTop": 422,
+     "arTop": 423,
      "vh": 667,
      "sx": 0,
      "docW": 375,
@@ -115,8 +115,8 @@
        true
       ],
       "salawat": [
-       583,
-       655,
+       584,
+       656,
        true
       ],
       "muraqabah": [
@@ -127,6 +127,26 @@
      },
      "switchReach": false,
      "noHScroll": true
+    }
+   },
+   "tabAfterSwitch": {
+    "1280x720": {
+     "id": "tab-salawat",
+     "top": 8,
+     "bottom": 70,
+     "visible": true
+    },
+    "320x568": {
+     "id": "tab-salawat",
+     "top": 9,
+     "bottom": 64,
+     "visible": true
+    },
+    "390x844": {
+     "id": "tab-salawat",
+     "top": 214,
+     "bottom": 269,
+     "visible": true
     }
    },
    "pass": true
@@ -156,6 +176,11 @@
    ],
    "silence": true,
    "lowOpacityStops": [],
+   "focusAfterRecede": {
+    "press1_tabI_End": "muraq-toggle",
+    "press1_tabI_ArrowLeft": "muraq-toggle"
+   },
+   "focusNeverBody": true,
    "stillRunning": true,
    "pass": true,
    "errors": []

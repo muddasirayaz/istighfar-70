@@ -14,17 +14,17 @@
    "sizes": {
     "390x844": {
      "scrollYAtLoad": 0,
-     "padTop": 700,
-     "padBottom": 772,
-     "arTop": 423,
+     "padTop": 701,
+     "padBottom": 773,
+     "arTop": 424,
      "vh": 844,
      "sx": 0,
      "docW": 390,
      "inView": true,
      "otherStations": {
       "tahlil": [
-       753,
-       825,
+       754,
+       826,
        true
       ],
       "salawat": [
@@ -33,8 +33,8 @@
        true
       ],
       "muraqabah": [
-       676,
-       748,
+       677,
+       749,
        true
       ]
      },
@@ -43,9 +43,9 @@
     },
     "360x800": {
      "scrollYAtLoad": 0,
-     "padTop": 699,
-     "padBottom": 771,
-     "arTop": 422,
+     "padTop": 700,
+     "padBottom": 772,
+     "arTop": 423,
      "vh": 800,
      "sx": 0,
      "docW": 360,
@@ -62,8 +62,8 @@
        true
       ],
       "muraqabah": [
-       675,
-       747,
+       676,
+       748,
        true
       ]
      },
@@ -72,27 +72,27 @@
     },
     "430x932": {
      "scrollYAtLoad": 0,
-     "padTop": 700,
-     "padBottom": 772,
-     "arTop": 423,
+     "padTop": 701,
+     "padBottom": 773,
+     "arTop": 424,
      "vh": 932,
      "sx": 0,
      "docW": 430,
      "inView": true,
      "otherStations": {
       "tahlil": [
-       753,
-       825,
+       754,
+       826,
        true
       ],
       "salawat": [
-       824,
-       896,
+       825,
+       897,
        true
       ],
       "muraqabah": [
-       689,
-       761,
+       690,
+       762,
        true
       ]
      },
@@ -101,9 +101,9 @@
     },
     "375x667": {
      "scrollYAtLoad": 0,
-     "padTop": 699,
-     "padBottom": 771,
-     "arTop": 422,
+     "padTop": 700,
+     "padBottom": 772,
+     "arTop": 423,
      "vh": 667,
      "sx": 0,
      "docW": 375,
@@ -127,6 +127,26 @@
      },
      "switchReach": true,
      "noHScroll": true
+    }
+   },
+   "tabAfterSwitch": {
+    "1280x720": {
+     "id": "tab-salawat",
+     "top": 8,
+     "bottom": 69,
+     "visible": true
+    },
+    "320x568": {
+     "id": "tab-salawat",
+     "top": 8,
+     "bottom": 63,
+     "visible": true
+    },
+    "390x844": {
+     "id": "tab-salawat",
+     "top": 213,
+     "bottom": 268,
+     "visible": true
     }
    },
    "pass": true
@@ -156,6 +176,11 @@
    ],
    "silence": true,
    "lowOpacityStops": [],
+   "focusAfterRecede": {
+    "press1_tabI_End": "muraq-toggle",
+    "press1_tabI_ArrowLeft": "muraq-toggle"
+   },
+   "focusNeverBody": true,
    "stillRunning": true,
    "pass": true,
    "errors": []

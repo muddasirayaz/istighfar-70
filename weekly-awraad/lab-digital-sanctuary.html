@@ -221,7 +221,7 @@
    ========================================================================== */
 
 :root {
-  --font-ar: 'KFGQPC Uthmanic Script HAFS', 'Amiri', 'Scheherazade New', 'Geeza Pro', 'Arabic Typesetting', 'Traditional Arabic', serif;
+  --font-ar: 'Amiri', 'KFGQPC Uthmanic Script HAFS', 'Scheherazade New', 'Geeza Pro', 'Arabic Typesetting', 'Traditional Arabic', serif;
   --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --ar-scale: 1;
@@ -526,7 +526,7 @@ html[data-chrome="receded"] .sanctuary-footer {
 .heading-ar {
   font-family: var(--font-ar);
   font-size: clamp(1.2rem, 3.8vw, 1.55rem);
-  font-weight: 400; /* the Madinah face ships one weight: no synthetic bold on Arabic */
+  font-weight: 700; /* Amiri ships a real 700 (as production's heading); no synthesis */
   line-height: 1.55;
   color: var(--ink);
 }
@@ -867,7 +867,7 @@ html[data-attention="contemplation"] .translit { display: none; }
   font-size: clamp(2.25rem, 6vw, 2.75rem);
   font-weight: 500;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--ink);
 }
 
@@ -877,7 +877,10 @@ html[data-attention="contemplation"] .translit { display: none; }
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  max-width: 60%;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .station-card.is-complete .compass-sub { color: var(--gold); font-weight: 600; }
@@ -1085,7 +1088,7 @@ body.silence-active .breath-star {
   font-family: var(--font-display);
   font-size: clamp(2.3rem, 6.5vw, 2.9rem);
   font-weight: 400;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: 0.04em;
   color: var(--ink);
   transition: opacity 0.4s ease;
@@ -1155,6 +1158,7 @@ body.silence-active .breath-star {
   .tab-name { font-size: 0.7rem; }
   .station-card { padding: 0.75rem 0.7rem; gap: 0.55rem; }
   .compass-wrap { width: 132px; height: 132px; }
+  .compass-sub { font-size: 0.6rem; letter-spacing: 0.06em; }
   .tap-pad { min-height: 72px; }
 }
 @media (max-width: 380px) {
@@ -2114,7 +2118,6 @@ body.silence-active .breath-star {
   /* Navigation, Strict WAI-ARIA 1.2 View Semantics & Folio Scroll-Sync */
   function syncAriaSemantics() {
     document.documentElement.setAttribute('data-active-station', state.activeStation);
-    applyChromeRecession();
     var nav = document.getElementById('station-nav');
     var isChamber = state.view === 'chamber';
     if (nav) {
@@ -2145,6 +2148,7 @@ body.silence-active .breath-star {
         else card.setAttribute('role', 'region');
       }
     });
+    applyChromeRecession(); /* last: the silence toggle must be visible before focus moves to it */
   }
 
   function setupFolioObserver() {
@@ -2189,6 +2193,8 @@ body.silence-active .breath-star {
     var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     var r = ctrl.getBoundingClientRect();
     var over = r.bottom + 12 - vh;
+    var tab = document.getElementById('tab-' + stationKey);
+    if (tab) over = Math.min(over, tab.getBoundingClientRect().top - 8);
     if (over > 0 && r.top - over >= 0) {
       window.scrollBy({ top: over, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
