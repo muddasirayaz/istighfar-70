@@ -203,13 +203,13 @@
         }
       ],
       "checkpoint": {
-        "sha": "53c8c4a8138b479369bd4d5370cd5747baec92e1",
-        "branch": "lab/work/j02b/9c7e8a1206d3b4f1",
-        "actor": "ChatGPT",
-        "token": "9c7e8a1206d3b4f1",
-        "next": "Run the same Claude three-engine browser matrix against this checkpoint, including actual user mode-control click, visual keyboard focus, 320px dock clearance, portrait/landscape, 200% zoom and long text. If the reading anchor still moves, inspect real viewport rectangles and fix before finishing.",
-        "evidence": "CSS-only reachability patch targeting <=779px: persistent bottom mode dock, safe-area padding, responsive grid, 44px targets, bottom scroll clearance. Static checks: byte-identical Daily Wird section and exact unchanged inline JavaScript against tested bf3dec2. Browser retest not performed here; prior runner restriction remains. Claude report confirms 9 mobile/tablet reachability failures, not anchor algorithm failure. No claim of resolved browser gate. Source and production unchanged.",
-        "at": 1796739305000
+        "sha": "e57e9c22f3933c2168b988ea6f5a18722b7cfae9",
+        "branch": "lab/work/j02b/7dc138b6f8bf553b",
+        "actor": "Claude",
+        "token": "7dc138b6f8bf553b",
+        "next": "Run the relay judge (instrument adapter) on this checkpoint in three engines and finish with the report; then coordinator review.",
+        "evidence": "Retested ChatGPT's reachability patch 53c8c4a with lab/judge/evidence/j02b/j02b_check.py (real Playwright click on each mode from a mid-page anchor, keyboard Tab focus ring inside dock and viewport, every control and the footer clear of the dock, dock <=40% of viewport, largest type with no overflow and anchor kept; 320x640, 390x844, 844x390 landscape, 768x1024, 720x450@2x = 1440x900 at 200% zoom, 1440x900). On 53c8c4a Chromium: 29/30, anchor holds in every mode; reproduced failure: at 320 px the footer stays under the fixed dock (foot 569-628, dock top 531) because the later max-width:380px rule resets .shell padding. Minimal patch: that rule keeps 12px sides and the dock clearance (1 line). After patch: 90/90 in Chromium 158, Firefox 155, WebKit 26.6.",
+        "at": 1796739673314
       },
       "lastYield": {
         "actor": "ChatGPT",
