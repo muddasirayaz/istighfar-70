@@ -406,6 +406,39 @@
         "next": "Run lab/full-publication/judge.py --engine all in full repo checkout, verify long Arabic blocks and original renderer/glyph fallbacks, all counters, Lane gloss, actual zoom, physical devices, axe and baseline comparison. Report first failing gate, not score alone. Preserve source. No deployment.",
         "evidence": "Exact full <main> of pinned index, seven sections, 175 Arabic blocks, 25 repetition targets, 67 couplets, stable keys. Static/pure JS checks 14/14, original index blob unchanged. Browser harness committed but not executed. Existing original glyph and lexicon engine preserved; not full-source typography certification. Colophon describes representative passages of 140-page source. See lab/full-publication/HANDOFF.md and JUDGE.md."
       }
+    },
+    {
+      "id": "A01X",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "review",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Seven Thresholds — data-derived architectural entrance and full-publication editorial composition",
+      "acceptance": "Exact original main; atlas generated from actual section structure, responsive and keyboard navigable; independently evaluate whether it improves orientation. No production promotion.",
+      "depends": [],
+      "attempts": [
+        {
+          "token": "2736c9a5ab95018d",
+          "actor": "ChatGPT",
+          "branch": "lab/seven-thresholds",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796749879000,
+          "reason": "Owner-authorized independent creative experiment; isolated from F01A"
+        }
+      ],
+      "checkpoint": {
+        "sha": "ad335df5b47be73437eeb2e5a010df456a343c73",
+        "branch": "lab/seven-thresholds",
+        "actor": "ChatGPT",
+        "token": "2736c9a5ab95018d",
+        "at": 1796749879000,
+        "next": "Review aesthetic and navigation value against original contents. Test all links, real assets and origin, glyph fidelity, axe, dark mode, native Safari/Chrome, zoom and existing ritual controls. Merge only justified improvements with F01A after review.",
+        "evidence": "Exact full main; 175 data-derived marks in seven section links, matching header motifs, responsive atlas and return control. Final exact blob 2736c9a5ab95018d74a1e8f60ac9bb432227ee9f passed 45/45 targeted Chromium checks at five viewports; no observed pageerrors. Visual inspection led to removal of overlapping original decorative header. Direct injection, storage shim, missing repo assets; Arabic absent in local section capture, no devotional rendering or full accessibility certification. See lab/seven-thresholds/HANDOFF.md and report.json. Original index and production unchanged."
+      }
     }
   ]
 }
