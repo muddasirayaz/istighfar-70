@@ -103,12 +103,27 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Build independent spatial sanctuary Daily Wird specimen.",
       "acceptance": "Separate functional HTML, exact source, three counters and timer. No inspection of other challenger visual designs before checkpoint.",
       "depends": [],
-      "attempts": []
+      "attempts": [
+        {
+          "token": "4fa7c108b629de35",
+          "actor": "ChatGPT",
+          "branch": "lab/work/g01a/4fa7c108b629de35",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796740001000
+        }
+      ],
+      "lease": {
+        "actor": "ChatGPT",
+        "token": "4fa7c108b629de35",
+        "branch": "lab/work/g01a/4fa7c108b629de35",
+        "until": 1796741501000,
+        "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd"
+      }
     },
     {
       "id": "G01B",
