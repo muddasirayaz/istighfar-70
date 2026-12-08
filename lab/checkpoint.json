@@ -1,7 +1,7 @@
 {
- "id": "J02A",
- "actor": "Claude",
- "token": "c02e0ec963844108",
- "next": "J02B: make the instrument's mode controls reachable from the reading position below 780 px (sticky/fixed), keep the anchor logic, rerun mode_switch_keeps_reading_anchor on 3 engines. Coordinator: consider splitting that check into logic vs reachability and whitelisting same-origin blob: URLs.",
- "evidence": "Ran the pinned judge (relay lab/judge/run.py @ 44d9faa, unmodified, --adapter instrument) on bf3dec2 lab-instrument.html (blob e6092abb, verified) from a local checkout with all fonts: Chromium 158 / Firefox 155 / WebKit 26.6 x 320/390/768/1440, Playwright 1.63.0 (pin 1.51.0, deviation recorded), axe 4.10.3. Result 170/180: static source + mutation controls pass; counters/undo/reset/timer/resume/axe pass. Failures: mode_switch_keeps_reading_anchor on all 9 profiles <=768 px - diagnosed (instrument-anchor-diagnosis.py/.txt): anchoring logic correct (no-scroll click holds: Chromium 390 tahlil 87-440 around 211), but mode controls are not sticky below 780 px so reaching them moves the reader (scrollY 1036 before click). Also baseline_load_and_screenshot WebKit 768 = the baseline's section never settles (reproduced in baseline-only run). Baseline 98dfcec also judged with a separately implemented adapter (148/192: held Enter over-counts; silence lost on reload; two judge artefacts identified). Evidence: lab/judge/evidence/j02 (report.json per run, WebP screenshots with original SHA-256 manifest, README). Adapter registry hook: lab/judge/run.py.adapter-hook.patch. No production or main changes; no CI triggered."
+  "id": "J02B",
+  "actor": "ChatGPT",
+  "token": "9c7e8a1206d3b4f1",
+  "next": "Run the same Claude three-engine browser matrix against this checkpoint, including actual user mode-control click, visual keyboard focus, 320px dock clearance, portrait/landscape, 200% zoom and long text. If the reading anchor still moves, inspect real viewport rectangles and fix before finishing.",
+  "evidence": "CSS-only reachability patch targeting <=779px: persistent bottom mode dock, safe-area padding, responsive grid, 44px targets, bottom scroll clearance. Static checks: byte-identical Daily Wird section and exact unchanged inline JavaScript against tested bf3dec2. Browser retest not performed here; prior runner restriction remains. Claude report confirms 9 mobile/tablet reachability failures, not anchor algorithm failure. No claim of resolved browser gate. Source and production unchanged."
 }
