@@ -1,0 +1,82 @@
+{
+  "packet": "G01A",
+  "version": "v3",
+  "source": "Gemini Drive checkpoint",
+  "baseline": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+  "previousCheckpoint": "e51ef7a084203beb21f095dcca7b1c3b68a59fc9",
+  "sha256": {
+    "html": "c19333fab1da1a88879d2ad95effcfdf0bb0f400f7ab9b918f698f1d78fe4450",
+    "verifier": "665dc55a01183c94e9da4f7cdbfbf0f0d9df83d20fba578e1dc8f93dc84bf28e",
+    "handoff": "1a358c3ea333e5813b7ba6f7767cda6f09609e3b262e857af3c0b4ed2b225f1b",
+    "zip": "c4b58ac02d4429f325d003b3b68ec1e336c6a210a8b42c0c258492231fc2d291"
+  },
+  "gitBlobs": {
+    "weekly-awraad/lab-digital-sanctuary.html": "c263e8c006a2093e1231facca7661c8ed18daaa5",
+    "lab/verify_digital_sanctuary.py": "182bd62d22526ec7aa1a11635a60062210a31115",
+    "lab/HANDOFF-gemini.md": "fe918b4d9af82bbd42acab5d9c422485d27a4f79"
+  },
+  "static": {
+    "pass": 21,
+    "total": 21
+  },
+  "chromium": {
+    "version": "144.0.7559.96",
+    "mode": "set_content with storage shim",
+    "profiles": [
+      {
+        "viewport": [
+          360,
+          800
+        ],
+        "pass": 14,
+        "total": 14
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "pass": 14,
+        "total": 14
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "pass": 14,
+        "total": 14
+      },
+      {
+        "viewport": [
+          1280,
+          900
+        ],
+        "pass": 14,
+        "total": 14
+      }
+    ],
+    "screenshots": 16
+  },
+  "supplemental": {
+    "heldEnter": {
+      "actual": 3,
+      "expected": 1
+    },
+    "rapidActivations": {
+      "actual": 1,
+      "expected": 3,
+      "method": "one actual click, two DOM clicks"
+    },
+    "initialCountPad": {
+      "top": 907.6875,
+      "bottom": 987.6875,
+      "viewport": 844
+    },
+    "silenceFooter": {
+      "opacity": 0.18,
+      "resetTabindex": 0
+    }
+  },
+  "accepted": false
+}
