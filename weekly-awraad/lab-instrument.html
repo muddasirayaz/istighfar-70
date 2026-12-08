@@ -22,7 +22,7 @@
   .controls:not([hidden]){grid-template-columns:repeat(5,minmax(0,1fr))}
   .controls button,.controls button#smaller,.controls button#larger{grid-column:span 1}
 }
-@media(max-width:380px){.shell{padding:12px}.ar{font-size:calc(1.8rem*var(--scale))}}
+@media(max-width:380px){.shell{padding:12px 12px calc(9rem + env(safe-area-inset-bottom,0px))}.ar{font-size:calc(1.8rem*var(--scale))}}
 @media print{.rail,.controls,.count-panel,.muraqabah-btn,.foot{display:none}.shell{display:block}.translit,.transl{display:block!important}.ar{color:#000}}
 </style></head><body><div class="shell"><aside class="rail"><span class="eyebrow">Experimental study / 01</span><h1>Instrument<br>for attention.</h1><p class="note">A typography-first challenger. Daily Wird specimen only; not a replacement for the complete publication.</p><nav><a href="index.html">Return to baseline edition</a></nav><div id="controls" class="controls" hidden aria-label="Reading modes"><button data-mode="practice" aria-pressed="true">Practice</button><button data-mode="recitation" aria-pressed="false">Recite</button><button data-mode="understanding" aria-pressed="false">Understand</button><button id="smaller" aria-label="Smaller Arabic type">A−</button><button id="larger" aria-label="Larger Arabic type">A+</button></div><p id="storage-status" class="status" role="status"></p></aside><main id="main">
 <!-- IMMUTABLE DAILY SPECIMEN BEGIN -->

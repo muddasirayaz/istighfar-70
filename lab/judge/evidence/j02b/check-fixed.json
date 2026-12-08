@@ -1,0 +1,1757 @@
+{
+ "url": "weekly-awraad/lab-instrument.html",
+ "results": [
+  {
+   "engine": "chromium",
+   "viewport": [
+    320,
+    640
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 39,
+       "bottom": 386,
+       "y": 160,
+       "scrollY_before": 980,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 76,
+       "bottom": 314,
+       "y": 160,
+       "scrollY_before": 852,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 13,
+       "bottom": 437,
+       "y": 160,
+       "scrollY_before": 729,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 105,
+       "t": 533,
+       "r": 215,
+       "b": 591
+      },
+      "dock": {
+       "l": 0,
+       "t": 531,
+       "r": 320,
+       "b": 640
+      },
+      "vw": 320,
+      "vh": 640,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 496,
+      "dockTop": 531,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 256,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 27,
+       "bottom": 408,
+       "y": 160
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "chromium",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 87,
+       "bottom": 440,
+       "y": 211,
+       "scrollY_before": 917,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 126,
+       "bottom": 370,
+       "y": 211,
+       "scrollY_before": 813,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 61,
+       "bottom": 491,
+       "y": 211,
+       "scrollY_before": 666,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 128.328125,
+       "t": 737,
+       "r": 261.65625,
+       "b": 795
+      },
+      "dock": {
+       "l": 0,
+       "t": 735,
+       "r": 390,
+       "b": 844
+      },
+      "vw": 390,
+      "vh": 844,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 700,
+      "dockTop": 735,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 338,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 74,
+       "bottom": 465,
+       "y": 211
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "chromium",
+   "viewport": [
+    844,
+    390
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -11,
+       "bottom": 300,
+       "y": 98,
+       "scrollY_before": 587,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -2,
+       "bottom": 272,
+       "y": 98,
+       "scrollY_before": 587,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -11,
+       "bottom": 300,
+       "y": 98,
+       "scrollY_before": 564,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 122.6875,
+       "t": 295.0625,
+       "r": 211.09375,
+       "b": 353.453125
+      },
+      "dock": {
+       "l": 33.75,
+       "t": 302.0625,
+       "r": 258.75,
+       "b": 448.015625
+      },
+      "vw": 844,
+      "vh": 390,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 156,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -10,
+       "bottom": 300,
+       "y": 98
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "chromium",
+   "viewport": [
+    768,
+    1024
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 126,
+       "bottom": 496,
+       "y": 256,
+       "scrollY_before": 920,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 164,
+       "bottom": 425,
+       "y": 256,
+       "scrollY_before": 817,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 101,
+       "bottom": 547,
+       "y": 256,
+       "scrollY_before": 669,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 154.59375,
+       "t": 965,
+       "r": 314.1875,
+       "b": 1023
+      },
+      "dock": {
+       "l": 0,
+       "t": 963,
+       "r": 768,
+       "b": 1024
+      },
+      "vw": 768,
+      "vh": 1024,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 880,
+      "dockTop": 963,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 410,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 113,
+       "bottom": 522,
+       "y": 256
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "chromium",
+   "viewport": [
+    720,
+    450
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -14,
+       "bottom": 347,
+       "y": 113,
+       "scrollY_before": 1046,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 25,
+       "bottom": 277,
+       "y": 113,
+       "scrollY_before": 942,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -40,
+       "bottom": 398,
+       "y": 113,
+       "scrollY_before": 795,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 145,
+       "t": 391,
+       "r": 295,
+       "b": 449
+      },
+      "dock": {
+       "l": 0,
+       "t": 389,
+       "r": 720,
+       "b": 450
+      },
+      "vw": 720,
+      "vh": 450,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 306,
+      "dockTop": 389,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 180,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -27,
+       "bottom": 372,
+       "y": 113
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "chromium",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 101,
+       "bottom": 455,
+       "y": 225,
+       "scrollY_before": 596,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 100,
+       "bottom": 461,
+       "y": 225,
+       "scrollY_before": 585,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 99,
+       "bottom": 460,
+       "y": 225,
+       "scrollY_before": 596,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 146.53125,
+       "t": 426.234375,
+       "r": 234.9375,
+       "b": 484.625
+      },
+      "dock": {
+       "l": 57.59375,
+       "t": 433.234375,
+       "r": 282.59375,
+       "b": 579.1875
+      },
+      "vw": 1440,
+      "vh": 900,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 360,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 101,
+       "bottom": 455,
+       "y": 225
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    320,
+    640
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 38,
+       "bottom": 387,
+       "y": 160,
+       "scrollY_before": 983,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 76,
+       "bottom": 316,
+       "y": 160,
+       "scrollY_before": 855,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 12,
+       "bottom": 438,
+       "y": 160,
+       "scrollY_before": 732,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 105,
+       "t": 533,
+       "r": 215,
+       "b": 591
+      },
+      "dock": {
+       "l": 0,
+       "t": 531,
+       "r": 320,
+       "b": 640
+      },
+      "vw": 320,
+      "vh": 640,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 496,
+      "dockTop": 531,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 256,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 27,
+       "bottom": 410,
+       "y": 160
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 88,
+       "bottom": 443,
+       "y": 211,
+       "scrollY_before": 919,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 126,
+       "bottom": 372,
+       "y": 211,
+       "scrollY_before": 815.4666748046875,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 61,
+       "bottom": 493,
+       "y": 211,
+       "scrollY_before": 668.4666748046875,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 128.3333282470703,
+       "t": 737,
+       "r": 261.6666717529297,
+       "b": 795
+      },
+      "dock": {
+       "l": 0,
+       "t": 735,
+       "r": 390,
+       "b": 844
+      },
+      "vw": 390,
+      "vh": 844,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 700,
+      "dockTop": 735,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 338,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 75,
+       "bottom": 467,
+       "y": 211
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    844,
+    390
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -11,
+       "bottom": 301,
+       "y": 98,
+       "scrollY_before": 590,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -156,
+       "bottom": 120,
+       "y": 98,
+       "scrollY_before": 590,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -11,
+       "bottom": 302,
+       "y": 98,
+       "scrollY_before": 566.2666625976562,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 122.68333435058594,
+       "t": 295.08331298828125,
+       "r": 211.11666870117188,
+       "b": 353.4833221435547
+      },
+      "dock": {
+       "l": 33.75,
+       "t": 302.08331298828125,
+       "r": 258.75,
+       "b": 448.08331298828125
+      },
+      "vw": 844,
+      "vh": 390,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 156,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -11,
+       "bottom": 301,
+       "y": 98
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    768,
+    1024
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 126,
+       "bottom": 498,
+       "y": 256,
+       "scrollY_before": 923,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 165,
+       "bottom": 428,
+       "y": 256,
+       "scrollY_before": 819.4666748046875,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 102,
+       "bottom": 550,
+       "y": 256,
+       "scrollY_before": 671.4666748046875,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 154.60000610351562,
+       "t": 965,
+       "r": 314.1999969482422,
+       "b": 1023
+      },
+      "dock": {
+       "l": 0,
+       "t": 963,
+       "r": 768,
+       "b": 1024
+      },
+      "vw": 768,
+      "vh": 1024,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 880,
+      "dockTop": 963,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 410,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 112,
+       "bottom": 523,
+       "y": 256
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    720,
+    450
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -14,
+       "bottom": 349,
+       "y": 113,
+       "scrollY_before": 1049,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 25,
+       "bottom": 279,
+       "y": 113,
+       "scrollY_before": 944.4666748046875,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -39,
+       "bottom": 401,
+       "y": 113,
+       "scrollY_before": 797.4000244140625,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 145,
+       "t": 391,
+       "r": 295,
+       "b": 449
+      },
+      "dock": {
+       "l": 0,
+       "t": 389,
+       "r": 720,
+       "b": 450
+      },
+      "vw": 720,
+      "vh": 450,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 306,
+      "dockTop": 389,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 180,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -28,
+       "bottom": 373,
+       "y": 113
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "firefox",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 101,
+       "bottom": 457,
+       "y": 225,
+       "scrollY_before": 598,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 99,
+       "bottom": 462,
+       "y": 225,
+       "scrollY_before": 588,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 99,
+       "bottom": 462,
+       "y": 225,
+       "scrollY_before": 598,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 146.53334045410156,
+       "t": 426.41668701171875,
+       "r": 234.96665954589844,
+       "b": 484.8166809082031
+      },
+      "dock": {
+       "l": 57.600006103515625,
+       "t": 433.41668701171875,
+       "r": 282.6000061035156,
+       "b": 579.4166870117188
+      },
+      "vw": 1440,
+      "vh": 900,
+      "label": "Recite"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 360,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 100,
+       "bottom": 457,
+       "y": 225
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    320,
+    640
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 38,
+       "bottom": 389,
+       "y": 160,
+       "scrollY_before": 985,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 77,
+       "bottom": 317,
+       "y": 160,
+       "scrollY_before": 857,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 13,
+       "bottom": 441,
+       "y": 160,
+       "scrollY_before": 731,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 5,
+       "t": 533,
+       "r": 115,
+       "b": 591
+      },
+      "dock": {
+       "l": 0,
+       "t": 531,
+       "r": 320,
+       "b": 640
+      },
+      "vw": 320,
+      "vh": 640,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 496,
+      "dockTop": 531,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 256,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 26,
+       "bottom": 411,
+       "y": 160
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 87,
+       "bottom": 444,
+       "y": 211,
+       "scrollY_before": 921,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 126,
+       "bottom": 372,
+       "y": 211,
+       "scrollY_before": 818,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 61,
+       "bottom": 495,
+       "y": 211,
+       "scrollY_before": 668,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 5,
+       "t": 737,
+       "r": 138.328125,
+       "b": 795
+      },
+      "dock": {
+       "l": 0,
+       "t": 735,
+       "r": 390,
+       "b": 844
+      },
+      "vw": 390,
+      "vh": 844,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 700,
+      "dockTop": 735,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 109,
+      "limit": 338,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 73,
+       "bottom": 468,
+       "y": 211
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 109
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    844,
+    390
+   ],
+   "dpr": 3,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -12,
+       "bottom": 302,
+       "y": 98,
+       "scrollY_before": 592,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -3,
+       "bottom": 273,
+       "y": 98,
+       "scrollY_before": 592,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -11,
+       "bottom": 303,
+       "y": 98,
+       "scrollY_before": 566,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 26.75,
+       "t": 295.03125,
+       "r": 130.296875,
+       "b": 353.421875
+      },
+      "dock": {
+       "l": 33.75,
+       "t": 302.03125,
+       "r": 258.75,
+       "b": 447.984375
+      },
+      "vw": 844,
+      "vh": 390,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 156,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -11,
+       "bottom": 303,
+       "y": 98
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    768,
+    1024
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 126,
+       "bottom": 500,
+       "y": 256,
+       "scrollY_before": 924,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 165,
+       "bottom": 428,
+       "y": 256,
+       "scrollY_before": 821,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 101,
+       "bottom": 551,
+       "y": 256,
+       "scrollY_before": 671,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 5,
+       "t": 965,
+       "r": 164.59375,
+       "b": 1023
+      },
+      "dock": {
+       "l": 0,
+       "t": 963,
+       "r": 768,
+       "b": 1024
+      },
+      "vw": 768,
+      "vh": 1024,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 880,
+      "dockTop": 963,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 410,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 112,
+       "bottom": 525,
+       "y": 256
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    720,
+    450
+   ],
+   "dpr": 2,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": -15,
+       "bottom": 350,
+       "y": 113,
+       "scrollY_before": 1051,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 25,
+       "bottom": 279,
+       "y": 113,
+       "scrollY_before": 947,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": -40,
+       "bottom": 402,
+       "y": 113,
+       "scrollY_before": 797,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 5,
+       "t": 391,
+       "r": 155,
+       "b": 449
+      },
+      "dock": {
+       "l": 0,
+       "t": 389,
+       "r": 720,
+       "b": 450
+      },
+      "vw": 720,
+      "vh": 450,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": {
+      "covered": [],
+      "footBottom": 306,
+      "dockTop": 389,
+      "footClear": true
+     }
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 61,
+      "limit": 180,
+      "pos": "fixed"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": -28,
+       "bottom": 375,
+       "y": 113
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 61
+     }
+    }
+   },
+   "errors": []
+  },
+  {
+   "engine": "webkit",
+   "viewport": [
+    1440,
+    900
+   ],
+   "dpr": 1,
+   "checks": {
+    "real_click_each_mode_keeps_anchor": {
+     "pass": true,
+     "detail": [
+      {
+       "top": 101,
+       "bottom": 459,
+       "y": 225,
+       "scrollY_before": 598,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 99,
+       "bottom": 463,
+       "y": 225,
+       "scrollY_before": 590,
+       "pressed": "true",
+       "holds": true
+      },
+      {
+       "top": 98,
+       "bottom": 462,
+       "y": 225,
+       "scrollY_before": 598,
+       "pressed": "true",
+       "holds": true
+      }
+     ]
+    },
+    "keyboard_focus_ring_visible_and_unclipped": {
+     "pass": true,
+     "detail": {
+      "style": "solid",
+      "width": "3px",
+      "offset": "4px",
+      "ring": {
+       "l": 50.59375,
+       "t": 426.234375,
+       "r": 154.140625,
+       "b": 484.625
+      },
+      "dock": {
+       "l": 57.59375,
+       "t": 433.234375,
+       "r": 282.59375,
+       "b": 579.1875
+      },
+      "vw": 1440,
+      "vh": 900,
+      "label": "Practice"
+     }
+    },
+    "nothing_left_under_dock": {
+     "pass": true,
+     "detail": "dock not fixed at this width (sticky rail)"
+    },
+    "dock_at_most_40pct_of_viewport": {
+     "pass": true,
+     "detail": {
+      "dock_h": 146,
+      "limit": 360,
+      "pos": "static"
+     }
+    },
+    "largest_type_no_overflow_anchor_kept": {
+     "pass": true,
+     "detail": {
+      "anchor": {
+       "top": 101,
+       "bottom": 459,
+       "y": 225
+      },
+      "overflow": {
+       "page": 0,
+       "ar": [
+        0,
+        0,
+        0
+       ]
+      },
+      "dock_h": 146
+     }
+    }
+   },
+   "errors": []
+  }
+ ]
+}
