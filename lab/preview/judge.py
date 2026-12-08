@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path.cwd()
 BASE="98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd"
-MODS=["translation","references","rhythm","jadwal","arrival","silence"]
+MODS=["translation","references","rhythm","jadwal","arrival","silence","pending"]
 def main(x):return x[x.index(b"<main"):x.rindex(b"</main>")+7]
 def run():
     p=argparse.ArgumentParser();p.add_argument("--engine",choices=["chromium","firefox","webkit"],default="chromium");p.add_argument("--all-sections",action="store_true");a=p.parse_args()
@@ -32,7 +32,7 @@ def run():
                             page.evaluate("(id)=>document.getElementById(id).scrollIntoView({block:'start',behavior:'instant'})",s);page.wait_for_timeout(1200)
                             page.screenshot(path=str(out/f"{a.engine}-{w}x{h}-{prefix}-{s}.png"),timeout=20000,animations="disabled")
                             fit=page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
-                            actual=page.evaluate("()=>['translation','references','rhythm','jadwal','arrival','silence'].filter(k=>document.documentElement.getAttribute('data-lab-'+k)==='on')")
+                            actual=page.evaluate("()=>['translation','references','rhythm','jadwal','arrival','silence','pending'].filter(k=>document.documentElement.getAttribute('data-lab-'+k)==='on')")
                             results.append(dict(viewport=[w,h],modules=flags,section=s,fit=fit,flags_exact=actual==flags,withheld=page.locator(".zw-withheld").count(),errors=list(errors),http=list(http),failed=list(failed)))
                     except Exception as e:results.append(dict(viewport=[w,h],modules=flags,runner_error=str(e)[:2000]))
                     finally:ctx.close()

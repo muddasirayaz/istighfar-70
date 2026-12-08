@@ -1,0 +1,541 @@
+{
+  "tests": [
+    {
+      "name": "flag combination 0",
+      "pass": true
+    },
+    {
+      "name": "flag combination 1",
+      "pass": true
+    },
+    {
+      "name": "flag combination 2",
+      "pass": true
+    },
+    {
+      "name": "flag combination 3",
+      "pass": true
+    },
+    {
+      "name": "flag combination 4",
+      "pass": true
+    },
+    {
+      "name": "flag combination 5",
+      "pass": true
+    },
+    {
+      "name": "flag combination 6",
+      "pass": true
+    },
+    {
+      "name": "flag combination 7",
+      "pass": true
+    },
+    {
+      "name": "flag combination 8",
+      "pass": true
+    },
+    {
+      "name": "flag combination 9",
+      "pass": true
+    },
+    {
+      "name": "flag combination 10",
+      "pass": true
+    },
+    {
+      "name": "flag combination 11",
+      "pass": true
+    },
+    {
+      "name": "flag combination 12",
+      "pass": true
+    },
+    {
+      "name": "flag combination 13",
+      "pass": true
+    },
+    {
+      "name": "flag combination 14",
+      "pass": true
+    },
+    {
+      "name": "flag combination 15",
+      "pass": true
+    },
+    {
+      "name": "flag combination 16",
+      "pass": true
+    },
+    {
+      "name": "flag combination 17",
+      "pass": true
+    },
+    {
+      "name": "flag combination 18",
+      "pass": true
+    },
+    {
+      "name": "flag combination 19",
+      "pass": true
+    },
+    {
+      "name": "flag combination 20",
+      "pass": true
+    },
+    {
+      "name": "flag combination 21",
+      "pass": true
+    },
+    {
+      "name": "flag combination 22",
+      "pass": true
+    },
+    {
+      "name": "flag combination 23",
+      "pass": true
+    },
+    {
+      "name": "flag combination 24",
+      "pass": true
+    },
+    {
+      "name": "flag combination 25",
+      "pass": true
+    },
+    {
+      "name": "flag combination 26",
+      "pass": true
+    },
+    {
+      "name": "flag combination 27",
+      "pass": true
+    },
+    {
+      "name": "flag combination 28",
+      "pass": true
+    },
+    {
+      "name": "flag combination 29",
+      "pass": true
+    },
+    {
+      "name": "flag combination 30",
+      "pass": true
+    },
+    {
+      "name": "flag combination 31",
+      "pass": true
+    },
+    {
+      "name": "flag combination 32",
+      "pass": true
+    },
+    {
+      "name": "flag combination 33",
+      "pass": true
+    },
+    {
+      "name": "flag combination 34",
+      "pass": true
+    },
+    {
+      "name": "flag combination 35",
+      "pass": true
+    },
+    {
+      "name": "flag combination 36",
+      "pass": true
+    },
+    {
+      "name": "flag combination 37",
+      "pass": true
+    },
+    {
+      "name": "flag combination 38",
+      "pass": true
+    },
+    {
+      "name": "flag combination 39",
+      "pass": true
+    },
+    {
+      "name": "flag combination 40",
+      "pass": true
+    },
+    {
+      "name": "flag combination 41",
+      "pass": true
+    },
+    {
+      "name": "flag combination 42",
+      "pass": true
+    },
+    {
+      "name": "flag combination 43",
+      "pass": true
+    },
+    {
+      "name": "flag combination 44",
+      "pass": true
+    },
+    {
+      "name": "flag combination 45",
+      "pass": true
+    },
+    {
+      "name": "flag combination 46",
+      "pass": true
+    },
+    {
+      "name": "flag combination 47",
+      "pass": true
+    },
+    {
+      "name": "flag combination 48",
+      "pass": true
+    },
+    {
+      "name": "flag combination 49",
+      "pass": true
+    },
+    {
+      "name": "flag combination 50",
+      "pass": true
+    },
+    {
+      "name": "flag combination 51",
+      "pass": true
+    },
+    {
+      "name": "flag combination 52",
+      "pass": true
+    },
+    {
+      "name": "flag combination 53",
+      "pass": true
+    },
+    {
+      "name": "flag combination 54",
+      "pass": true
+    },
+    {
+      "name": "flag combination 55",
+      "pass": true
+    },
+    {
+      "name": "flag combination 56",
+      "pass": true
+    },
+    {
+      "name": "flag combination 57",
+      "pass": true
+    },
+    {
+      "name": "flag combination 58",
+      "pass": true
+    },
+    {
+      "name": "flag combination 59",
+      "pass": true
+    },
+    {
+      "name": "flag combination 60",
+      "pass": true
+    },
+    {
+      "name": "flag combination 61",
+      "pass": true
+    },
+    {
+      "name": "flag combination 62",
+      "pass": true
+    },
+    {
+      "name": "flag combination 63",
+      "pass": true
+    },
+    {
+      "name": "flag combination 64",
+      "pass": true
+    },
+    {
+      "name": "flag combination 65",
+      "pass": true
+    },
+    {
+      "name": "flag combination 66",
+      "pass": true
+    },
+    {
+      "name": "flag combination 67",
+      "pass": true
+    },
+    {
+      "name": "flag combination 68",
+      "pass": true
+    },
+    {
+      "name": "flag combination 69",
+      "pass": true
+    },
+    {
+      "name": "flag combination 70",
+      "pass": true
+    },
+    {
+      "name": "flag combination 71",
+      "pass": true
+    },
+    {
+      "name": "flag combination 72",
+      "pass": true
+    },
+    {
+      "name": "flag combination 73",
+      "pass": true
+    },
+    {
+      "name": "flag combination 74",
+      "pass": true
+    },
+    {
+      "name": "flag combination 75",
+      "pass": true
+    },
+    {
+      "name": "flag combination 76",
+      "pass": true
+    },
+    {
+      "name": "flag combination 77",
+      "pass": true
+    },
+    {
+      "name": "flag combination 78",
+      "pass": true
+    },
+    {
+      "name": "flag combination 79",
+      "pass": true
+    },
+    {
+      "name": "flag combination 80",
+      "pass": true
+    },
+    {
+      "name": "flag combination 81",
+      "pass": true
+    },
+    {
+      "name": "flag combination 82",
+      "pass": true
+    },
+    {
+      "name": "flag combination 83",
+      "pass": true
+    },
+    {
+      "name": "flag combination 84",
+      "pass": true
+    },
+    {
+      "name": "flag combination 85",
+      "pass": true
+    },
+    {
+      "name": "flag combination 86",
+      "pass": true
+    },
+    {
+      "name": "flag combination 87",
+      "pass": true
+    },
+    {
+      "name": "flag combination 88",
+      "pass": true
+    },
+    {
+      "name": "flag combination 89",
+      "pass": true
+    },
+    {
+      "name": "flag combination 90",
+      "pass": true
+    },
+    {
+      "name": "flag combination 91",
+      "pass": true
+    },
+    {
+      "name": "flag combination 92",
+      "pass": true
+    },
+    {
+      "name": "flag combination 93",
+      "pass": true
+    },
+    {
+      "name": "flag combination 94",
+      "pass": true
+    },
+    {
+      "name": "flag combination 95",
+      "pass": true
+    },
+    {
+      "name": "flag combination 96",
+      "pass": true
+    },
+    {
+      "name": "flag combination 97",
+      "pass": true
+    },
+    {
+      "name": "flag combination 98",
+      "pass": true
+    },
+    {
+      "name": "flag combination 99",
+      "pass": true
+    },
+    {
+      "name": "flag combination 100",
+      "pass": true
+    },
+    {
+      "name": "flag combination 101",
+      "pass": true
+    },
+    {
+      "name": "flag combination 102",
+      "pass": true
+    },
+    {
+      "name": "flag combination 103",
+      "pass": true
+    },
+    {
+      "name": "flag combination 104",
+      "pass": true
+    },
+    {
+      "name": "flag combination 105",
+      "pass": true
+    },
+    {
+      "name": "flag combination 106",
+      "pass": true
+    },
+    {
+      "name": "flag combination 107",
+      "pass": true
+    },
+    {
+      "name": "flag combination 108",
+      "pass": true
+    },
+    {
+      "name": "flag combination 109",
+      "pass": true
+    },
+    {
+      "name": "flag combination 110",
+      "pass": true
+    },
+    {
+      "name": "flag combination 111",
+      "pass": true
+    },
+    {
+      "name": "flag combination 112",
+      "pass": true
+    },
+    {
+      "name": "flag combination 113",
+      "pass": true
+    },
+    {
+      "name": "flag combination 114",
+      "pass": true
+    },
+    {
+      "name": "flag combination 115",
+      "pass": true
+    },
+    {
+      "name": "flag combination 116",
+      "pass": true
+    },
+    {
+      "name": "flag combination 117",
+      "pass": true
+    },
+    {
+      "name": "flag combination 118",
+      "pass": true
+    },
+    {
+      "name": "flag combination 119",
+      "pass": true
+    },
+    {
+      "name": "flag combination 120",
+      "pass": true
+    },
+    {
+      "name": "flag combination 121",
+      "pass": true
+    },
+    {
+      "name": "flag combination 122",
+      "pass": true
+    },
+    {
+      "name": "flag combination 123",
+      "pass": true
+    },
+    {
+      "name": "flag combination 124",
+      "pass": true
+    },
+    {
+      "name": "flag combination 125",
+      "pass": true
+    },
+    {
+      "name": "flag combination 126",
+      "pass": true
+    },
+    {
+      "name": "flag combination 127",
+      "pass": true
+    },
+    {
+      "name": "unknown flag rejected",
+      "pass": true
+    },
+    {
+      "name": "malformed input rejected",
+      "pass": true
+    },
+    {
+      "name": "exact source main",
+      "pass": true
+    },
+    {
+      "name": "exact approved emblem",
+      "pass": true
+    },
+    {
+      "name": "no render JS changes beyond allowlist",
+      "pass": true
+    },
+    {
+      "name": "gallery JS compiles",
+      "pass": true
+    }
+  ],
+  "scope": "Static/pure JS only, no actual browser or timing"
+}
