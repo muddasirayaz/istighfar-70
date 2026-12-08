@@ -105,7 +105,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "active",
+      "state": "review",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Build independent spatial sanctuary Daily Wird specimen.",
       "acceptance": "Separate functional HTML, exact source, three counters and timer. No inspection of other challenger visual designs before checkpoint.",
@@ -149,19 +149,12 @@
         "token": "142afcf0e6ca6f5d",
         "next": "Coordinator review of acceptance (separate functional HTML, exact source as text-node parity per owner decision 2026-12-08, three 100 counters, 3:00 timer). Open: physical iPhone check, 375x667 reach, small-text nits; G01B may build on this.",
         "evidence": "Attempt 2 closes independent review findings on e62b5cb: Amiri-first Arabic (KFGQPC lost WebKit marks; ink gate now passes 3 engines and fails e62b5cb), focus never falls to body on recession, reveal keeps active tab on screen (8px at 1280x720 and 320x568), lining numerals, readout inside ring. Re-run 3 engines: gates G1-G3 pass, axe 0, reload persists, HarfBuzz advance match within 0.05%, parity 23/23 with NBSP and two mutation controls, verifier 21/21, index.html and fonts untouched. lab/evidence/g01a-claude/.",
-        "at": 1796768480935
+        "at": 1796768483470
       },
       "lastYield": {
         "actor": "Claude",
         "note": "Checkpoint e62b5cb closes the four v3 gates (3 engines), axe 0, reload, local fonts with HarfBuzz-matched shaping. Remaining: independent review; decision whether exact source means byte-identical section (relay judge refuses the sanctuary) or verified text-node parity (passes 23/23); 375x667 and physical iPhone.",
         "at": 1796744206608
-      },
-      "lease": {
-        "actor": "Claude",
-        "token": "142afcf0e6ca6f5d",
-        "branch": "lab/work/g01a/142afcf0e6ca6f5d",
-        "until": 1796769942072,
-        "start": "e62b5cb23804cabc7e6052a95785dfeaeb02864c"
       }
     },
     {
