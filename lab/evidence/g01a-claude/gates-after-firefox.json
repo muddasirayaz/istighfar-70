@@ -21,8 +21,8 @@
      "inView": true,
      "otherStations": {
       "tahlil": [
-       755,
-       827
+       754,
+       826
       ],
       "salawat": [
        863,
@@ -61,12 +61,12 @@
      "inView": true,
      "otherStations": {
       "tahlil": [
-       755,
-       827
+       754,
+       826
       ],
       "salawat": [
-       852,
-       924
+       826,
+       898
       ]
      },
      "noHScroll": true
