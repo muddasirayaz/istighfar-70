@@ -18,3 +18,6 @@ Additional observation: “The physical rendering seems faster in this version f
 
 ## Rules
 Preserve approved elements; retire rejected directions without deleting historical code/evidence. Do not equate test passes with artistic approval. Separate observed improvements from measured and causally verified improvements. Next visual experiments must use the original publication as baseline, preserve emblem, and show fully loaded interactive reading experience. Do not add navigation or visual effects merely to demonstrate novelty. No production changes without explicit authorization. Source immutable, cross-platform functionality required. Append future feedback with exact wording, scope, artifact, decision, and verification state.
+
+## Modular review laboratory (P01X)
+Commit 127f76c54c7e91fe03eec4a3586eb5dc22115347 on lab/preview. All-off original control; three undecided opt-in candidates (translation typography, source-reference legibility, prose rhythm). No candidate adopted. Feedback export is draft only; coordinator records explicit owner decisions here. Exact source and opening verified; 18 static checks pass. Runtime and reliable hosting pending; do not claim fully loaded preview. Claude's performance work remains independent. See lab/preview/README.md.

@@ -446,6 +446,39 @@
         "next": "Review aesthetic and navigation value against original contents. Test all links, real assets and origin, glyph fidelity, axe, dark mode, native Safari/Chrome, zoom and existing ritual controls. Merge only justified improvements with F01A after review.",
         "evidence": "Exact full main; 175 data-derived marks in seven section links, matching header motifs, responsive atlas and return control. Final exact blob 2736c9a5ab95018d74a1e8f60ac9bb432227ee9f passed 45/45 targeted Chromium checks at five viewports; no observed pageerrors. Visual inspection led to removal of overlapping original decorative header. Direct injection, storage shim, missing repo assets; Arabic absent in local section capture, no devotional rendering or full accessibility certification. See lab/seven-thresholds/HANDOFF.md and report.json. Original index and production unchanged."
       }
+    },
+    {
+      "id": "P01X",
+      "preferred": "ChatGPT",
+      "fallback": [
+        "Claude",
+        "Gemini",
+        "Codex"
+      ],
+      "state": "review",
+      "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+      "goal": "Modular original-publication review laboratory, owner decision capture, visual regression and salvage registry",
+      "acceptance": "Full source and approved opening exact, independent modules, all-off control, full-page comparison, draft feedback, no production changes; browser and hosted preview verification pending.",
+      "depends": [],
+      "attempts": [
+        {
+          "token": "accb28cdf8cd9699",
+          "actor": "ChatGPT",
+          "branch": "lab/preview",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796768746000,
+          "reason": "Owner-authorized isolated incremental review infrastructure; no interference with performance work"
+        }
+      ],
+      "checkpoint": {
+        "sha": "127f76c54c7e91fe03eec4a3586eb5dc22115347",
+        "branch": "lab/preview",
+        "actor": "ChatGPT",
+        "token": "accb28cdf8cd9699",
+        "at": 1796768746000,
+        "next": "Verify on real-origin local server with repository assets using lab/preview/judge.py; test gallery interactions and native mobile browser. Establish stable isolated hosting only with owner approval. Receive owner feedback for each module and update design ledger; do not integrate unapproved changes.",
+        "evidence": "18/18 static and pure JS checks; eight module combinations, exact original main and opening markup; original index blob unchanged. Review blob accb28cdf8cd9699c16efcc897b090b1e8c593dc and gallery e2ebcc8b058bfd87f752b42944f46e460b1a5542. Three undecided typography/metadata/prose spacing CSS modules, all-off control, section selector and copyable review record. Salvage registry references prior evidence, not integrated components. Browser harness implemented not executed. Third-party rawcdn URL could not be verified; no hosted preview or actual fonts/physical device claims."
+      }
     }
   ]
 }
