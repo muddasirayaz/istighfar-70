@@ -13,12 +13,27 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "ready",
+      "state": "active",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Recover any interrupted manuscript work, then produce a minimal independently designed Daily Wird manuscript specimen. Do not inspect other challengers before first checkpoint.",
       "acceptance": "Separate functional HTML file, exact section, three counters and 180s timer; checkpoint even if styling incomplete.",
       "depends": [],
-      "attempts": []
+      "attempts": [
+        {
+          "token": "97ff56147ad402a6",
+          "actor": "Claude",
+          "branch": "lab/work/c01a/97ff56147ad402a6",
+          "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
+          "at": 1796738704575
+        }
+      ],
+      "lease": {
+        "actor": "Claude",
+        "token": "97ff56147ad402a6",
+        "branch": "lab/work/c01a/97ff56147ad402a6",
+        "until": 1796740204575,
+        "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd"
+      }
     },
     {
       "id": "C01B",
