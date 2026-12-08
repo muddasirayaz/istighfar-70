@@ -1,3 +1,6 @@
+## Current owner intent (superseding manuscript-first framing)
+The owner explicitly wants the experience to feel devotional. Manuscript aesthetics serve that objective; they do not replace it. Preserve approved opening emblem and immutable source; prioritize reverence, remembrance, contemplation and meaningful devotional interaction. See DESIGN-LEDGER.md. Do not revive rejected atlas.
+
 ## Mandatory owner design gate
 Read [DESIGN-LEDGER.md](DESIGN-LEDGER.md) first. Keep original opening emblem; retire Seven Thresholds visual direction. Owner observes faster scrolling: isolate and test the relevant subtractive CSS against original before adopting. Other appearances undecided. Preserve engineering evidence separately. No production change.
 
