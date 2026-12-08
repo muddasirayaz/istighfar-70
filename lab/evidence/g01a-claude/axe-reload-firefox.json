@@ -1,0 +1,58 @@
+{
+ "engine": "firefox",
+ "axe": {
+  "390x844:chamber": {
+   "violations": [],
+   "passes": 26,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "390x844:silence": {
+   "violations": [],
+   "passes": 23,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "390x844:folio": {
+   "violations": [],
+   "passes": 24,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "1280x900:chamber": {
+   "violations": [],
+   "passes": 26,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "1280x900:silence": {
+   "violations": [],
+   "passes": 23,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "1280x900:folio": {
+   "violations": [],
+   "passes": 24,
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "reload": {
+  "count": "Count Istighfār Tap · Space · 93 remaining",
+  "name": null,
+  "clock": "\n          2:57\n          Present\n        ",
+  "running": true,
+  "station": "muraqabah",
+  "chrome": "receded",
+  "navInert": true,
+  "clockBefore": "\n          2:58\n          Present\n        ",
+  "clockLater": "\n          2:55\n          Present\n        "
+ }
+}

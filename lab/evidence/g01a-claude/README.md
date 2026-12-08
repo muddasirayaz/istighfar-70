@@ -9,10 +9,14 @@ Start: `3e58a43` (Gemini v3 as imported by ChatGPT). Architecture kept: Chamber/
 | G3 focus/contrast in silence | keyboard Tab lands on "New Session" at effective opacity 0.18 | one predicate `applyChromeRecession()` sets `html[data-chrome=receded]` and `inert` on the five chrome regions; focus inside is moved to the silence toggle; no inert support → no recession | 0 low-opacity focus stops — PASS ×3 |
 | G4 exact source text | "Maghrib / ʿIshāʾ" with U+0020 | U+00A0 restored; Gemini's verifier expectation corrected (it encoded the defect) | 23/23 source text nodes verbatim and in order; NBSP-removal and mark-removal controls both fail as they should |
 
+| axe 4.10.3 (wcag2a/aa, 21a/aa, 22aa) | `label-content-name-mismatch` on every count pad (aria-label hid the visible hint) | aria-label removed; name = visible label + live hint ("Count Istighfār Tap · Space · 93 remaining") | 0 violations in 36 runs (3 engines × 390/1280 × chamber/silence/folio) |
+| Real-origin reload | not run on v3 | — | 7 counts and a running silence survive `reload()` in all three engines; clock keeps falling (2:58 → 2:56 → 2:54); receded chrome re-applied |
+
 Gemini verifier: 21/21 after updating the dimming check to the new single-predicate mechanism. `weekly-awraad/index.html` unchanged vs `98dfcec`.
 
 ## Open (not closed by this attempt)
 - After switching station in Chamber at 390×844 the Ṣalawāt pad sits at 861–933 (Tahlīl 752–824 in view; at 360×800 Tahlīl 751–823 just out). 375×667 (iPhone SE) initial pad 698–770: out of view. Real iOS toolbars shrink the viewport further.
-- Fonts (local `weekly-awraad/fonts/` wiring + shaping validation), full axe, relay judge, real-origin storage/timer reload, physical device: pending in this attempt — see checkpoint `next`.
+- Relay judge cannot score this page: its static gate requires one byte-identical `<section id="daily-wird">`, and the sanctuary re-sets the text in its own station markup (`ValueError: Expected exactly one complete Daily Wird specimen`). Text-level parity is proven above; byte-identical embedding would need a structural change. Decision needed.
+- Fonts (local `weekly-awraad/fonts/` wiring + shaping validation) and physical device: pending.
 
 Run: `node gates.mjs http://HOST/weekly-awraad/lab-digital-sanctuary.html chromium|firefox|webkit` (Playwright 1.5x); `python3 parity.py <blob e5f67b5> weekly-awraad/lab-digital-sanctuary.html`.

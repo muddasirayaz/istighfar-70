@@ -1102,7 +1102,7 @@ body.silence-active .breath-star {
       <p class="eyes-closed-banner" data-eyes-banner="istighfar" hidden>Eyes-closed mode active — tap anywhere in this chamber to count (Esc to exit)</p>
 
       <div class="counter-console">
-        <button type="button" class="tap-pad" data-count-btn="istighfar" aria-label="Count Istighfār, currently 0 of 100">
+        <button type="button" class="tap-pad" data-count-btn="istighfar">
           <span data-pad-label="istighfar">Count Istighfār</span>
           <span class="tap-pad-hint" data-pad-hint="istighfar">Tap · Space · 100 remaining</span>
         </button>
@@ -1145,7 +1145,7 @@ body.silence-active .breath-star {
       <p class="eyes-closed-banner" data-eyes-banner="tahlil" hidden>Eyes-closed mode active — tap anywhere in this chamber to count (Esc to exit)</p>
 
       <div class="counter-console">
-        <button type="button" class="tap-pad" data-count-btn="tahlil" aria-label="Count Tahlīl, currently 0 of 100">
+        <button type="button" class="tap-pad" data-count-btn="tahlil">
           <span data-pad-label="tahlil">Count Tahlīl</span>
           <span class="tap-pad-hint" data-pad-hint="tahlil">Tap · Space · 100 remaining</span>
         </button>
@@ -1186,7 +1186,7 @@ body.silence-active .breath-star {
       <p class="eyes-closed-banner" data-eyes-banner="salawat" hidden>Eyes-closed mode active — tap anywhere in this chamber to count (Esc to exit)</p>
 
       <div class="counter-console">
-        <button type="button" class="tap-pad" data-count-btn="salawat" aria-label="Count Ṣalawāt, currently 0 of 100">
+        <button type="button" class="tap-pad" data-count-btn="salawat">
           <span data-pad-label="salawat">Count Ṣalawāt</span>
           <span class="tap-pad-hint" data-pad-hint="salawat">Tap · Space · 100 remaining</span>
         </button>
@@ -1600,7 +1600,7 @@ body.silence-active .breath-star {
     var padLabel = document.querySelector('[data-pad-label="' + key + '"]');
     var padHint = document.querySelector('[data-pad-hint="' + key + '"]');
     if (padBtn && padLabel && padHint) {
-      padBtn.setAttribute('aria-label', 'Count ' + DHIKR_LABELS[key] + ', currently ' + c + ' of ' + TARGET);
+      /* Accessible name = visible label + live hint (WCAG 2.5.3 label-in-name); no aria-label override. */
       if (done) {
         padLabel.textContent = DHIKR_LABELS[key] + ' Complete';
         padHint.textContent = '100 of 100 reached';
