@@ -13,7 +13,7 @@
         "ChatGPT",
         "Codex"
       ],
-      "state": "active",
+      "state": "review",
       "base": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd",
       "goal": "Recover any interrupted manuscript work, then produce a minimal independently designed Daily Wird manuscript specimen. Do not inspect other challengers before first checkpoint.",
       "acceptance": "Separate functional HTML file, exact section, three counters and 180s timer; checkpoint even if styling incomplete.",
@@ -27,12 +27,14 @@
           "at": 1796738704575
         }
       ],
-      "lease": {
+      "checkpoint": {
+        "sha": "5b561733b2941d3ab6c055d336652ed6dd18a976",
+        "branch": "lab/work/c01a/97ff56147ad402a6",
         "actor": "Claude",
         "token": "97ff56147ad402a6",
-        "branch": "lab/work/c01a/97ff56147ad402a6",
-        "until": 1796740204575,
-        "start": "98dfcec36f5ccd715ee5b6aed4fe4a35f515c4fd"
+        "next": "C01B: offline/installable via a service worker scoped to the lab file (network-first), proven by an offline reload; real iPhone capture of the colophon face line and lectern; screen-reader pass. Then blind evidence comparison (V01A).",
+        "evidence": "Recovered interrupted Claude work (legacy lab/living-manuscript a0ee0f3, iteration-1 commit 2757959 made before any other challenger was opened). Artifact weekly-awraad/lab-manuscript.html (+ lab-manuscript-outlines.json, fetched only on shaper failure), separate file; baseline index.html blob e5f67b5 untouched. Exact section: Daily Wird <section> embedded byte-for-byte by lab/manuscript/assemble.py; check_source.py PASS incl. 3 mutation controls. Three counters read target 100 / key from the source buttons; 180 s silence read from the source clock face 3:00. Browser evidence on code commit 9eb8e3c, local: relay judge + adapters/manuscript.py, Chromium 158 / Firefox 155 / WebKit 26.6 x 320/390/768/1440 = 263/264 (only failure: baseline_load_and_screenshot WebKit 768, the baseline's own section never settles); axe 4.10.3 WCAG A/AA no violations in 12 profiles; outline fallback fidelity >=99.25% ink coverage within 1 px, single-mark erasure rejected; palette contrast and dE00 gates pass. Evidence: lab/evidence/c01-9eb8e3c, lab/HANDOFF-Claude.md. Limits: synthetic viewports, Playwright Linux WebKit not iOS Safari, no physical device, no offline/PWA, no human aesthetic review. Local launch: python3 -m http.server 8000 --bind 127.0.0.1.",
+        "at": 1796738726051
       }
     },
     {
