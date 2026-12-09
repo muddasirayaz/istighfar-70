@@ -1,0 +1,112 @@
+{
+ "label": "cr-pre",
+ "engine": "chromium",
+ "worker": "normal",
+ "flat": "on",
+ "flatN": 8,
+ "episodes": 16,
+ "p50": 209,
+ "p95": 525,
+ "max": 525,
+ "sumMs": 1819,
+ "open": 0,
+ "y": 15000,
+ "eps": [
+  {
+   "ms": 274.1999999997206,
+   "closed": "left",
+   "i": 8,
+   "after": null
+  },
+  {
+   "ms": 458.70000000018626,
+   "closed": "left",
+   "i": 9,
+   "after": null
+  },
+  {
+   "ms": 525,
+   "closed": "carved",
+   "i": 10,
+   "after": null
+  },
+  {
+   "ms": 516.7999999998137,
+   "closed": "left",
+   "i": 11,
+   "after": null
+  },
+  {
+   "ms": 401.20000000018626,
+   "closed": "carved",
+   "i": 12,
+   "after": null
+  },
+  {
+   "ms": 209.10000000009313,
+   "closed": "carved",
+   "i": 13,
+   "after": null
+  },
+  {
+   "ms": 78.79999999981374,
+   "closed": "carved",
+   "i": 14,
+   "after": null
+  },
+  {
+   "ms": 53.5,
+   "closed": "carved",
+   "i": 15,
+   "after": null
+  },
+  {
+   "ms": 113.39999999990687,
+   "closed": "carved",
+   "i": 16,
+   "after": null
+  },
+  {
+   "ms": 419.39999999990687,
+   "closed": "left",
+   "i": 18,
+   "after": null
+  },
+  {
+   "ms": 316.40000000037253,
+   "closed": "left",
+   "i": 19,
+   "after": null
+  },
+  {
+   "ms": 380.70000000018626,
+   "closed": "left",
+   "i": 20,
+   "after": null
+  },
+  {
+   "ms": 162.20000000018626,
+   "closed": "carved",
+   "i": 21,
+   "after": null
+  },
+  {
+   "ms": 364.5,
+   "closed": "left",
+   "i": 22,
+   "after": null
+  },
+  {
+   "ms": 434.70000000018626,
+   "closed": "left",
+   "i": 23,
+   "after": null
+  },
+  {
+   "ms": 276.10000000009313,
+   "closed": "carved",
+   "i": 24,
+   "after": false
+  }
+ ]
+}

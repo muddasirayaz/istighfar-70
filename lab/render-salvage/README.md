@@ -75,7 +75,27 @@ The Arabic is drawn by the page's own carving: its live text is hidden and each 
 **WebKit, still open.** Playwright's WebKit shows blank intervals of 3.5–4.3 s (p50–p95) after a scripted fling, matching the owner's ~5 s, on both the original and the lab; the flat lane does not help.
 - **Not the cause:** the queue's own carving work, canvas calls, `handLines`, or the layout reads I instrumented.
 - **What is seen:** the main thread stalls 150–600 ms again and again while scrolling, with ~3 s stalls after the landing. An idle page does not stall, and forcing `content-visibility: visible` does not remove them (`tools/wk-gap*.mjs`).
-- **Next:** find what WebKit spends those stalls on (style or layout of the passage typography, the relief lighting layers, or the scroll handlers). This needs a profiler; the headless Linux build may also differ from iOS.
+- ~~Next: find what WebKit spends those stalls on~~ → found, below.
+
+### 4b. WebKit cause and fix (2026-12-09)
+**Cause.** The paper's two full-screen SVGs (`svg.grain`, 4-octave noise; `svg.mottle`, 2-octave) are `position: fixed` and carry a filter. In WebKit, a fixed `<svg>` with a filter has that filter re-rendered on every scroll frame of the page: about 3.5 s per frame at 3x, with no script running. Found by a separate investigation with bare-page controls:
+- Keeps the cause: the fixed grain SVG alone on a long page with no script stalls 3.8 s on every scroll frame. 1 octave gives 0.8 s. `will-change` and removing the blend mode do not help.
+- Removes the cause: the same page without the SVG; a fixed div with 300 gradients; the SVG with an inner scroller instead of the page; **the same SVG inside a fixed div**. None of these stall. Blend mode is not involved, so both themes are affected.
+
+**Fix (edits `webkit:fixed-svg-*`).** Each SVG goes inside a `<div>` that takes its class, so every existing rule (opacity, blend, theme variables, print) applies unchanged. `.paper-svg` sizes the SVG to its div. `check.py` undoes it.
+
+**Same pixels.** Fixed clock, top of page: Chromium 0 px differ (light and dark). WebKit max 5/255 with 0 px over 8 (light); dark 0, with a noise floor of 8/255 between two loads of the same page.
+
+**Measured (this tree, Playwright WebKit, `tools/blank2.mjs`, iPhone 13 profile, alternating runs):**
+
+| | blank p50 | p95 | total blank |
+|---|---|---|---|
+| before (`03147d7`), run 1 / 2 | 1.1 / 4.9 s | 4.7 / 8.8 s | 23.5 / 22.1 s |
+| after, run 1 / 2 | 0.87 / 0.70 s | **1.7 / 2.2 s** | 7.7 / 9.9 s |
+
+The investigation's pooled runs agree: original light p95 10.1 → 3.2 s, lab dark 8.8 → 3.7 s. Chromium is unchanged within noise (p95 476 vs 525 ms, one run each).
+
+**Still open.** About 1–3 s of blank remains in WebKit. The investigation's noisy bisection points to other paint cost: the SVG filters on the 175 translations, the filter on the transparent uncarved Arabic, and the toolbar's backdrop blur. **Does this transfer to iOS Safari?** Moderate confidence (40–50 %). It is engine code shared with iOS, but iOS scrolls in a separate process; an iPhone A/B is the test.
 
 ## Limits / not tested
 - **Theme switch:** for up to 0.6 s while the page's background animates from Day to Night, the pre-blended colours switch at once, so the margins differ from the original by up to 26/255. Accepted, not fixed.

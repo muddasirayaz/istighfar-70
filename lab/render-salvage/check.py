@@ -8,6 +8,10 @@ s, n = re.subn(r'<style id="render-salvage">.*?</style>\n</head>', '</head>', s,
 s, n1 = re.subn(r'<filter id="g-l">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#g\)"/>)', r'\1', s, flags=re.S)
 s, n2 = re.subn(r'<filter id="m-l">.*?</filter><filter id="m-d">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#m\)"/>)', r'\1', s, flags=re.S)
 assert (n, n1, n2) in ((1, 1, 1), (0, 0, 0)), (n, n1, n2)
+# WebKit fixed-SVG wrap undone
+for k, u in (('grain', 'g'), ('mottle', 'm')):
+    s = s.replace(f'<div class="{k}" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">', f'<svg class="{k}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">', 1)
+    s = s.replace(f'filter="url(#{u})"/>\n</svg></div>\n', f'filter="url(#{u})"/>\n</svg>\n', 1)
 s = s.replace("var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:0;padding:0;", "var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;", 1)
 # flat lane (renderer edits) undone
 s = s.replace(" && (HAND_FLAT_ONLY || !prev.classList.contains('zw-flat'))) return;", ") return;", 1)

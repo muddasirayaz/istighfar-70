@@ -55,6 +55,7 @@ if not CONTROL:
 :root {{ --rs-grain: url(#g-l); --rs-grain-blend: normal; --rs-mottle: url(#m-l); --rs-a: #7D6243; --rs-b: #6E5B3F; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; }} }}
 :root[data-theme="dark"] {{ --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; }}
+.paper-svg {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; }} /* the paper SVGs sit inside their fixed div (WebKit) */
 @media screen {{
 html .grain {{ mix-blend-mode: var(--rs-grain-blend); }}
 html .grain rect {{ filter: var(--rs-grain); }}
@@ -67,6 +68,14 @@ html .stain {{ background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-
 </head>"""
     edit('css:render-salvage', '</head>', CSS)
 if not CONTROL:
+    # 2b. WebKit: a position:fixed <svg> that carries a filter has the filter re-rendered on every scroll frame of the page (about
+    #     3.5 s a frame at 3x for the 4-octave grain; no script involved). The same SVG inside a fixed <div> is drawn once. The div
+    #     takes the class, so every grain/mottle rule (opacity, blend, the lab's theme variables, print) applies unchanged.
+    #     Found and measured by a separate investigation (bare-page controls with and without the cause); see README section 4b.
+    for k, u in (('grain', 'g'), ('mottle', 'm')):
+        edit(f'webkit:fixed-svg-{k}', f'<svg class="{k}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">',
+             f'<div class="{k}" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">')
+        edit(f'webkit:fixed-svg-{k}-end', f'filter="url(#{u})"/>\n</svg>\n', f'filter="url(#{u})"/>\n</svg></div>\n')
     # 3a. Chromium churn: the carved passage's hidden live text (SR_ONLY) sits 1 px outside its box (margin:-1px) with a zero clip;
     #     inside the content-visibility sections Blink then reports it as off screen, the far observer lets the carving go, the
     #     live text returns, is carved again -- a loop that leaves on-screen Arabic blank about half the time (Chromium only;
