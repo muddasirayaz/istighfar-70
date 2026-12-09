@@ -174,7 +174,8 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
 /* Lab sheet: three switches and an hour preview. Uses the page's own tokens and type. */
 .lab-sheet { position: fixed; z-index: 60; inset: auto 0 0 0; margin: 0 auto; max-width: 26rem; padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
   background: var(--paper-light); color: var(--ink); border: .5px solid color-mix(in srgb, var(--gold) 40%, transparent); border-bottom: 0;
-  border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif); }
+  border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif);
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 .lab-sheet[hidden] { display: none; }
 .lab-sheet h2 { margin: 0 0 .2rem; font: 600 .72rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .lab-sheet p.lab-note { margin: 0 0 .7rem; font-size: .78rem; color: var(--ink-soft); }
@@ -7345,7 +7346,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   zwWarmEl = document.createElement('div'); zwWarmEl.className = 'zw-warm'; zwWarmEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(zwWarmEl);
   function zwWarm(depth) { if (!zwWarmEl) return; var v = Math.round(depth * 50) / 50; if (v === zwWarmV) return; zwWarmV = v; zwWarmEl.style.opacity = v; }
   if ('IntersectionObserver' in window) {
-    var zwSleep = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting); }); }, { rootMargin: '50% 0px 50% 0px' });
+    var zwSleep = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting);
+      try { if (!e.isIntersecting) { e.target.__zwHeld = e.target.getAnimations({ subtree: true }).filter(function (a) { return a.playState === 'running'; }); e.target.__zwHeld.forEach(function (a) { a.pause(); }); }   // lab: render salvage
+        else if (e.target.__zwHeld) { e.target.__zwHeld.forEach(function (a) { a.play(); }); e.target.__zwHeld = null; } } catch (er) {} }); }, { rootMargin: '50% 0px 50% 0px' });
     Array.prototype.forEach.call(document.querySelectorAll('.section, .tariqa-rosette'), function (el) { zwSleep.observe(el); });
   }
 
@@ -7743,7 +7746,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     cap.textContent = s.kept ? 'The ' + when + ' sitting is kept' : (when ? when.charAt(0).toUpperCase() + when.slice(1) + ' sitting' : '');
     key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'no dhikr complete yet')));
   }
-  DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function () { paint(); }, settle: paint, flash: function () {} }); });
+  // a view per daily counter: the key changes only when a count crosses its target (not on every tap)
+  DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function (o, n) { if ((o >= c.target) !== (n >= c.target)) paint(); }, settle: paint, flash: function () {} }); });
   addEventListener('storage', function (e) { if (e.key === 'lab-rs-awraad_zawiya_v1') paint(); });
   setInterval(paint, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });   // dawn gives way to evening
   // the moment: the key draws itself, the centre lights, then the words; any tap or key, or seven seconds, lets it go

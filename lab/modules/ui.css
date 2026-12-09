@@ -1,7 +1,8 @@
 /* Lab sheet: three switches and an hour preview. Uses the page's own tokens and type. */
 .lab-sheet { position: fixed; z-index: 60; inset: auto 0 0 0; margin: 0 auto; max-width: 26rem; padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
   background: var(--paper-light); color: var(--ink); border: .5px solid color-mix(in srgb, var(--gold) 40%, transparent); border-bottom: 0;
-  border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif); }
+  border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif);
+  max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 .lab-sheet[hidden] { display: none; }
 .lab-sheet h2 { margin: 0 0 .2rem; font: 600 .72rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .lab-sheet p.lab-note { margin: 0 0 .7rem; font-size: .78rem; color: var(--ink-soft); }

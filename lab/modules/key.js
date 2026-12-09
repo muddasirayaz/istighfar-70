@@ -29,7 +29,8 @@
     cap.textContent = s.kept ? 'The ' + when + ' sitting is kept' : (when ? when.charAt(0).toUpperCase() + when.slice(1) + ' sitting' : '');
     key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'no dhikr complete yet')));
   }
-  DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function () { paint(); }, settle: paint, flash: function () {} }); });
+  // a view per daily counter: the key changes only when a count crosses its target (not on every tap)
+  DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function (o, n) { if ((o >= c.target) !== (n >= c.target)) paint(); }, settle: paint, flash: function () {} }); });
   addEventListener('storage', function (e) { if (e.key === 'lab-rs-awraad_zawiya_v1') paint(); });
   setInterval(paint, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });   // dawn gives way to evening
   // the moment: the key draws itself, the centre lights, then the words; any tap or key, or seven seconds, lets it go

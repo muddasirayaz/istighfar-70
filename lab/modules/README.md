@@ -28,13 +28,31 @@ Owner's choices: a twelve-pointed key; the opening plays on every open with no s
 
 | Switch | What the reader sees | How |
 |---|---|---|
-| **Opening** (on) | About **seven seconds** (owner), in three movements: the book's own emblem draws itself (0.1–2.3 s); the basmala is written beneath it right to left in the Madinah hand (1.6–3.4 s); then **a light passes through the basmala, right to left** (3.5–6.5 s), at the pace of an unhurried recitation. The veil lifts at 7 s, or later if the hand has not arrived. On light paper the light is a gleam (warmer gilt, white-gold halo); on the dark folio the letters themselves light up. | The basmala is the book's own pre-shaped outlines from its title page (11 glyphs, copied as `#lo-zt…`), never live Arabic. The light is a copy of the same letters seen through a moving window; the window and the letters inside it move in opposite directions (two transform animations, compositor-friendly), so the letters stay still and only the light travels. Alignment of the light letters on the gold ones: within 0.1 px in all three engines. Reduced motion: no drawing or travelling; the line brightens once in place, same 7 s. Both of the book's veil lifts wait (`open:dwell-early`, `open:dwell`). |
+| **Opening** (on) | About **seven seconds** (owner), in three movements: the book's own emblem draws itself (0.1–2.3 s); the basmala is written beneath it right to left in the Madinah hand (1.6–3.4 s); then **a light passes through the basmala, right to left** (3.5–6.5 s), at the pace of an unhurried recitation. The veil lifts at 7 s (the book's own early lift waits at most 1.2 s for the hand, so it does not wait longer for the font). On light paper the light is a gleam (warmer gilt, white-gold halo); on the dark folio the letters themselves light up. | The basmala is the book's own pre-shaped outlines from its title page (11 glyphs, copied as `#lo-zt…`), never live Arabic. The light is a copy of the same letters seen through a moving window; the window and the letters inside it move in opposite directions (two transform animations, compositor-friendly), so the letters stay still and only the light travels. Alignment of the light letters on the gold ones: within 0.1 px in all three engines. Reduced motion: no drawing or travelling; the line brightens once in place, same 7 s. Both of the book's veil lifts wait (`open:dwell-early`, `open:dwell`). |
 | **Sitting key** (on) | Under the Daily Wird heading, a small twelve-pointed key: three squares, one drawn for each full count (Istighfār, Tahlīl, Ṣalawāt). The centre lights when the book keeps the sitting (dawn or evening, the book's own record). When a sitting is kept, the key is drawn large, once: squares, ring, centre, then "The dawn sitting is kept" and the date. Any tap or key, or 7 s, lets it go. | The book's record is unchanged. A `zw:sitting` event is fired where the book files a sitting, and `__zwSitting` is exposed so the current sitting can be read. The shape differs from the book's eight-pointed emblem and week rosette. |
 
 Tests (`tools/open-key-test.mjs`, evidence `open-key-*.json`; Chromium, WebKit, Firefox):
 - **Opening (7 s, `tools/open7.mjs`, paused frames):** the veil lifts at 7.000 s in Chromium and Firefox and at 7.004 s in WebKit. The light passes right to left in all three engines, in both themes. The basmala's glyphs resolve and its write animation runs in all three engines.
 - **Sitting key:** squares follow the counts. The third count keeps the sitting, and the moment shows "The dawn sitting is kept" with the date. A tap dismisses it and the key stays kept. Completing the same sitting again gives no second moment. With the switch off, nothing is shown.
 - **axe:** 0 violations, including the moment.
+
+## Independent review of the Opening and Sitting key (`3c18579`) and fixes
+A fresh reviewer found 9 defects, 1 suspected and 3 low items. All are fixed. Each fix is re-tested with the reviewer's repro (`tools/review2-test.mjs`, evidence `review2-*.json`), and all pass in Chromium, WebKit and Firefox.
+
+| # | Finding | Fix | Re-test |
+|---|---|---|---|
+| 1 | The key went stale: still "dawn kept" in the evening | Repaints every minute and when the page returns | 10:00 kept → at 18:30 "Evening sitting", not kept |
+| 2 | A key that dismissed the moment also acted on the room (Backspace took one back; Escape closed the room) | While the moment shows, keys act on nothing else | Backspace: still 100, room open; Escape: room open |
+| 3 | Taps passed through, including during the fade, onto "Next · Silence" | Taps within 600 ms and during the fade are caught | no silence opened, count 100 |
+| 4 | A second moment for the same sitting in another tab; stale record | After a sync the book re-reads the sitting record and its "were the counts full" flag (`__zwSync`) | tab B: no moment; record intact |
+| 5 | Reset then Undo filed a sitting with no dhikr (the book's own logic) | Taking back a reset is not a sitting (`key:restore`, `key:no-file-on-restore`) | evening: no moment, no evening sitting filed |
+| 6 | Key listener leaked after an early tap | One listener per moment, removed with it | covered by 2–3 |
+| 7 | The page could be used under the veil | `inert` until either of the book's lifts | Tab + Enter at 2 s: nothing focused, prefs unchanged |
+| 8 | Forced colours: centre invisible; the moment animated | Outline-only squares; centre and dot in opposite system colours; no animation there | centre CanvasText, dot Canvas, 0 animations |
+| 9 | Label read "nothing counted yet" at 50 | "no dhikr complete yet" | PASS |
+| S | The moment might not be announced (outside the modal) | Placed inside the open room; text filled after it is added | parent is the room |
+| low | The basmala kept the day's gold; the README said the lift waits for the font; two basmalas during the lift | Emblem's gold; README corrected; contents leave first | same colour; `lob-leave` runs |
+| (own) | The silence's screen lock could outlive a quick start/end | One lock; released if the silence has ended before it arrives | 0 locks left (control without the switch: 1) |
 
 ## Independent review of `0d8c7a5` and fixes (`a7f0508` → this commit)
 A fresh reviewer (no part in the build) found 13 defects and 1 suspected; all fixed, each re-tested with the reviewer's repro (`tools/review-fixes-test.mjs`, evidence `review-fixes-*.json`, PASS in Chromium, WebKit, Firefox).
