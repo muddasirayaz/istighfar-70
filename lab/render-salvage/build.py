@@ -55,12 +55,14 @@ if not CONTROL:
 :root {{ --rs-grain: url(#g-l); --rs-grain-blend: normal; --rs-mottle: url(#m-l); --rs-a: #7D6243; --rs-b: #6E5B3F; }}
 @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; }} }}
 :root[data-theme="dark"] {{ --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; }}
+@media screen {{
 html .grain {{ mix-blend-mode: var(--rs-grain-blend); }}
 html .grain rect {{ filter: var(--rs-grain); }}
 html .mottle, html .foxing, html .stain {{ mix-blend-mode: normal; }}
 html .mottle rect {{ filter: var(--rs-mottle); }}
 html .foxing {{ background: {grads}; }}
 html .stain {{ background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-a) 0%, transparent 70%), radial-gradient(ellipse 30% 20% at 10% 75%, var(--rs-b) 0%, transparent 60%); }}
+}} /* print keeps the original blend stack: on paper the backdrop is not the page colour */
 </style>
 </head>"""
     edit('css:render-salvage', '</head>', CSS)

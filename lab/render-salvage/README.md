@@ -23,15 +23,17 @@ Chromium headless, 390×844 @3x mobile, 4× CPU, touch scroll of 9000 px, 3 runs
 | infinite ornament animations off (mine) | 18.1 / 33.9 | 54% | no effect |
 | A01X page as shipped | 12.3 / 24.7 | 45% | matches |
 
-Five full-viewport fixed layers blend with `multiply` (light) or `soft-light` (dark): grain over the ink, plus mottle, foxing and stain under the folio. The compositor redoes that blending every scroll frame.
+Four full-viewport fixed layers blend with `multiply` (light) or `soft-light` (dark): grain over the ink, plus mottle, foxing and stain under the folio. The compositor redoes that blending every scroll frame.
 
-## 2. The change: same pixels, no per-frame blending
+## 2. The change: same pixels on screen, no per-frame blending
 
 - **Light grain.** Multiplying by a grey `g` is exactly the same as drawing black at alpha `1-g`. A new filter `#g-l` outputs that alpha directly (in sRGB), so the grain drops its blend mode and still textures the ink exactly.
 - **Mottle, foxing, stain.** These sit under the opaque folio, so they only ever blend with the solid page colour (#E6DACA light, #100F0D dark). Their blended colours are computed once:
   - multiply becomes a per-channel slope;
   - soft-light against a fixed backdrop is piecewise-linear, so a 3-point `feComponentTransfer` table reproduces it exactly;
   - the foxing and stain gradient colours are pre-blended (#7D6243 and #6E5B3F light; #130E09 and #0F0D08 dark).
+  - Grain and mottle are exact. Foxing and stain are exact to within about 1.4/255: in the original they blend over paper *plus mottle*, not the plain page colour.
+  - All of this applies to `@media screen` only. Print keeps the original blend stack, because on paper the backdrop is not the page colour.
 - **Not changed.**
   - Dark-theme grain keeps `soft-light`: soft-light over moving content has no exact non-blending form.
   - The vignette was already normal blending.
@@ -39,7 +41,7 @@ Five full-viewport fixed layers blend with `multiply` (light) or `soft-light` (d
   - `will-change`, the toolbar, ornaments and animations are untouched.
 - **Isolation.**
   - localStorage keys are prefixed `lab-rs-`, as A01X did, so the reader's real counts and prefs are never touched on the production origin.
-  - No service worker registration (production's worker is cache-first).
+  - The page registers no service worker of its own. But if this file is served inside the production worker's scope (`/weekly-awraad/` on the book's origin), that worker controls it and caches it cache-first, with `ignoreSearch`. Lab branches are not deployed, and the device A/B uses private artifacts on another origin, so this is a hosting caveat: never deploy a lab page under that scope.
   - No manifest; `noindex`; the title starts "Lab · render".
 
 ## 3. Evidence
@@ -48,12 +50,14 @@ Five full-viewport fixed layers blend with `multiply` (light) or `soft-light` (d
 |---|---|
 | Speed, same harness (`evidence/lab.md`), light theme | p50 16.7 → **12.0 ms**, p95 31.7 → **24.1 ms**, missing-update frames 42 → 38%, main-thread task −8% |
 | Speed, dark theme | p50 17.0 → **13.5 ms**, p95 31.2 → **27.0 ms** (dark grain still blends) |
-| Looks the same: same-page A/B (style on/off at the same scroll position), 3 engines × light/dark × 390/1280 | wherever the original is stable against itself: max channel delta **3–7/255** (Firefox stable at all 24 offsets: ≤ 4). Deeper offsets move between shots even original-vs-original (content-visibility re-estimation, toolbar auto-hide), so they are excluded and the exclusion is recorded (`evidence/pixel-ab.jsonl`) |
+| Looks the same (my run): same-page A/B (style on/off at the same scroll position), 3 engines × light/dark × 390/1280 | wherever the original is stable against itself: max channel delta **3–7/255** (Firefox stable at all 24 offsets: ≤ 4). Deeper offsets move between shots even original-vs-original (content-visibility re-estimation, toolbar auto-hide), so they are excluded and the exclusion is recorded (`evidence/pixel-ab.jsonl`) |
+| Independent review (fresh Claude, own probes) | Compositor draw time per frame 10.3 → **4.1 ms** light, 10.6 → 5.6 ms dark (viz DrawAndSwap). Same-moment pixel deltas: Chromium ≤7, WebKit ≤4, Firefox ≤4, across Night/Day controls, forced-colors, prefers-contrast and reduced-motion. Storage isolation, counts, theme and reading-position restore all correct, 0 page errors. Findings handled: print now uses the original stack (PDFs carry the same 4 multiply blends; page-1 raster differences are at noise level, the same as lab against itself); wording fixed; service-worker caveat recorded above |
 | Opening emblem | `#veil` markup byte-identical. The patch has no selector reaching the veil. The veil is `z-index:100` with an opaque background, so the patch cannot change its pixels while it covers the page; once it fades, the page behind it is the one checked above |
 | Source | `check.py`: undoing the 13 edits gives the pinned original byte-for-byte; a one-mark mutation fails |
 | Runtime, 3 engines | 0 page errors, 0 failed and 0 external requests; storage keys mirror the original's four, all `lab-rs-`; axe violation set identical to the original (`label-content-name-mismatch` ×9, existing) |
 
 ## Limits / not tested
+- **Theme switch:** for up to 0.6 s while the page's background animates from Day to Night, the pre-blended colours switch at once, so the margins differ from the original by up to 26/255. Accepted, not fixed.
 - **Headless engines only.** Chromium headless uses software compositing and throttles only the main thread. WebKit headless throttles requestAnimationFrame, so I could not measure speed there. iOS Safari is GPU-composited: the direction of the gain is expected [MED], its size is unknown until checked on the owner's iPhone.
 - Not adopted, because they change the look or showed no gain here: toolbar blur, `will-change`. Both are worth a real-device check.
 - Dark mode keeps one blended layer. An approximate non-blending grain for dark mode would change pixels and needs owner approval.
