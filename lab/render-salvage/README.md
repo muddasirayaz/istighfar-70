@@ -146,3 +146,7 @@ D beat A in every one of the four paired runs.
 | modules | 11.9 | 36.5 | 36.8 |
 
 All under the 50 ms target. The modules (lectern frame and key views) add about 1.7 ms at p50. "Tap to frame" is the event time to the next animation frame, not to the screen.
+
+
+### 4e. Compatibility (2026-12-09)
+The book's toolbar colours use `color-mix()` only. In engines without it (Safari before 16.2, i.e. iOS 15 and early 16; older Android WebViews) those declarations are dropped and the toolbar turns transparent over the text. A `:where(.toolbar)` rule now gives it its plain paper and a faint gold rule first. It has zero specificity, so wherever `color-mix` works the book's own declarations still win (no change there). The book's other `color-mix` uses are already inside `@supports` with fallbacks. Static check of all 12 inline scripts: every script parses as ES2020 (acorn), and the optional APIs (wake lock, vibration, DecompressionStream, IntersectionObserver) are feature-tested. **Not verified on a physical old device.**

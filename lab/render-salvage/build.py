@@ -63,6 +63,9 @@ html .mottle, html .foxing, html .stain {{ mix-blend-mode: normal; }}
 html .mottle rect {{ filter: var(--rs-mottle); }}
 html .foxing {{ background: {grads}; }}
 html .stain {{ background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-a) 0%, transparent 70%), radial-gradient(ellipse 30% 20% at 10% 75%, var(--rs-b) 0%, transparent 60%); }}
+/* compatibility (README 4e): the toolbar's colours are color-mix only; without color-mix (Safari < 16.2, older WebViews)
+   they are dropped and the toolbar turns transparent. :where() keeps these below the book's rules wherever color-mix works. */
+:where(.toolbar) {{ background: var(--paper-light); border-bottom: .5px solid rgba(150, 120, 70, .12); }}
 /* text effects (README 4c): the live Arabic under a verified carving is transparent, so its depth filter draws nothing -- dropped;
    the translations' pressed filter becomes the same offset shadow as text-shadow (no offscreen surface per paragraph) */
 html.zw-hand-ok:not(.zw-plain) .ar, html.zw-hand-ok:not(.zw-plain) .section-title-ar, html.zw-hand-ok:not(.zw-plain) .zawiyah-ar,
