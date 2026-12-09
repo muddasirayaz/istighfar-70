@@ -27,23 +27,28 @@
     var s = sitting(), when = s.st ? WHEN[s.st[1]] : '';
     key.classList.toggle('kept', s.kept);
     cap.textContent = s.kept ? 'The ' + when + ' sitting is kept' : (when ? when.charAt(0).toUpperCase() + when.slice(1) + ' sitting' : '');
-    key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'nothing counted yet')));
+    key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'no dhikr complete yet')));
   }
   DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function () { paint(); }, settle: paint, flash: function () {} }); });
   addEventListener('storage', function (e) { if (e.key === 'lab-rs-awraad_zawiya_v1') paint(); });
+  setInterval(paint, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });   // dawn gives way to evening
   // the moment: the key draws itself, the centre lights, then the words; any tap or key, or seven seconds, lets it go
   var live = null;
   document.addEventListener('zw:sitting', function (e) {
     paint(); if (!on() || live) return;
-    var d = e.detail || {}, when = WHEN[d.s] || '', date = '';
+    var d = e.detail || {}, when = WHEN[d.s] || '', date = '', born = performance.now();
     try { var p = String(d.day).split('-'); date = new Date(+p[0], +p[1] - 1, +p[2], 12).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); } catch (er) {}
-    live = document.createElement('div'); live.className = 'lkm'; live.setAttribute('role', 'status');
-    live.innerHTML = star() + '<p class="lkm-cap">The ' + when + ' sitting is kept</p><p class="lkm-date">' + date + '</p>';
-    document.body.appendChild(live);
+    var m = live = document.createElement('div'); m.className = 'lkm'; m.setAttribute('role', 'status');
+    m.innerHTML = star() + '<p class="lkm-cap"></p><p class="lkm-date"></p>';
+    // inside the counting room when it is open (a modal dialog hides what is outside it from a screen reader)
+    var room = Z.el && Z.el(); (room && !room.hidden ? room : document.body).appendChild(m);
+    setTimeout(function () { m.querySelector('.lkm-cap').textContent = 'The ' + when + ' sitting is kept'; m.querySelector('.lkm-date').textContent = date; }, 50);
     var t = setTimeout(go, 7000);
-    function go() { if (!live) return; var m = live; live = null; clearTimeout(t); m.classList.add('out'); removeEventListener('keydown', go, true); setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 650); }
-    live.addEventListener('click', function (ev) { ev.stopPropagation(); go(); });
-    setTimeout(function () { addEventListener('keydown', go, true); }, 600);   // the key that completed the count does not dismiss it
+    function settled() { return performance.now() - born > 600; }   // the tap or key that completed the count does not let it go
+    function go() { if (live !== m) return; live = null; clearTimeout(t); m.classList.add('out'); setTimeout(function () { removeEventListener('keydown', onKey, true); if (m.parentNode) m.parentNode.removeChild(m); }, 650); }
+    function onKey(ev) { if (!m.parentNode) return; ev.preventDefault(); ev.stopImmediatePropagation(); if (live === m && settled()) go(); }   // keys act on nothing else while it shows
+    addEventListener('keydown', onKey, true);
+    ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend'].forEach(function (ty) { m.addEventListener(ty, function (ev) { ev.stopPropagation(); if (ty === 'click' && live === m && settled()) go(); }); });
   });
   document.addEventListener('lab:mods', paint);
   paint();

@@ -18,5 +18,7 @@
     var v; try { v = JSON.parse(e.newValue || '{}') || {}; } catch (er) { return; }
     // shown here without writing back: a write would echo to the other tab and undo its newer taps
     Z.list().forEach(function (c) { var n = +v[c.key] || 0; if (n !== Z.n(c)) Z.sync(c, n); });
+    if (window.__zwSync) window.__zwSync();   // so a later tap here does not file the other tab's sitting again
   });
+  addEventListener('storage', function (e) { if (on() && e.key === 'lab-rs-awraad_zawiya_v1' && window.__zwSync) window.__zwSync(); });
 })();

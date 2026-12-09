@@ -15,7 +15,9 @@ html[data-mod-open] .vd3 { animation-delay: .85s; }
 html[data-mod-open] .vd4 { animation-delay: 1.2s; }
 html[data-mod-open] .veil-dot { animation-duration: .6s; animation-delay: 1.8s; }
 .lob-wrap { display: none; }
-html[data-mod-open] .lob-wrap { display: block; position: relative; width: min(68vw, 290px); }
+html[data-mod-open] .lob-wrap { display: block; position: relative; width: min(68vw, 290px); color: var(--gold); }
+html[data-mod-open] .veil.lifted .lob-wrap, html[data-mod-open] .veil.lifted .veil-mark { animation: lob-leave .35s ease forwards; }
+@keyframes lob-leave { to { opacity: 0; } }
 html[data-mod-open] .lab-open-basmala { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor;
   clip-path: inset(-20% -2% -20% 102%); animation: lob-write 1.8s cubic-bezier(.5, 0, .3, 1) 1.6s forwards; }
 @keyframes lob-write { to { clip-path: inset(-20% -2% -20% -2%); } }

@@ -67,7 +67,16 @@ edit('open:dwell', '      liftVeil();\n      handStart();', '      (window.__lab
 # ── sitting key: the book's own record says when a sitting is kept ──
 edit('key:sitting', 'r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s);',
      "r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s); document.dispatchEvent(new CustomEvent('zw:sitting', { detail: { day: k, s: s } }));   // lab: key")
-edit('key:expose', '  var zwSaveCounts = saveCounts;', '  window.__zwSitting = zwSitting;   // lab: key\n  var zwSaveCounts = saveCounts;')
+edit('key:expose', '  var zwSaveCounts = saveCounts;', '  window.__zwSitting = zwSitting;   // lab: key\n'
+     "  window.__zwSync = function () { try { var r = JSON.parse(localStorage.getItem(ZW_KEY)); if (r && typeof r === 'object' && r.d && r.w) zwRec = r; } catch (e) {} zwWasDone = zwDailyDone(); zwPaint(''); };   // lab: steady -- another tab's counts and record\n"
+     '  var zwSaveCounts = saveCounts;')
+edit('key:no-file-on-restore', 'if (!done || was) return;', "if (!done || was || window.__zwRestoring) return;   // lab: key -- taking back a reset is not a sitting")
+edit('key:restore', 'function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); saveCounts(); settleAll(); }',
+     "function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); window.__zwRestoring = document.documentElement.hasAttribute('data-mod-key'); try { saveCounts(); } finally { window.__zwRestoring = false; } settleAll(); }")
+edit('ring:wake', "function awake() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () {}); } catch (e) {} }",
+     "function awake() { var R = document.documentElement.hasAttribute('data-mod-ring'); try { if (navigator.wakeLock && !(R && lock)) navigator.wakeLock.request('screen').then(function (l) {\n"
+     "      if (R) { if (!end) { l.release(); return; } if (lock && lock !== l) lock.release(); l.addEventListener('release', function () { if (lock === l) lock = null; }); }   // lab: ring -- one lock, none left after the silence\n"
+     "      lock = l; }, function () {}); } catch (e) {} }")
 # ── lighting: generated, gated colours for dawn, dusk and night in both themes (day is the original) ──
 out, rep, ok, Ltok, Dtok = light.build(src); assert ok, 'lighting gates failed'
 edit('light:ambient', '</filter>\n  <rect width="100%" height="100%" filter="url(#m)"/>',

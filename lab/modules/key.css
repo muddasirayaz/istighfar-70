@@ -16,7 +16,7 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
 .lkm { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
   padding: 2rem 1.4rem; text-align: center; background: color-mix(in srgb, var(--paper) 95%, transparent); color: var(--ink);
   animation: lkm-in .5s ease forwards; cursor: pointer; }
-.lkm.out { animation: lkm-out .6s ease forwards; pointer-events: none; }
+.lkm.out { animation: lkm-out .6s ease forwards; }   /* still catches taps while it fades */
 @keyframes lkm-in { from { opacity: 0; } } @keyframes lkm-out { to { opacity: 0; } }
 .lkm svg { width: min(58vw, 240px); height: auto; }
 .lkm .ks { stroke-opacity: 1; stroke-dasharray: 100; stroke-dashoffset: 100; animation: lk-draw .9s cubic-bezier(.45, 0, .2, 1) forwards; }
@@ -30,5 +30,8 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
   .lkm .ks, .lkm .kr { stroke-dashoffset: 0; animation: none; } .lkm .kc { fill: var(--gold); animation: none; }
   .lkm .kd, .lkm-cap, .lkm-date { opacity: 1; animation: none; } .lab-key .ks, .lab-key .kc, .lab-key .kd { transition: none; }
 }
-@media (forced-colors: active) { .lab-key .ks.on, .lab-key.kept .kc, .lkm .kc { fill: CanvasText; } .lkm { background: Canvas; } }
+@media (forced-colors: active) {
+  .lab-key .ks, .lkm .ks { fill: none !important; stroke: CanvasText; stroke-opacity: 1; } .lab-key .ks.on { stroke-width: 2.4; } .lab-key .ks:not(.on) { stroke-dasharray: 3 3; }
+  .lab-key .kc, .lkm .kc { fill: Canvas; stroke: CanvasText; } .lab-key.kept .kc, .lkm .kc { fill: CanvasText; } .lab-key .kd, .lkm .kd { fill: Canvas !important; opacity: 1; }
+  .lab-key .ks, .lab-key .kc, .lab-key .kd { transition: none; } .lkm, .lkm * { animation: none !important; } .lkm .ks, .lkm .kr { stroke-dashoffset: 0; } .lkm-cap, .lkm-date { opacity: 1; } .lkm { background: Canvas; color: CanvasText; } }
 @media print { .lab-key, .lkm { display: none !important; } }

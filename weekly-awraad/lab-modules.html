@@ -38,6 +38,11 @@ html .foxing { background: radial-gradient(ellipse 4px 3px at 12% 8%, var(--rs-a
     radial-gradient(ellipse 4px 3px at 28% 55%, var(--rs-a), transparent),
     radial-gradient(ellipse 3px 4px at 73% 38%, var(--rs-b), transparent); }
 html .stain { background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-a) 0%, transparent 70%), radial-gradient(ellipse 30% 20% at 10% 75%, var(--rs-b) 0%, transparent 60%); }
+/* text effects (README 4c): the live Arabic under a verified carving is transparent, so its depth filter draws nothing -- dropped;
+   the translations' pressed filter becomes the same offset shadow as text-shadow (no offscreen surface per paragraph) */
+html.zw-hand-ok:not(.zw-plain) .ar, html.zw-hand-ok:not(.zw-plain) .section-title-ar, html.zw-hand-ok:not(.zw-plain) .zawiyah-ar,
+html.zw-hand-ok:not(.zw-plain) .main-subtitle, html.zw-hand-ok:not(.zw-plain) .bismillah { filter: none; }
+html .transl, html .section-title-en, html .main-title { filter: none; text-shadow: .2px .3px .6px rgba(10,8,4,.10); }
 } /* print keeps the original blend stack: on paper the backdrop is not the page colour */
 </style>
 <style id="mod-light">
@@ -144,7 +149,7 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
 .lkm { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
   padding: 2rem 1.4rem; text-align: center; background: color-mix(in srgb, var(--paper) 95%, transparent); color: var(--ink);
   animation: lkm-in .5s ease forwards; cursor: pointer; }
-.lkm.out { animation: lkm-out .6s ease forwards; pointer-events: none; }
+.lkm.out { animation: lkm-out .6s ease forwards; }   /* still catches taps while it fades */
 @keyframes lkm-in { from { opacity: 0; } } @keyframes lkm-out { to { opacity: 0; } }
 .lkm svg { width: min(58vw, 240px); height: auto; }
 .lkm .ks { stroke-opacity: 1; stroke-dasharray: 100; stroke-dashoffset: 100; animation: lk-draw .9s cubic-bezier(.45, 0, .2, 1) forwards; }
@@ -158,7 +163,10 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
   .lkm .ks, .lkm .kr { stroke-dashoffset: 0; animation: none; } .lkm .kc { fill: var(--gold); animation: none; }
   .lkm .kd, .lkm-cap, .lkm-date { opacity: 1; animation: none; } .lab-key .ks, .lab-key .kc, .lab-key .kd { transition: none; }
 }
-@media (forced-colors: active) { .lab-key .ks.on, .lab-key.kept .kc, .lkm .kc { fill: CanvasText; } .lkm { background: Canvas; } }
+@media (forced-colors: active) {
+  .lab-key .ks, .lkm .ks { fill: none !important; stroke: CanvasText; stroke-opacity: 1; } .lab-key .ks.on { stroke-width: 2.4; } .lab-key .ks:not(.on) { stroke-dasharray: 3 3; }
+  .lab-key .kc, .lkm .kc { fill: Canvas; stroke: CanvasText; } .lab-key.kept .kc, .lkm .kc { fill: CanvasText; } .lab-key .kd, .lkm .kd { fill: Canvas !important; opacity: 1; }
+  .lab-key .ks, .lab-key .kc, .lab-key .kd { transition: none; } .lkm, .lkm * { animation: none !important; } .lkm .ks, .lkm .kr { stroke-dashoffset: 0; } .lkm-cap, .lkm-date { opacity: 1; } .lkm { background: Canvas; color: CanvasText; } }
 @media print { .lab-key, .lkm { display: none !important; } }
 
 </style>
@@ -221,7 +229,9 @@ html[data-mod-open] .vd3 { animation-delay: .85s; }
 html[data-mod-open] .vd4 { animation-delay: 1.2s; }
 html[data-mod-open] .veil-dot { animation-duration: .6s; animation-delay: 1.8s; }
 .lob-wrap { display: none; }
-html[data-mod-open] .lob-wrap { display: block; position: relative; width: min(68vw, 290px); }
+html[data-mod-open] .lob-wrap { display: block; position: relative; width: min(68vw, 290px); color: var(--gold); }
+html[data-mod-open] .veil.lifted .lob-wrap, html[data-mod-open] .veil.lifted .veil-mark { animation: lob-leave .35s ease forwards; }
+@keyframes lob-leave { to { opacity: 0; } }
 html[data-mod-open] .lab-open-basmala { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor;
   clip-path: inset(-20% -2% -20% 102%); animation: lob-write 1.8s cubic-bezier(.5, 0, .3, 1) 1.6s forwards; }
 @keyframes lob-write { to { clip-path: inset(-20% -2% -20% -2%); } }
@@ -257,6 +267,13 @@ window.__labOpen = function (lift) {
   var w = document.documentElement.hasAttribute('data-mod-open') ? window.__labOpenMs - performance.now() : 0;
   if (w > 0) setTimeout(lift, w); else lift();
 };
+(function () {   // the page under the veil cannot be reached until it lifts (either of the book's two lifts)
+  var v = document.getElementById('veil'), H = document.documentElement; if (!v || !H.hasAttribute('data-mod-open') || !document.body) return;
+  document.body.setAttribute('inert', '');
+  function free() { if (!v.isConnected || v.classList.contains('lifted')) { document.body.removeAttribute('inert'); mo.disconnect(); } }
+  var mo = new MutationObserver(free); mo.observe(v, { attributes: true, attributeFilter: ['class'] }); mo.observe(document.body, { childList: true });
+  setTimeout(function () { document.body.removeAttribute('inert'); }, 15000);   // never held longer than the book's own longest wait
+})();
 
 </script>
 <meta charset="utf-8">
@@ -4139,7 +4156,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   function getN(c) { return counts[c.key] || 0; }
   function snapshot() { var o = {}; counters.forEach(function (c) { o[c.key] = getN(c); }); return o; }
   function settleAll(instant) { counters.forEach(function (c) { c.views.forEach(function (v) { v.settle(instant); }); }); }
-  function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); saveCounts(); settleAll(); }
+  function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); window.__zwRestoring = document.documentElement.hasAttribute('data-mod-key'); try { saveCounts(); } finally { window.__zwRestoring = false; } settleAll(); }
   function setN(c, n, opts) {
     n = Math.max(0, Math.min(c.target, n));
     var old = getN(c);
@@ -7090,11 +7107,12 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     return [zwIso(zwAdd(now, -1)), 'M'];
   }
   window.__zwSitting = zwSitting;   // lab: key
+  window.__zwSync = function () { try { var r = JSON.parse(localStorage.getItem(ZW_KEY)); if (r && typeof r === 'object' && r.d && r.w) zwRec = r; } catch (e) {} zwWasDone = zwDailyDone(); zwPaint(''); };   // lab: steady -- another tab's counts and record
   var zwSaveCounts = saveCounts;
   saveCounts = function () {
     zwSaveCounts();
     var done = zwDailyDone(), was = zwWasDone; zwWasDone = done;
-    if (!done || was) return;
+    if (!done || was || window.__zwRestoring) return;   // lab: key -- taking back a reset is not a sitting
     var st = zwSitting(new Date()), k = st[0], s = st[1];
     var r = zwRec.d[k] || (zwRec.d[k] = {});
     if (r[s]) return;
@@ -7468,7 +7486,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     ring.setAttribute('class', 'zw-muraq-ring'); ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('aria-hidden', 'true');
     ring.innerHTML = '<circle cx="50" cy="50" r="47" pathLength="100"/>'; wrap.appendChild(ring);
     time.classList.remove('visible');
-    function awake() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () {}); } catch (e) {} }
+    function awake() { var R = document.documentElement.hasAttribute('data-mod-ring'); try { if (navigator.wakeLock && !(R && lock)) navigator.wakeLock.request('screen').then(function (l) {
+      if (R) { if (!end) { l.release(); return; } if (lock && lock !== l) lock.release(); l.addEventListener('release', function () { if (lock === l) lock = null; }); }   // lab: ring -- one lock, none left after the silence
+      lock = l; }, function () {}); } catch (e) {} }
     function rest() { try { if (lock) lock.release(); } catch (e) {} lock = null; }
     function stop(done) {
       clearInterval(iv); iv = 0; end = 0; rest(); try { localStorage.removeItem('lab-rs-silence-end'); } catch (e) {}   // lab: ring
@@ -7669,7 +7689,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     var v; try { v = JSON.parse(e.newValue || '{}') || {}; } catch (er) { return; }
     // shown here without writing back: a write would echo to the other tab and undo its newer taps
     Z.list().forEach(function (c) { var n = +v[c.key] || 0; if (n !== Z.n(c)) Z.sync(c, n); });
+    if (window.__zwSync) window.__zwSync();   // so a later tap here does not file the other tab's sitting again
   });
+  addEventListener('storage', function (e) { if (on() && e.key === 'lab-rs-awraad_zawiya_v1' && window.__zwSync) window.__zwSync(); });
 })();
 
 </script>
@@ -7719,23 +7741,28 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     var s = sitting(), when = s.st ? WHEN[s.st[1]] : '';
     key.classList.toggle('kept', s.kept);
     cap.textContent = s.kept ? 'The ' + when + ' sitting is kept' : (when ? when.charAt(0).toUpperCase() + when.slice(1) + ' sitting' : '');
-    key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'nothing counted yet')));
+    key.setAttribute('aria-label', 'Sitting key: ' + (s.kept ? 'the ' + when + ' sitting is kept' : DAILY.filter(function (k, i) { return done[i]; }).map(function (k) { return NAMES[k]; }).join(', ') + (done.some(Boolean) ? ' complete' : 'no dhikr complete yet')));
   }
   DAILY.forEach(function (k) { var c = cs(k); if (c) c.views.push({ c: c, update: function () { paint(); }, settle: paint, flash: function () {} }); });
   addEventListener('storage', function (e) { if (e.key === 'lab-rs-awraad_zawiya_v1') paint(); });
+  setInterval(paint, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) paint(); });   // dawn gives way to evening
   // the moment: the key draws itself, the centre lights, then the words; any tap or key, or seven seconds, lets it go
   var live = null;
   document.addEventListener('zw:sitting', function (e) {
     paint(); if (!on() || live) return;
-    var d = e.detail || {}, when = WHEN[d.s] || '', date = '';
+    var d = e.detail || {}, when = WHEN[d.s] || '', date = '', born = performance.now();
     try { var p = String(d.day).split('-'); date = new Date(+p[0], +p[1] - 1, +p[2], 12).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); } catch (er) {}
-    live = document.createElement('div'); live.className = 'lkm'; live.setAttribute('role', 'status');
-    live.innerHTML = star() + '<p class="lkm-cap">The ' + when + ' sitting is kept</p><p class="lkm-date">' + date + '</p>';
-    document.body.appendChild(live);
+    var m = live = document.createElement('div'); m.className = 'lkm'; m.setAttribute('role', 'status');
+    m.innerHTML = star() + '<p class="lkm-cap"></p><p class="lkm-date"></p>';
+    // inside the counting room when it is open (a modal dialog hides what is outside it from a screen reader)
+    var room = Z.el && Z.el(); (room && !room.hidden ? room : document.body).appendChild(m);
+    setTimeout(function () { m.querySelector('.lkm-cap').textContent = 'The ' + when + ' sitting is kept'; m.querySelector('.lkm-date').textContent = date; }, 50);
     var t = setTimeout(go, 7000);
-    function go() { if (!live) return; var m = live; live = null; clearTimeout(t); m.classList.add('out'); removeEventListener('keydown', go, true); setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 650); }
-    live.addEventListener('click', function (ev) { ev.stopPropagation(); go(); });
-    setTimeout(function () { addEventListener('keydown', go, true); }, 600);   // the key that completed the count does not dismiss it
+    function settled() { return performance.now() - born > 600; }   // the tap or key that completed the count does not let it go
+    function go() { if (live !== m) return; live = null; clearTimeout(t); m.classList.add('out'); setTimeout(function () { removeEventListener('keydown', onKey, true); if (m.parentNode) m.parentNode.removeChild(m); }, 650); }
+    function onKey(ev) { if (!m.parentNode) return; ev.preventDefault(); ev.stopImmediatePropagation(); if (live === m && settled()) go(); }   // keys act on nothing else while it shows
+    addEventListener('keydown', onKey, true);
+    ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend'].forEach(function (ty) { m.addEventListener(ty, function (ev) { ev.stopPropagation(); if (ty === 'click' && live === m && settled()) go(); }); });
   });
   document.addEventListener('lab:mods', paint);
   paint();
