@@ -25,12 +25,12 @@
  },
  "silenceOpen": true,
  "silence": {
-  "left": 178,
+  "left": 177,
   "btn": "End",
-  "off": 98.88888888888889
+  "off": 100
  },
  "afterReload": {
-  "left": 169,
+  "left": 167,
   "btn": "End",
   "still": true
  },

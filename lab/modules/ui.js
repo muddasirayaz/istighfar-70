@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'lab-rs-mods', H = document.documentElement, btn = document.getElementById('lab-btn'); if (!btn) return;
-  var MODS = [['light', 'Lighting', 'Paper, ink and gold take the hour’s light'], ['lectern', 'Lectern', 'The counting room as a page on a stand'], ['ring', 'Silence ring', 'Three minutes, kept through a reload']];
+  var MODS = [['light', 'Lighting', 'Paper, ink and gold take the hour’s light'], ['lectern', 'Lectern', 'The counting room as a page on a stand'], ['ring', 'Silence ring', 'Three minutes, kept through a reload; the lamp lowered around the silence'], ['steady', 'Steady counting', 'A held key counts once; other tabs stay in step']];
   var HOURS = [['', 'Now'], ['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']];
   var sheet = document.createElement('div'); sheet.className = 'lab-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Lab features');
   sheet.innerHTML = '<button type="button" class="lab-close">Done</button><h2>Lab</h2><p class="lab-note">Experimental features on a copy of the book. Your real counts are not touched.</p>' +
@@ -13,6 +13,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
   function sync() {
     MODS.forEach(function (m) { sheet.querySelector('#lab-' + m[0]).checked = H.hasAttribute('data-mod-' + m[0]); });
+    var lo = window.__labLightOff, li = sheet.querySelector('#lab-light'); if (lo && li) { li.disabled = true; li.closest('.lab-row').querySelector('small').textContent = 'Steps aside here: ' + lo + '.'; }
     [].forEach.call(sheet.querySelectorAll('.lab-hours button'), function (b) { b.setAttribute('aria-pressed', String((window.__labHour || '') === b.getAttribute('data-hour'))); });
   }
   sheet.addEventListener('change', function (e) {

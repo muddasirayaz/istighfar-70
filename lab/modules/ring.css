@@ -1,0 +1,19 @@
+/* Silence ring, the room: the book lowers its light uniformly while the three minutes run (.zw-warm under html.zw-still).
+   With the module on, the lamp is lowered further everywhere except a pool on the silence itself: inside the pool the page keeps
+   its full contrast; outside it is deliberately dim (eyes are closed). The line under the button is shown when it has something
+   to say. */
+html[data-mod-ring].zw-still .zw-warm {
+  background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
+    rgba(18,11,4,0) 0%, rgba(18,11,4,0) 100%, rgba(18,11,4,.46) 185%); }
+@media (prefers-color-scheme: dark) { html[data-mod-ring].zw-still:not([data-theme="light"]) .zw-warm {
+  background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
+    rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%, rgba(0,0,0,.55) 185%); } }
+html[data-mod-ring][data-theme="dark"].zw-still .zw-warm {
+  background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
+    rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%, rgba(0,0,0,.55) 185%); }
+html[data-mod-ring] .muraqabah-time.lab-said { display: block; color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+/* the lectern's silence page: the same lamp, lowered toward the edges while the ring runs */
+html[data-mod-ring] .lec-silence.lec-running {
+  background: radial-gradient(circle at 50% 46%, var(--paper-light) 0%, var(--paper) 60%, color-mix(in srgb, var(--paper) 58%, #140c05) 100%); }
+@media (forced-colors: active) { html[data-mod-ring].zw-still .zw-warm, html[data-mod-ring] .lec-silence.lec-running { background: none; } }
+@media print { html[data-mod-ring] .muraqabah-time.lab-said { display: none; } }

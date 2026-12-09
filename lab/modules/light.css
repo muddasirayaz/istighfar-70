@@ -1,0 +1,4 @@
+/* the colophon's light line: the credit line's own small type */
+#lab-light-line { margin-top: .5rem; font: normal .7rem/1.5 var(--font-body); letter-spacing: .06em; color: var(--ink-faint); }
+.colophon.colophon-visible #lab-light-line { animation-delay: 1.05s; }
+#lab-light-line[hidden] { display: none; }

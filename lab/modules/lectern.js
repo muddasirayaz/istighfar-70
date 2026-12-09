@@ -83,7 +83,7 @@
   }
   function tick() {
     var left = window.__zw && window.__zw.silence ? window.__zw.silence() : 0, mb = document.getElementById('muraq-btn');
-    arc.setAttribute('stroke-dashoffset', String(left > 0 ? 100 * left / 180 : 100));
+    arc.setAttribute('stroke-dashoffset', String(left > 0 ? 100 * left / 180 : 100)); sp.classList.toggle('lec-running', left > 0);
     sbtn.textContent = left > 0 ? 'End' : (mb && /Complete/.test(mb.textContent) ? 'Complete' : 'Begin Silence');
   }
   function closeSilence() { if (!sp) return; sp.hidden = true; clearInterval(siv); if (sp._from && sp._from.focus) sp._from.focus({ preventScroll: true }); }
