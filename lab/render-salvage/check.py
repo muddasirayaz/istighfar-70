@@ -8,6 +8,7 @@ s, n = re.subn(r'<style id="render-salvage">.*?</style>\n</head>', '</head>', s,
 s, n1 = re.subn(r'<filter id="g-l">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#g\)"/>)', r'\1', s, flags=re.S)
 s, n2 = re.subn(r'<filter id="m-l">.*?</filter><filter id="m-d">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#m\)"/>)', r'\1', s, flags=re.S)
 assert (n, n1, n2) in ((1, 1, 1), (0, 0, 0)), (n, n1, n2)
+s, nz = re.subn(r"\n      try \{ if \(!e\.isIntersecting\) \{ e\.target\.__zwHeld = .*?\} catch \(er\) \{\} \}\);", " });", s, count=1, flags=re.S)
 # WebKit fixed-SVG wrap undone
 for k, u in (('grain', 'g'), ('mottle', 'm')):
     s = s.replace(f'<div class="{k}" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">', f'<svg class="{k}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">', 1)
