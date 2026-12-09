@@ -15,6 +15,7 @@
 :root { --rs-grain: url(#g-l); --rs-grain-blend: normal; --rs-mottle: url(#m-l); --rs-a: #7D6243; --rs-b: #6E5B3F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; } }
 :root[data-theme="dark"] { --rs-grain: url(#g); --rs-grain-blend: soft-light; --rs-mottle: url(#m-d); --rs-a: #130E09; --rs-b: #0F0D08; }
+.paper-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } /* the paper SVGs sit inside their fixed div (WebKit) */
 @media screen {
 html .grain { mix-blend-mode: var(--rs-grain-blend); }
 html .grain rect { filter: var(--rs-grain); }
@@ -1916,23 +1917,23 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 <div class="read-progress" id="readProgress"></div>
 
 <!-- Paper grain — fine directional fibers (horizontal bias simulates laid paper) -->
-<svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="grain" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">
   <filter id="g">
     <feTurbulence type="fractalNoise" baseFrequency="0.8 0.35" numOctaves="4" seed="3" stitchTiles="stitch"/>
     <feColorMatrix type="saturate" values="0"/>
   </filter>
   <filter id="g-l"><feTurbulence type="fractalNoise" baseFrequency="0.8 0.35" numOctaves="4" seed="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0" result="n"/><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1"/><feComposite in2="n" operator="in"/></filter>
   <rect width="100%" height="100%" filter="url(#g)"/>
-</svg>
+</svg></div>
 <!-- Coarse parchment mottling — large-scale aging variation -->
-<svg class="mottle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<div class="mottle" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">
   <filter id="m">
     <feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/>
     <feColorMatrix type="saturate" values="0"/>
   </filter>
   <filter id="m-l"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="linear" slope="0.901961"/><feFuncG type="linear" slope="0.854902"/><feFuncB type="linear" slope="0.792157"/></feComponentTransfer></filter><filter id="m-d"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="table" tableValues="0.003937 0.062745 0.207689"/><feFuncG type="table" tableValues="0.003460 0.058824 0.197028"/><feFuncB type="table" tableValues="0.002599 0.050980 0.174854"/></feComponentTransfer></filter><filter id="m-l-dawn"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="linear" slope="0.843137"/><feFuncG type="linear" slope="0.843137"/><feFuncB type="linear" slope="0.866667"/></feComponentTransfer></filter><filter id="m-d-dawn"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="table" tableValues="0.003460 0.058824 0.197028"/><feFuncG type="table" tableValues="0.003460 0.058824 0.197028"/><feFuncB type="table" tableValues="0.003937 0.062745 0.207689"/></feComponentTransfer></filter><filter id="m-l-dusk"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="linear" slope="0.941176"/><feFuncG type="linear" slope="0.839216"/><feFuncB type="linear" slope="0.741176"/></feComponentTransfer></filter><filter id="m-d-dusk"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="table" tableValues="0.004444 0.066667 0.218074"/><feFuncG type="table" tableValues="0.003460 0.058824 0.197028"/><feFuncB type="table" tableValues="0.002215 0.047059 0.163328"/></feComponentTransfer></filter><filter id="m-l-night"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="linear" slope="0.886275"/><feFuncG type="linear" slope="0.772549"/><feFuncB type="linear" slope="0.686275"/></feComponentTransfer></filter><filter id="m-d-night"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.03" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer color-interpolation-filters="sRGB"><feFuncR type="table" tableValues="0.004444 0.066667 0.218074"/><feFuncG type="table" tableValues="0.003014 0.054902 0.186085"/><feFuncB type="table" tableValues="0.001861 0.043137 0.151503"/></feComponentTransfer></filter>
   <rect width="100%" height="100%" filter="url(#m)"/>
-</svg>
+</svg></div>
 <div class="foxing" aria-hidden="true"></div>
 <div class="stain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>

@@ -1,7 +1,7 @@
 # Lab · modules — features harvested from C01 (Living Manuscript) onto the original
 
 **Experimental lab copy. Not deployed. `weekly-awraad/index.html` and `main` are untouched.**
-Page: `weekly-awraad/lab-modules.html` (built, never hand-edited). Base: `lab/render-salvage` at `03147d7`, which is the original (blob `e5f67b5`) plus the measured rendering fixes.
+Page: `weekly-awraad/lab-modules.html` (built, never hand-edited). Base: `lab/render-salvage` at `e4e6c9c` (merged), which is the original (blob `e5f67b5`) plus the measured rendering fixes, now including the WebKit fixed-SVG fix (render-salvage README §4b).
 
 The owner chose three features from C01 to bring onto the original page: **Lighting**, **Lectern** and **Silence ring**. Each is a switch (with a fourth, Steady counting, from Harvest II) in a **Lab** sheet (the "Lab" button in the reader's own toolbar). All three are on by default. The choice is kept on this device under a lab key (`lab-rs-mods`). With all switches off, the page is the render-salvage page.
 
@@ -43,7 +43,7 @@ The original already has the hour's light direction from the sun, relief in the 
 
 ## Limits (not claimed)
 - No physical iPhone. Haptics, VoiceOver and wake lock are untested.
-- WebKit's blank Arabic after a fast fling (3.5–4.3 s) is inherited from the original and still open (investigation separate).
+- WebKit's blank Arabic after a fast fling: the main cause is fixed in the base (render-salvage §4b; this page, one WebKit run: p95 3.0 s, total 12.4 s). About 1–3 s remains.
 - Night here is the original's material relit by a lamp. C01's indigo night folio is not included.
 - The Lab sheet's hour preview resets on reload by design (the clock decides).
 - Lighting's step-aside is read at load. Changing the contrast setting while the page is open takes effect on the next load.
