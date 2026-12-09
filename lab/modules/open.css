@@ -1,20 +1,43 @@
-/* Opening (owner, 2026-12-09): the book's own emblem draws itself slowly, and beneath it the basmala is written right to left in
-   the Madinah hand (the book's own pre-shaped outlines, copied from its title page at build time). The veil lifts three seconds
-   after the page is opened, or when the hand has arrived if that is later. Off: the original's quick emblem. */
+/* Opening (owner, 2026-12-09): about seven seconds, in three movements, each sized to its work.
+     0.1–2.3 s  the book's own emblem draws itself (squares, inner square, circle, then the dot);
+     1.6–3.4 s  the basmala is written beneath it, right to left, in the Madinah hand (the book's own pre-shaped outlines);
+     3.5–6.5 s  a light passes through the basmala, right to left, at the pace of an unhurried recitation (about three seconds);
+     7.0 s      the veil lifts (or later, if the hand has not yet arrived).
+   The light is a copy of the letters in light, seen through a moving window: the window and the letters inside it move in
+   opposite directions on the compositor, so the letters stay still and only the light travels, smoothly even while the page is
+   being prepared underneath. Off: the original's quick emblem. */
 html[data-mod-open] .veil { flex-direction: column; gap: clamp(20px, 4.5vh, 34px); }
 html[data-mod-open] .veil-mark { width: 92px; height: 92px; }
-html[data-mod-open] .vd { animation-duration: 1s; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+html[data-mod-open] .vd { animation-duration: 1.1s; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
 html[data-mod-open] .vd1 { animation-delay: .1s; }
-html[data-mod-open] .vd2 { animation-delay: .4s; }
-html[data-mod-open] .vd3 { animation-delay: .75s; }
-html[data-mod-open] .vd4 { animation-delay: 1s; }
-html[data-mod-open] .veil-dot { animation-duration: .5s; animation-delay: 1.65s; }
-.lab-open-basmala { display: none; }
-html[data-mod-open] .lab-open-basmala { display: block; width: min(68vw, 290px); height: auto; overflow: visible; fill: currentColor;
-  clip-path: inset(-20% -2% -20% 102%); animation: lob-write 1.2s cubic-bezier(.5, 0, .3, 1) 1.15s forwards;   /* written by 2.35 s; held until the lift at 3 s */ }
+html[data-mod-open] .vd2 { animation-delay: .45s; }
+html[data-mod-open] .vd3 { animation-delay: .85s; }
+html[data-mod-open] .vd4 { animation-delay: 1.2s; }
+html[data-mod-open] .veil-dot { animation-duration: .6s; animation-delay: 1.8s; }
+.lob-wrap { display: none; }
+html[data-mod-open] .lob-wrap { display: block; position: relative; width: min(68vw, 290px); }
+html[data-mod-open] .lab-open-basmala { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor;
+  clip-path: inset(-20% -2% -20% 102%); animation: lob-write 1.8s cubic-bezier(.5, 0, .3, 1) 1.6s forwards; }
 @keyframes lob-write { to { clip-path: inset(-20% -2% -20% -2%); } }
+/* the light: a window 34% of the line wide, soft at both edges, carrying the letters in light */
+.lob-beam { position: absolute; left: 0; top: -30%; bottom: -30%; width: 34%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 58%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+  transform: translateX(294.12%); animation: lob-beam 3s cubic-bezier(.42, .05, .58, .95) 3.5s forwards; will-change: transform; }
+/* on light paper, light reads as a gleam: brighter, warmer gilt with a white-gold halo (the letters keep their weight); on the dark
+   folio the letters themselves light up */
+.lob-light { position: absolute; left: 0; top: 18.75%; width: 294.12%; height: auto; overflow: visible; fill: #C08A28;
+  filter: drop-shadow(0 0 2.5px rgba(255, 251, 236, 1)) drop-shadow(0 0 7px rgba(255, 222, 140, .75)); transform: translateX(-100%); animation: lob-light 3s cubic-bezier(.42, .05, .58, .95) 3.5s forwards; will-change: transform; }
+html[data-theme="dark"] .lob-light { fill: #FFEDB8; filter: drop-shadow(0 0 4px rgba(255, 214, 130, .75)); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .lob-light { fill: #FFEDB8; filter: drop-shadow(0 0 4px rgba(255, 214, 130, .75)); } }
+@keyframes lob-beam { from { transform: translateX(294.12%); } to { transform: translateX(-100%); } }
+@keyframes lob-light { from { transform: translateX(-100%); } to { transform: translateX(34%); } }
 @media (prefers-reduced-motion: reduce) {
   html[data-mod-open] .vd, html[data-mod-open] .veil-dot { animation-duration: .01s; animation-delay: 0s; }
   html[data-mod-open] .lab-open-basmala { clip-path: none; opacity: 0; animation: lob-fade .6s ease .2s forwards; }
+  /* no travelling: the whole line brightens and settles once, in the same three seconds */
+  .lob-beam { width: 100%; -webkit-mask-image: none; mask-image: none; transform: none; opacity: 0; animation: lob-glow 3s ease 3.5s forwards; }
+  .lob-light { width: 100%; transform: none; animation: none; }
 }
 @keyframes lob-fade { to { opacity: 1; } }
+@keyframes lob-glow { 45% { opacity: .6; } to { opacity: 0; } }
+@media (forced-colors: active) { .lob-beam { display: none; } }

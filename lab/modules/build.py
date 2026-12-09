@@ -53,11 +53,16 @@ _defs = ''.join(_re.search(r'<path id="' + g + r'" d="[^"]*"/>', src).group(0).r
 assert len(_ids) >= 10 and _defs.count('<path') == len(_ids), 'basmala outlines not found in the source'
 _svg = _re.sub(r'<svg viewBox="([^"]+)" style="[^"]*">', r'<svg class="lab-open-basmala" viewBox="\1" aria-hidden="true" focusable="false"><defs>' + _defs.replace('\\', '\\\\') + '</defs>', _svg, count=1)
 _svg = _svg.replace('href="#zt', 'href="#lo-zt'); assert 'href="#zt' not in _svg
+# the light passes through a copy of the same letters (uses only; the outlines are defined once, above)
+_vb = _re.search(r'viewBox="([^"]+)"', _svg).group(1); _uses = _svg[_svg.index('</defs>') + 7:_svg.rindex('</svg>')]
+assert _uses.count('<use ') >= 10
+_svg = ('<div class="lob-wrap">' + _svg + '<div class="lob-beam" aria-hidden="true"><svg class="lob-light" viewBox="' + _vb + '" aria-hidden="true" focusable="false">'
+        + _uses + '</svg></div></div>')
 edit('open:veil', '<circle r="2.5" fill="currentColor" class="veil-dot"/>\n    </g>\n  </svg>\n</div>\n',
      '<circle r="2.5" fill="currentColor" class="veil-dot"/>\n    </g>\n  </svg>\n  ' + _svg + '\n</div>\n'
      '<style id="mod-open">\n' + read('open.css') + '\n</style>\n<script id="mod-open-js">\n' + read('open.js') + '\n</script>\n')
 edit('open:dwell-early', 'var drawn = new Promise(function (r) { setTimeout(r, 1000); });',
-     'var drawn = new Promise(function (r) { setTimeout(r, document.documentElement.hasAttribute("data-mod-open") ? Math.max(1000, 3000 - performance.now()) : 1000); });   /* lab: opening */')
+     'var drawn = new Promise(function (r) { setTimeout(r, document.documentElement.hasAttribute("data-mod-open") ? Math.max(1000, (window.__labOpenMs || 7000) - performance.now()) : 1000); });   /* lab: opening */')
 edit('open:dwell', '      liftVeil();\n      handStart();', '      (window.__labOpen || function (f) { f(); })(liftVeil);   // lab: opening\n      handStart();')
 # ── sitting key: the book's own record says when a sitting is kept ──
 edit('key:sitting', 'r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s);',
