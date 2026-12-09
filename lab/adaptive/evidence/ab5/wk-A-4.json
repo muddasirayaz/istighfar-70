@@ -1,0 +1,321 @@
+{
+ "label": "wk-A-4",
+ "engine": "webkit",
+ "sampleMs": 16,
+ "neg": "none",
+ "flat": "on",
+ "landedAtMs": 71237,
+ "legacy": {
+  "n": 21,
+  "p50": 184,
+  "p95": 651,
+  "max": 914
+ },
+ "allEpisodes": {
+  "n": 24,
+  "p50": 184,
+  "p95": 651,
+  "max": 914
+ },
+ "elementMs": 4939,
+ "closed": {
+  "faithful": 21,
+  "left": 3
+ },
+ "spanningLanding": 0,
+ "postLanding": {
+  "blocks": 6,
+  "zeroExposure": 5,
+  "timeToFaithful": {
+   "n": 6,
+   "p50": 0,
+   "p95": 364,
+   "max": 364
+  },
+  "over500": 0,
+  "withheld": 0,
+  "unresolved": 0,
+  "leftBeforeFaithful": 0
+ },
+ "sampling": {
+  "gapP50": 20,
+  "gapP99": 363,
+  "gapMax": 1130,
+  "samplerCostMeanMs": 1.02,
+  "samplerCostMaxMs": 212
+ },
+ "ink": {
+  "checked": 2,
+  "empty": 0
+ },
+ "flatN": 2,
+ "errors": [],
+ "eps": [
+  {
+   "ms": 39,
+   "start": 1763,
+   "end": 1802,
+   "y": 4560,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 44,
+   "start": 3096,
+   "end": 3140,
+   "y": 6022,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 57,
+   "start": 4480,
+   "end": 4537,
+   "y": 8480,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 247,
+   "start": 14236,
+   "end": 14483,
+   "y": 17079,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 181,
+   "start": 17037,
+   "end": 17218,
+   "y": 21143,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 174,
+   "start": 18572,
+   "end": 18746,
+   "y": 23714,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 202,
+   "start": 20055,
+   "end": 20257,
+   "y": 26663,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 364,
+   "start": 21560,
+   "end": 21924,
+   "y": 29767,
+   "closed": "faithful",
+   "spans": false,
+   "after": true
+  },
+  {
+   "ms": 31,
+   "start": 30668,
+   "end": 30699,
+   "y": 22663,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 315,
+   "start": 32192,
+   "end": 32507,
+   "y": 19783,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 51,
+   "start": 33487,
+   "end": 33538,
+   "y": 18263,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 914,
+   "start": 34931,
+   "end": 35845,
+   "y": 16503,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 281,
+   "start": 38349,
+   "end": 38630,
+   "y": 12823,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 316,
+   "start": 38349,
+   "end": 38665,
+   "y": 12823,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 25,
+   "start": 39845,
+   "end": 39870,
+   "y": 10663,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 25,
+   "start": 39845,
+   "end": 39870,
+   "y": 10663,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 18,
+   "start": 41349,
+   "end": 41367,
+   "y": 8823,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 16,
+   "start": 49755,
+   "end": 49771,
+   "y": 12976,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 651,
+   "start": 51323,
+   "end": 51974,
+   "y": 16464,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 22,
+   "start": 53795,
+   "end": 53817,
+   "y": 19044,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 184,
+   "start": 55241,
+   "end": 55425,
+   "y": 21264,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 238,
+   "start": 63639,
+   "end": 63877,
+   "y": 26376,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 268,
+   "start": 69316,
+   "end": 69584,
+   "y": 36820,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 276,
+   "start": 70689,
+   "end": 70965,
+   "y": 39060,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  }
+ ],
+ "pl": [
+  {
+   "land": 0,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 1,
+   "wait": 364,
+   "zero": false,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 2,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 3,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 4,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 4,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  }
+ ]
+}

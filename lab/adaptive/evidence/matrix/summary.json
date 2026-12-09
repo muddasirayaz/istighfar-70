@@ -1,0 +1,32 @@
+{
+ "chromium": {
+  "lectern": true,
+  "harvest2": true,
+  "review1": true,
+  "review2": true,
+  "openkey": true,
+  "open7": true,
+  "axe0": true,
+  "modulesOff": true
+ },
+ "webkit": {
+  "lectern": true,
+  "harvest2": true,
+  "review1": true,
+  "review2": true,
+  "openkey": true,
+  "open7": true,
+  "axe0": true,
+  "modulesOff": true
+ },
+ "firefox": {
+  "lectern": true,
+  "harvest2": true,
+  "review1": true,
+  "review2": true,
+  "openkey": true,
+  "open7": true,
+  "axe0": true,
+  "modulesOff": true
+ }
+}

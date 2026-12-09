@@ -1,0 +1,28 @@
+{
+ "A": {
+  "runs": 5,
+  "postLanding_blocks": 30,
+  "zeroExposure": 20,
+  "ttf_p50": 0,
+  "ttf_p95": 344,
+  "ttf_max": 364,
+  "over500": 0,
+  "unresolved": 0,
+  "withheld": 0,
+  "fling_legacy_p95": 863,
+  "elementMs_mean": 6177
+ },
+ "B": {
+  "runs": 5,
+  "postLanding_blocks": 29,
+  "zeroExposure": 13,
+  "ttf_p50": 20,
+  "ttf_p95": 688,
+  "ttf_max": 701,
+  "over500": 4,
+  "unresolved": 0,
+  "withheld": 0,
+  "fling_legacy_p95": 707,
+  "elementMs_mean": 7124
+ }
+}

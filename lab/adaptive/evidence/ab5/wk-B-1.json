@@ -1,0 +1,402 @@
+{
+ "label": "wk-B-1",
+ "engine": "webkit",
+ "sampleMs": 16,
+ "neg": "none",
+ "flat": "on",
+ "landedAtMs": 66497,
+ "legacy": {
+  "n": 30,
+  "p50": 334,
+  "p95": 572,
+  "max": 622
+ },
+ "allEpisodes": {
+  "n": 33,
+  "p50": 334,
+  "p95": 572,
+  "max": 622
+ },
+ "elementMs": 10863,
+ "closed": {
+  "faithful": 30,
+  "left": 3
+ },
+ "spanningLanding": 0,
+ "postLanding": {
+  "blocks": 6,
+  "zeroExposure": 3,
+  "timeToFaithful": {
+   "n": 6,
+   "p50": 237,
+   "p95": 456,
+   "max": 456
+  },
+  "over500": 0,
+  "withheld": 0,
+  "unresolved": 0,
+  "leftBeforeFaithful": 0
+ },
+ "sampling": {
+  "gapP50": 20,
+  "gapP99": 309,
+  "gapMax": 528,
+  "samplerCostMeanMs": 0.68,
+  "samplerCostMaxMs": 161
+ },
+ "ink": {
+  "checked": 2,
+  "empty": 0
+ },
+ "flatN": 4,
+ "errors": [],
+ "eps": [
+  {
+   "ms": 18,
+   "start": 948,
+   "end": 966,
+   "y": 2240,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 27,
+   "start": 2167,
+   "end": 2194,
+   "y": 4966,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 562,
+   "start": 2167,
+   "end": 2729,
+   "y": 4966,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 72,
+   "start": 3540,
+   "end": 3612,
+   "y": 7200,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 473,
+   "start": 3540,
+   "end": 4013,
+   "y": 7200,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 280,
+   "start": 6301,
+   "end": 6581,
+   "y": 13632,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 572,
+   "start": 6301,
+   "end": 6873,
+   "y": 13632,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 238,
+   "start": 13911,
+   "end": 14149,
+   "y": 17421,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 518,
+   "start": 13911,
+   "end": 14429,
+   "y": 17421,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 39,
+   "start": 15207,
+   "end": 15246,
+   "y": 19301,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 309,
+   "start": 16624,
+   "end": 16933,
+   "y": 22680,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 334,
+   "start": 18258,
+   "end": 18592,
+   "y": 25400,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 309,
+   "start": 19769,
+   "end": 20078,
+   "y": 28342,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 396,
+   "start": 29827,
+   "end": 30223,
+   "y": 22926,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 477,
+   "start": 31222,
+   "end": 31699,
+   "y": 20126,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 528,
+   "start": 32936,
+   "end": 33464,
+   "y": 17966,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 373,
+   "start": 34470,
+   "end": 34843,
+   "y": 16686,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 373,
+   "start": 34470,
+   "end": 34843,
+   "y": 16686,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 197,
+   "start": 35995,
+   "end": 36192,
+   "y": 14686,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 221,
+   "start": 37507,
+   "end": 37728,
+   "y": 10366,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 376,
+   "start": 38889,
+   "end": 39265,
+   "y": 8000,
+   "closed": "faithful",
+   "spans": false,
+   "after": true
+  },
+  {
+   "ms": 266,
+   "start": 46386,
+   "end": 46652,
+   "y": 12656,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 443,
+   "start": 46386,
+   "end": 46829,
+   "y": 12656,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 233,
+   "start": 47906,
+   "end": 48139,
+   "y": 15545,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 399,
+   "start": 47906,
+   "end": 48305,
+   "y": 15545,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 237,
+   "start": 49274,
+   "end": 49511,
+   "y": 17520,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 552,
+   "start": 50615,
+   "end": 51167,
+   "y": 20944,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 267,
+   "start": 58739,
+   "end": 59006,
+   "y": 24254,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 622,
+   "start": 61074,
+   "end": 61696,
+   "y": 29206,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 28,
+   "start": 63817,
+   "end": 63845,
+   "y": 34550,
+   "closed": "faithful",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 431,
+   "start": 65481,
+   "end": 65912,
+   "y": 37555,
+   "closed": "left",
+   "spans": false,
+   "after": false
+  },
+  {
+   "ms": 237,
+   "start": 66894,
+   "end": 67131,
+   "y": 39822,
+   "closed": "faithful",
+   "spans": false,
+   "after": true
+  },
+  {
+   "ms": 456,
+   "start": 66894,
+   "end": 67350,
+   "y": 39822,
+   "closed": "faithful",
+   "spans": false,
+   "after": true
+  }
+ ],
+ "pl": [
+  {
+   "land": 0,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 1,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 2,
+   "wait": 376,
+   "zero": false,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 3,
+   "wait": 0,
+   "zero": true,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 4,
+   "wait": 237,
+   "zero": false,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  },
+  {
+   "land": 4,
+   "wait": 456,
+   "zero": false,
+   "withheld": false,
+   "unresolved": false,
+   "left": false
+  }
+ ]
+}
