@@ -17,7 +17,7 @@
   "label": "Next · Tahlīl"
  },
  "second": "Daily Wird · Tahlīl · 2 of 4",
- "views": 3,
+ "views": 4,
  "salawat": {
   "head": "Daily Wird · Ṣalawāt · 3 of 4",
   "next": "Next · Silence",
@@ -30,7 +30,7 @@
   "off": 99.44444444444444
  },
  "afterReload": {
-  "left": 174,
+  "left": 171,
   "btn": "End",
   "still": true
  },

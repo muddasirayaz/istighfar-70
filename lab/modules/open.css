@@ -1,0 +1,20 @@
+/* Opening (owner, 2026-12-09): the book's own emblem draws itself slowly, and beneath it the basmala is written right to left in
+   the Madinah hand (the book's own pre-shaped outlines, copied from its title page at build time). The veil lifts three seconds
+   after the page is opened, or when the hand has arrived if that is later. Off: the original's quick emblem. */
+html[data-mod-open] .veil { flex-direction: column; gap: clamp(20px, 4.5vh, 34px); }
+html[data-mod-open] .veil-mark { width: 92px; height: 92px; }
+html[data-mod-open] .vd { animation-duration: 1s; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+html[data-mod-open] .vd1 { animation-delay: .1s; }
+html[data-mod-open] .vd2 { animation-delay: .4s; }
+html[data-mod-open] .vd3 { animation-delay: .75s; }
+html[data-mod-open] .vd4 { animation-delay: 1s; }
+html[data-mod-open] .veil-dot { animation-duration: .5s; animation-delay: 1.65s; }
+.lab-open-basmala { display: none; }
+html[data-mod-open] .lab-open-basmala { display: block; width: min(68vw, 290px); height: auto; overflow: visible; fill: currentColor;
+  clip-path: inset(-20% -2% -20% 102%); animation: lob-write 1.2s cubic-bezier(.5, 0, .3, 1) 1.15s forwards;   /* written by 2.35 s; held until the lift at 3 s */ }
+@keyframes lob-write { to { clip-path: inset(-20% -2% -20% -2%); } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod-open] .vd, html[data-mod-open] .veil-dot { animation-duration: .01s; animation-delay: 0s; }
+  html[data-mod-open] .lab-open-basmala { clip-path: none; opacity: 0; animation: lob-fade .6s ease .2s forwards; }
+}
+@keyframes lob-fade { to { opacity: 1; } }

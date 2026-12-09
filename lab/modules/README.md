@@ -23,6 +23,19 @@ The original already has the hour's light direction from the sun, relief in the 
 | The colophon names the light | Lighting | One line under the book's credit: "Paper and inks as read by dusk light, as under the warm sky after Maghrib (3300 K)…". |
 | Lighting steps aside | Lighting | Under forced colours or `prefers-contrast: more`, lighting is not applied. The Lab sheet disables the switch and says why (C01's explicit fallback). |
 
+## Opening and Sitting key (owner request, 2026-12-09)
+Owner's choices: a twelve-pointed key; the opening plays on every open with no skip; a key moment for each sitting.
+
+| Switch | What the reader sees | How |
+|---|---|---|
+| **Opening** (on) | The book's own emblem draws itself slowly (squares, inner square, circle, then the dot, 0.1–2.2 s). Beneath it the basmala is written right to left in the Madinah hand (1.15–2.35 s). It is held, and the veil lifts at 3 s, or later if the hand has not yet arrived. | The basmala is the book's own pre-shaped outlines from its title page (11 glyphs, `#zt…` copied as `#lo-zt…` at build time and asserted). No live Arabic is shown, so the rule "carving or nothing" holds. Both of the book's veil lifts wait while the switch is on (`open:dwell-early`, `open:dwell`). Reduced motion: no drawing; it fades in and keeps the same 3 s. |
+| **Sitting key** (on) | Under the Daily Wird heading, a small twelve-pointed key: three squares, one drawn for each full count (Istighfār, Tahlīl, Ṣalawāt). The centre lights when the book keeps the sitting (dawn or evening, the book's own record). When a sitting is kept, the key is drawn large, once: squares, ring, centre, then "The dawn sitting is kept" and the date. Any tap or key, or 7 s, lets it go. | The book's record is unchanged. A `zw:sitting` event is fired where the book files a sitting, and `__zwSitting` is exposed so the current sitting can be read. The shape differs from the book's eight-pointed emblem and week rosette. |
+
+Tests (`tools/open-key-test.mjs`, evidence `open-key-*.json`; Chromium, WebKit, Firefox):
+- **Opening:** the veil lifts at 3.0 s in Chromium and Firefox, light and dark. WebKit lifts at 3.1–5.1 s while screenshots load the machine; an unloaded probe gives 3.15 s. The basmala's glyphs resolve and its write animation runs in all three engines.
+- **Sitting key:** squares follow the counts. The third count keeps the sitting, and the moment shows "The dawn sitting is kept" with the date. A tap dismisses it and the key stays kept. Completing the same sitting again gives no second moment. With the switch off, nothing is shown.
+- **axe:** 0 violations, including the moment.
+
 ## Independent review of `0d8c7a5` and fixes (`a7f0508` → this commit)
 A fresh reviewer (no part in the build) found 13 defects and 1 suspected; all fixed, each re-tested with the reviewer's repro (`tools/review-fixes-test.mjs`, evidence `review-fixes-*.json`, PASS in Chromium, WebKit, Firefox).
 
@@ -45,8 +58,8 @@ A fresh reviewer (no part in the build) found 13 defects and 1 suspected; all fi
 
 Not ours, reported: "BEGIN SILEN" clipped (also on render salvage, i.e. inherited).
 
-## Edits (13, each an exact counted replacement; `python3 lab/modules/build.py --check` undoes them, last first, and requires the render-salvage page byte for byte)
-`mods:boot`, `light:preview`, `light:expose`, `lectern:guards`(×3), `lectern:open-event`, `lectern:close-event`, `ring:save`, `ring:clear`, `ring:resume`, `light:ambient`, `css:modules`, `js:modules`, `title`. The module code lives in its own `<style id="mod-*">` and `<script id="mod-*-js">` blocks.
+## Edits (18, each an exact counted replacement; `python3 lab/modules/build.py --check` undoes them, last first, and requires the render-salvage page byte for byte)
+`mods:boot`, `light:preview`, `light:expose`, `lectern:guards`(×3), `lectern:open-event`, `lectern:close-event`, `ring:save`, `ring:clear`, `ring:resume`, `light:ambient`, `open:veil`, `open:dwell-early`, `open:dwell`, `key:sitting`, `key:expose`, `css:modules`, `js:modules`, `title`. The module code lives in its own `<style id="mod-*">` and `<script id="mod-*-js">` blocks.
 
 ## Tests actually run (local, 2026-12-08/09; Playwright, 390×844)
 | Gate | Result |

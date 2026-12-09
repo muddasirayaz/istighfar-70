@@ -30,8 +30,8 @@
   },
   "pixels_rs_vs_modules_off": {
    "top": {
-    "max": 22,
-    "px_gt8": 139
+    "max": 26,
+    "px_gt8": 111
    },
    "focus": {
     "max": 0,
@@ -40,8 +40,8 @@
   },
   "control_rs_vs_rs": {
    "top": {
-    "max": 24,
-    "px_gt8": 55
+    "max": 27,
+    "px_gt8": 60
    },
    "focus": {
     "max": 0,
@@ -80,22 +80,22 @@
   },
   "pixels_rs_vs_modules_off": {
    "top": {
-    "max": 22,
-    "px_gt8": 178
+    "max": 27,
+    "px_gt8": 165
    },
    "focus": {
-    "max": 128,
-    "px_gt8": 1774
+    "max": 132,
+    "px_gt8": 1783
    }
   },
   "control_rs_vs_rs": {
    "top": {
-    "max": 24,
-    "px_gt8": 54
+    "max": 27,
+    "px_gt8": 56
    },
    "focus": {
-    "max": 128,
-    "px_gt8": 1774
+    "max": 0,
+    "px_gt8": 0
    }
   }
  },
@@ -130,8 +130,8 @@
   },
   "pixels_rs_vs_modules_off": {
    "top": {
-    "max": 27,
-    "px_gt8": 177
+    "max": 39,
+    "px_gt8": 50
    },
    "focus": {
     "max": 0,
@@ -140,8 +140,8 @@
   },
   "control_rs_vs_rs": {
    "top": {
-    "max": 26,
-    "px_gt8": 85
+    "max": 27,
+    "px_gt8": 40
    },
    "focus": {
     "max": 0,

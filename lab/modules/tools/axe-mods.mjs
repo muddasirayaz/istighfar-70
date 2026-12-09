@@ -15,5 +15,6 @@ const box = await p.evaluate(() => { const r = document.querySelector('.focus .f
 for (let i = 0; i < 100; i++) await p.mouse.click(box[0], box[1]);
 await p.waitForTimeout(700); out.lectern = await run();
 for (const k of [0, 1]) { await p.click('.lec-next'); await p.waitForTimeout(700); for (let i = 0; i < 100; i++) await p.mouse.click(box[0], box[1]); await p.waitForTimeout(500); }
+await p.waitForTimeout(2800); out.moment = await run();   // the sitting key's moment (the third count kept the sitting)
 await p.click('.lec-next'); await p.waitForTimeout(600); await p.click('.lec-sbtn'); await p.waitForTimeout(1200); out.silence = await run();
 out.errs = errs; console.log(JSON.stringify(out)); await b.close();

@@ -17,7 +17,7 @@ def read(name): return open(os.path.join(os.path.dirname(__file__), name), encod
 
 # ── switches: on by default; the Lab sheet keeps the reader's choice on this device (lab key only) ──
 edit('mods:boot', '<script>try{var p=JSON.parse(localStorage.getItem("lab-rs-raqq_prefs_v1"))',
-     '<script>(function(){var m={light:1,lectern:1,ring:1,steady:1};try{var s=JSON.parse(localStorage.getItem("lab-rs-mods")||"{}");for(var k in m)if(k in s)m[k]=s[k]}catch(e){}'
+     '<script>(function(){var m={light:1,lectern:1,ring:1,steady:1,open:1,key:1};try{var s=JSON.parse(localStorage.getItem("lab-rs-mods")||"{}");for(var k in m)if(k in s)m[k]=s[k]}catch(e){}'
      'var q=function(x){try{return matchMedia(x).matches}catch(e){return false}},off=q("(forced-colors: active)")?"forced colours are on":q("(prefers-contrast: more)")?"more contrast is asked for":"";'
      'if(off){m.light=0;window.__labLightOff=off}'   # lighting steps aside where it could cost legibility (C01's explicit fallback)
      'for(var k in m)if(m[k])document.documentElement.setAttribute("data-mod-"+k,"")})();</script>'
@@ -44,12 +44,31 @@ edit('ring:resume', "    window.__zw && (window.__zw.silence = function () { ret
      "      if (se > Date.now() && se - Date.now() <= SPAN + 2000 && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');\n"
      "        document.documentElement.classList.add('zw-still'); awake(); tick(); iv = setInterval(tick, 1000); }\n"
      "      else if (se) { if (Date.now() - se < 216e5 && document.documentElement.hasAttribute('data-mod-ring')) window.__labSilenceAway = se; localStorage.removeItem('lab-rs-silence-end'); } } catch (e) {}\n")
+# ── opening (owner, 2026-12-09): the emblem draws itself, the basmala is written beneath it, the veil lifts at three seconds ──
+import re as _re
+_b = src[src.index('<p class="bismillah"'):]; _b = _b[:_b.index('</p>')]
+_svg = _b[_b.index('<svg viewBox='):_b.index('</svg>') + 6]                                  # the book's own pre-shaped basmala
+_ids = sorted(set(_re.findall(r'href="#(zt\d+)"', _svg)))
+_defs = ''.join(_re.search(r'<path id="' + g + r'" d="[^"]*"/>', src).group(0).replace('id="' + g + '"', 'id="lo-' + g + '"') for g in _ids)
+assert len(_ids) >= 10 and _defs.count('<path') == len(_ids), 'basmala outlines not found in the source'
+_svg = _re.sub(r'<svg viewBox="([^"]+)" style="[^"]*">', r'<svg class="lab-open-basmala" viewBox="\1" aria-hidden="true" focusable="false"><defs>' + _defs.replace('\\', '\\\\') + '</defs>', _svg, count=1)
+_svg = _svg.replace('href="#zt', 'href="#lo-zt'); assert 'href="#zt' not in _svg
+edit('open:veil', '<circle r="2.5" fill="currentColor" class="veil-dot"/>\n    </g>\n  </svg>\n</div>\n',
+     '<circle r="2.5" fill="currentColor" class="veil-dot"/>\n    </g>\n  </svg>\n  ' + _svg + '\n</div>\n'
+     '<style id="mod-open">\n' + read('open.css') + '\n</style>\n<script id="mod-open-js">\n' + read('open.js') + '\n</script>\n')
+edit('open:dwell-early', 'var drawn = new Promise(function (r) { setTimeout(r, 1000); });',
+     'var drawn = new Promise(function (r) { setTimeout(r, document.documentElement.hasAttribute("data-mod-open") ? Math.max(1000, 3000 - performance.now()) : 1000); });   /* lab: opening */')
+edit('open:dwell', '      liftVeil();\n      handStart();', '      (window.__labOpen || function (f) { f(); })(liftVeil);   // lab: opening\n      handStart();')
+# ── sitting key: the book's own record says when a sitting is kept ──
+edit('key:sitting', 'r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s);',
+     "r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s); document.dispatchEvent(new CustomEvent('zw:sitting', { detail: { day: k, s: s } }));   // lab: key")
+edit('key:expose', '  var zwSaveCounts = saveCounts;', '  window.__zwSitting = zwSitting;   // lab: key\n  var zwSaveCounts = saveCounts;')
 # ── lighting: generated, gated colours for dawn, dusk and night in both themes (day is the original) ──
 out, rep, ok, Ltok, Dtok = light.build(src); assert ok, 'lighting gates failed'
 edit('light:ambient', '</filter>\n  <rect width="100%" height="100%" filter="url(#m)"/>',
      '</filter>' + light.filters(out) + '\n  <rect width="100%" height="100%" filter="url(#m)"/>')
-edit('css:modules', '</head>', '<style id="mod-light">\n' + light.css(out, Ltok, Dtok) + '\n' + read('light.css') + '\n</style>\n<style id="mod-lectern">\n' + read('lectern.css') + '\n</style>\n<style id="mod-ring">\n' + read('ring.css') + '\n</style>\n<style id="mod-ui">\n' + read('ui.css') + '\n</style>\n</head>')
-edit('js:modules', '</body>', '<script id="mod-lectern-js">\n' + read('lectern.js') + '\n</script>\n<script id="mod-ring-js">\n' + read('ring.js') + '\n</script>\n<script id="mod-steady-js">\n' + read('steady.js') + '\n</script>\n<script id="mod-light-js">\n' + read('light.js') + '\n</script>\n<script id="mod-ui-js">\n' + read('ui.js') + '\n</script>\n</body>')
+edit('css:modules', '</head>', '<style id="mod-light">\n' + light.css(out, Ltok, Dtok) + '\n' + read('light.css') + '\n</style>\n<style id="mod-lectern">\n' + read('lectern.css') + '\n</style>\n<style id="mod-ring">\n' + read('ring.css') + '\n</style>\n<style id="mod-key">\n' + read('key.css') + '\n</style>\n<style id="mod-ui">\n' + read('ui.css') + '\n</style>\n</head>')
+edit('js:modules', '</body>', '<script id="mod-lectern-js">\n' + read('lectern.js') + '\n</script>\n<script id="mod-ring-js">\n' + read('ring.js') + '\n</script>\n<script id="mod-steady-js">\n' + read('steady.js') + '\n</script>\n<script id="mod-light-js">\n' + read('light.js') + '\n</script>\n<script id="mod-key-js">\n' + read('key.js') + '\n</script>\n<script id="mod-ui-js">\n' + read('ui.js') + '\n</script>\n</body>')
 edit('title', '<title>Lab · render · ', '<title>Lab · modules · ')
 open('weekly-awraad/lab-modules.html', 'w', encoding='utf-8').write(s)
 json.dump(rep, open('lab/modules/light-report.json', 'w'), indent=1)

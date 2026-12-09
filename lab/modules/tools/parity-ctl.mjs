@@ -5,7 +5,7 @@ const urls = { rs: 'http://127.0.0.1:8795/weekly-awraad/lab-render-salvage.html'
 const b = await pw[eng].launch(); const res = {};
 for (const [k, url] of Object.entries(urls)) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: eng !== 'firefox', serviceWorkers: 'block', colorScheme: 'light' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('lab-rs-mods', '{"light":0,"lectern":0,"ring":0,"steady":0}'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('lab-rs-mods', '{"light":0,"lectern":0,"ring":0,"steady":0,"open":0,"key":0}'); } catch (e) {} });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(url); await p.waitForFunction(() => !document.getElementById('veil'), null, { timeout: 60000 }); await p.waitForTimeout(4000);
   const r = { errs };
