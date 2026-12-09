@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: exact migration, no mutating original or silent unknown keys
+ok 1 - exact migration, no mutating original or silent unknown keys
+  ---
+  duration_ms: 2.678275
+  type: 'test'
+  ...
+# Subtest: serialized 40 interleaved increments do not lose counts
+ok 2 - serialized 40 interleaved increments do not lose counts
+  ---
+  duration_ms: 3.062766
+  type: 'test'
+  ...
+# Subtest: independent counters and bounds
+ok 3 - independent counters and bounds
+  ---
+  duration_ms: 18.4603
+  type: 'test'
+  ...
+# Subtest: atomic section reset, safe undo preserves unrelated counts
+ok 4 - atomic section reset, safe undo preserves unrelated counts
+  ---
+  duration_ms: 0.552151
+  type: 'test'
+  ...
+# Subtest: reset undo cannot erase a later increment, even if counter returned to zero
+ok 5 - reset undo cannot erase a later increment, even if counter returned to zero
+  ---
+  duration_ms: 0.514173
+  type: 'test'
+  ...
+# Subtest: invalid ops and state refused
+ok 6 - invalid ops and state refused
+  ---
+  duration_ms: 0.575908
+  type: 'test'
+  ...
+# Subtest: 10,000 deterministic random operations agree with independent scalar oracle
+ok 7 - 10,000 deterministic random operations agree with independent scalar oracle
+  ---
+  duration_ms: 211.350991
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.985951

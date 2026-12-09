@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "base_commit": "91502364deb95b009e67ca4c81fab389050892f2",
+  "input_archive_sha256": "0e01f3e416d670baee948c5560d796fda9e30301dc0624d5fdf7d7d3b98a5561",
+  "input_html_sha256": "5c618b9e8382e2820305e0973a568ce57716d659e5170cc95cd1db3a63fe8377",
+  "protected_main_sha256": "dab8a65c024107c0eb0f67fe884a329c3887f1cf16e550aff44308f802a41d7d",
+  "release": "9f62670cf1e4b9252b69f11cf55bd0fdc540c5a01a9f2b13e509d02ea901963e",
+  "runtime": [
+    {
+      "path": "fonts/KFGQPC-Uthmanic-Script-HAFS.ttf",
+      "bytes": 246428,
+      "sha256": "59e20b2403687a67854fd199861abed3528068c035d2689898465d5faf39bb31"
+    },
+    {
+      "path": "fonts/KFGQPC-Uthmanic-Script-HAFS.woff2",
+      "bytes": 91684,
+      "sha256": "2941f96fe2b36b3604c1df627c64a06a31adb21c72050658c753fa71c68cb631"
+    },
+    {
+      "path": "fonts/README.txt",
+      "bytes": 571,
+      "sha256": "e555bddd03d3c21d314b9131ee89c7231c6a228e6d022baffa9efd12f13d1750"
+    },
+    {
+      "path": "fonts/amiri.OFL.txt",
+      "bytes": 4389,
+      "sha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22"
+    },
+    {
+      "path": "fonts/amiri_v30_J7aRnpd8CGxBHpUgtLMA7w.woff2",
+      "bytes": 10444,
+      "sha256": "199be132b6fbb2fef143b30bae2eb04c63268758d29c03ff057b52cbee91636e"
+    },
+    {
+      "path": "fonts/amiri_v30_J7aRnpd8CGxBHpUrtLMA7w.woff2",
+      "bytes": 108560,
+      "sha256": "9abf8a10b4a2f27b698740522c9beec9ded7728aeef0738ac0d6e175bf6249d7"
+    },
+    {
+      "path": "fonts/amiri_v30_J7aRnpd8CGxBHpUutLM.woff2",
+      "bytes": 19544,
+      "sha256": "d600850a2b0f3d862559d0bb040bca877e0f75cf9ee71a893bbd5089a224e3cd"
+    },
+    {
+      "path": "fonts/amiri_v30_J7acnpd8CGxBHp2VkaY6zp5yGw.woff2",
+      "bytes": 99968,
+      "sha256": "c775d9f8c3a7cf0d0c2bb5246dd699e8c09bf6f8758e1be0b98939331b18bcce"
+    },
+    {
+      "path": "fonts/amiri_v30_J7acnpd8CGxBHp2VkaY_zp4.woff2",
+      "bytes": 20300,
+      "sha256": "f53eb332acb23ec7e09e2487909c56cf841d649c970084d6a74d82aa9534f737"
+    },
+    {
+      "path": "fonts/amiri_v30_J7acnpd8CGxBHp2VkaYxzp5yGw.woff2",
+      "bytes": 10860,
+      "sha256": "caca5182eb8536799ec861cbf33c14ed6f5213f3abcd99fffd61adadbc9c66d0"
+    },
+    {
+      "path": "fonts/amiri_v30_J7afnpd8CGxBHpUrhL8Y66NL.woff2",
+      "bytes": 10532,
+      "sha256": "a0f8dc901c91acda852bce30aaab03a685f8bfcb3329c023364630a7e29feec0"
+    },
+    {
+      "path": "fonts/amiri_v30_J7afnpd8CGxBHpUrhLEY6w.woff2",
+      "bytes": 19380,
+      "sha256": "16b81d5e6b7b7536f2c54c77b8f1527f32f516cee21f46919bede58bd64e435e"
+    },
+    {
+      "path": "fonts/amiri_v30_J7afnpd8CGxBHpUrhLQY66NL.woff2",
+      "bytes": 111720,
+      "sha256": "fa136cff7ec9ae56373abd2780a4fe24d96b958bd737e15898ee26b3cb1e7042"
+    },
+    {
+      "path": "fonts/cormorantgaramond.OFL.txt",
+      "bytes": 4387,
+      "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+    },
+    {
+      "path": "fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2",
+      "bytes": 33736,
+      "sha256": "cfa9a397d86f66c5c51775a2500a712d5f632a04f0c5eca6930dfaf612d4566d"
+    },
+    {
+      "path": "fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "path": "fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8Efs.woff2",
+      "bytes": 20284,
+      "sha256": "96ec6109d044a8f2b279937499923fc0435db3e6bd91ce4cb1fd806d566378b9"
+    },
+    {
+      "path": "fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+      "bytes": 23660,
+      "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2"
+    },
+    {
+      "path": "fonts/sourcesans3.OFL.txt",
+      "bytes": 4579,
+      "sha256": "09746787287a289323b0ec3cff4d1a4a801331b82b7207c1e186f5d26619a392"
+    },
+    {
+      "path": "fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCcSmrfB.woff2",
+      "bytes": 32208,
+      "sha256": "97f4d6bf2b17b55107975f652bfe47e4443c261cae6a022482611a6c5c8cf7af"
+    },
+    {
+      "path": "fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCkSmg.woff2",
+      "bytes": 15808,
+      "sha256": "3c230c03425a2866e4b57954f3173fc149dba2634e9ee32c681b41d96c7f06fe"
+    },
+    {
+      "path": "fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3w8aZQ.woff2",
+      "bytes": 28872,
+      "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5"
+    },
+    {
+      "path": "fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3wEaZfrc.woff2",
+      "bytes": 60088,
+      "sha256": "a85a7459bdb3cdc1136751e151a506bae653fc29ada3ca86237477df6f1b59e6"
+    },
+    {
+      "path": "frontier-register.js",
+      "bytes": 1754,
+      "sha256": "581c1291785d3c0781e3a199f2e5adcdd846e32af5484dfd61d02cc081583338"
+    },
+    {
+      "path": "icons/apple-touch-icon.png",
+      "bytes": 11005,
+      "sha256": "42032ebd9ea01301fdf12bc6747c4035c8e6aca9e53410f830c60149215511e4"
+    },
+    {
+      "path": "icons/favicon-32.png",
+      "bytes": 1228,
+      "sha256": "75f1bb56d42df51bb6d06d4ee5656b2b7f813184562f0d94b31a1866e0d58acf"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "bytes": 12586,
+      "sha256": "45724a110b7c7aad355f17b6df768e38c245c6fcff4f23de0c3d6ad59616950e"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "bytes": 46744,
+      "sha256": "a35678700a1a2001a2fdb5e7e01cdc1a58411ae20bab8dc6f5491fee3269e88b"
+    },
+    {
+      "path": "icons/icon-maskable-512.png",
+      "bytes": 46485,
+      "sha256": "3c80fd0464388a132e560d5270a08bf80ae33cfab566dd023219647d48a677b0"
+    },
+    {
+      "path": "icons/icon.svg",
+      "bytes": 2333,
+      "sha256": "ff7de98e36019d0746d556b2e008f84ce5582e09cea563e7e35e4f6c3c77188f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 714446,
+      "sha256": "4d2ca9aaf86d7a18419c55076c71de3b41bc063f52dad7b9854eb86c0fd39b35"
+    },
+    {
+      "path": "lane/gloss.json",
+      "bytes": 45490,
+      "sha256": "f05ee43aeba847274e403fb3e693d805900baf422d793bdd10882859da7e9613"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 472,
+      "sha256": "227ae4788b34b19f27ca42cf90e322e2adc038844bc5a67a21a6b0626f9820c8"
+    },
+    {
+      "path": "qr/glyphs.bin",
+      "bytes": 162139,
+      "sha256": "448ec2537cb926123e3b6030fb0c3ee48d080794170aa0548dbbba5b6b370cb5"
+    },
+    {
+      "path": "qr/glyphs.json",
+      "bytes": 828999,
+      "sha256": "cfcc92fcb13b9c2f1bb4b59a99a718bf35ed11ef916306fdfe031169b40aabaa"
+    }
+  ],
+  "service_worker_sha256": "44f185073e27297b1c055dae11f9477f4ae44270b9822653fee74ab7128c5363",
+  "compiler_sha256": "3d3ece7f469d0375f9dd681ee01d16e537f96c6b3f4b9b3db2fcf1d687707e35",
+  "html_delta": "one exact head insertion; reversible",
+  "toolchain": "Python stdlib; gzip mtime=0; pin Python version in CI"
+}

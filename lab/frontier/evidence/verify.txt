@@ -1,0 +1,6 @@
+PASS: all artifact hashes, exact main hash, gzip roundtrip, local asset references, file allowlist
+REJECTED mutation: index.html
+REJECTED mutation: fonts/KFGQPC-Uthmanic-Script-HAFS.woff2
+REJECTED mutation: qr/glyphs.json
+REJECTED mutation: frontier-sw.js
+PASS: restored original candidate after 4 negative controls

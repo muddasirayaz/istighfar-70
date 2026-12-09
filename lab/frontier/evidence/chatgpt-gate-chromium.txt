@@ -1,0 +1,66 @@
+127.0.0.1 - - [09/Dec/2026 14:45:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:43] "GET /state.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:43] "GET /state.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /state.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/KFGQPC-Uthmanic-Script-HAFS.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /frontier-register.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3w8aZQ.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCkSmg.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7aRnpd8CGxBHpUrtLMA7w.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3wEaZfrc.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7aRnpd8CGxBHpUutLM.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8Efs.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCcSmrfB.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /frontier-sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/KFGQPC-Uthmanic-Script-HAFS.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/KFGQPC-Uthmanic-Script-HAFS.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/README.txt HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri.OFL.txt HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7aRnpd8CGxBHpUgtLMA7w.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7aRnpd8CGxBHpUrtLMA7w.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7aRnpd8CGxBHpUutLM.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7acnpd8CGxBHp2VkaY6zp5yGw.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7acnpd8CGxBHp2VkaY_zp4.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7acnpd8CGxBHp2VkaYxzp5yGw.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7afnpd8CGxBHpUrhL8Y66NL.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7afnpd8CGxBHpUrhLEY6w.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/amiri_v30_J7afnpd8CGxBHpUrhLQY66NL.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond.OFL.txt HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8Efs.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/cormorantgaramond_v21_co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3.OFL.txt HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCcSmrfB.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlOxCkSmg.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3w8aZQ.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /fonts/sourcesans3_v20_nwpStKy2OAdR1K-IwhWudF-R3wEaZfrc.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /frontier-register.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /icons/apple-touch-icon.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /icons/favicon-32.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /icons/icon-192.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /icons/icon-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:44] "GET /icons/icon-maskable-512.png HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /icons/icon.svg HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /lane/gloss.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /qr/glyphs.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:45] "GET /qr/glyphs.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 14:45:47] "GET /frontier-sw.js HTTP/1.1" 200 -
+{
+  "engine": "chromium",
+  "transaction_race": true,
+  "idempotence": true,
+  "reset_conflict": true,
+  "reload_migration": true,
+  "offline_ready": true,
+  "offline_reopen": true,
+  "limits": "not physical device; no visual/pixel equivalence or update lifecycle certification"
+}

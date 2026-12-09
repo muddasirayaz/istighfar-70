@@ -1,0 +1,1 @@
+{"engine": "chromium", "1_installA": {"ready": true, "isA": true}, "2_offline": {"controlled": true, "main": 1, "ready": true, "arabicWrappers": 3}, "3_BwhileAopen": {"stillA": true, "Bwaiting": true}, "4_Bactive": {"isB": true, "ready": true}, "5_corruptRejected": {"stillB": true, "ready": true, "noWaitingCorrupt": true}, "pass": true}
