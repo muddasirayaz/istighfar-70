@@ -95,7 +95,7 @@ The Arabic is drawn by the page's own carving: its live text is hidden and each 
 
 The investigation's pooled runs agree: original light p95 10.1 → 3.2 s, lab dark 8.8 → 3.7 s. Chromium is unchanged within noise (p95 476 vs 525 ms, one run each).
 
-**Still open.** About 1–3 s of blank remains in WebKit. The investigation's noisy bisection points to other paint cost: the SVG filters on the 175 translations, the filter on the transparent uncarved Arabic, and the toolbar's backdrop blur. **Does this transfer to iOS Safari?** Moderate confidence (40–50 %). It is engine code shared with iOS, but iOS scrolls in a separate process; an iPhone A/B is the test.
+**Still open (then).** About 1–3 s of blank remained in WebKit; see 4c. The investigation's noisy bisection points to other paint cost: the SVG filters on the 175 translations, the filter on the transparent uncarved Arabic, and the toolbar's backdrop blur. **Does this transfer to iOS Safari?** Moderate confidence (40–50 %). It is engine code shared with iOS, but iOS scrolls in a separate process; an iPhone A/B is the test.
 
 ## Limits / not tested
 - **Theme switch:** for up to 0.6 s while the page's background animates from Day to Night, the pre-blended colours switch at once, so the margins differ from the original by up to 26/255. Accepted, not fixed.
@@ -104,3 +104,27 @@ The investigation's pooled runs agree: original light p95 10.1 → 3.2 s, lab da
 - Dark mode keeps one blended layer. An approximate non-blending grain for dark mode would change pixels and needs owner approval.
 
 Rebuild: `python3 lab/render-salvage/build.py` (add `--control --out X` for the isolation-only twin used in device A/B). Tools: `tools/` (Playwright 1.5x + axe 4.10.3).
+
+
+### 4c. Text effects (2026-12-09)
+**What is filtered (runtime census, `tools/filters-census.mjs`).** Canvases carry no filter (the relief is cut in by the worker). Two sets of elements do:
+- **Hidden Arabic:** the live Arabic under a verified carving (173 `.ar`, 7 section titles, 3 title lines, the basmala). Its text is transparent in every one, so its depth filter draws nothing.
+- **Translations:** 175 `.transl` paragraphs, 7 English section titles and the main title. All are visible, under the `#pressed` filter (offset 0.2/0.3 px, blur 0.3, 14 % shadow).
+
+**Ablation, Playwright WebKit, `tools/blank2.mjs`, alternating runs.** Variants were injected as CSS:
+
+| variant | runs | pooled p50 | p95 | mean total blank / run |
+|---|---|---|---|---|
+| A: as is (`e4e6c9c`) | 4 | 875 ms | 1534 ms | 7.8 s |
+| B: hidden-Arabic filters off | 2 | 543 | 1959 | 6.3 s |
+| C: translations as text-shadow | 2 | 829 | 3456 | 9.6 s (one noisy run) |
+| **D: both** | 4 | **447** | **1093** | **5.2 s** |
+
+D beat A in every one of the four paired runs.
+
+**Built (edits in the render-salvage style, screen only), before → after, 2 runs each:** p50 516–828 → 334–438 ms; total blank 7.7–10.9 → 5.1–5.6 s. Chromium is unchanged (one run: p95 176 → 168 ms).
+
+**Pixels (`tools/textfx-ab.mjs`, same page with the change on and off; `tools/textfx-tune.mjs`).**
+- **Hidden-Arabic filters off:** 0 px differ in Chromium. WebKit stays within its own stability noise.
+- **Translations:** the difference is not the shadow but the text's own edge anti-aliasing, because a filtered element is rasterised differently. It is at most 22/255 in Chromium and 13/255 in WebKit, at glyph edges only, and indistinguishable at 3x zoom. The shadow alpha 0.10 matches WebKit best (184 channels over 8, vs 1522 at 0.14).
+- **Print** keeps the original filters.
