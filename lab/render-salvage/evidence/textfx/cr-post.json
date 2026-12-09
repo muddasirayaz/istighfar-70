@@ -1,0 +1,70 @@
+{
+ "label": "cr-post",
+ "engine": "chromium",
+ "worker": "normal",
+ "flat": "on",
+ "flatN": 0,
+ "episodes": 9,
+ "p50": 64,
+ "p95": 168,
+ "max": 168,
+ "sumMs": 807,
+ "open": 0,
+ "y": 15000,
+ "eps": [
+  {
+   "ms": 35.5999999998603,
+   "closed": "carved",
+   "i": 10,
+   "after": null
+  },
+  {
+   "ms": 167.89999999990687,
+   "closed": "carved",
+   "i": 12,
+   "after": null
+  },
+  {
+   "ms": 158.9000000001397,
+   "closed": "carved",
+   "i": 13,
+   "after": null
+  },
+  {
+   "ms": 50.300000000046566,
+   "closed": "carved",
+   "i": 14,
+   "after": null
+  },
+  {
+   "ms": 57.39999999990687,
+   "closed": "carved",
+   "i": 15,
+   "after": null
+  },
+  {
+   "ms": 41.5,
+   "closed": "carved",
+   "i": 18,
+   "after": null
+  },
+  {
+   "ms": 64.30000000004657,
+   "closed": "carved",
+   "i": 22,
+   "after": null
+  },
+  {
+   "ms": 160.0999999998603,
+   "closed": "carved",
+   "i": 23,
+   "after": null
+  },
+  {
+   "ms": 70.60000000009313,
+   "closed": "carved",
+   "i": 24,
+   "after": null
+  }
+ ]
+}

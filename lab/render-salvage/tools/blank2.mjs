@@ -11,6 +11,7 @@ if (WM !== 'normal') await p.addInitScript(K => { const Real = window.Worker; if
     super.onmessage = e => { const now = performance.now(), sent = this.__sent.shift() || now, start = Math.max(sent, this.__realDone), work = now - start;
       this.__realDone = now; this.__simDone = Math.max(this.__simDone, sent) + k * work; setTimeout(() => this.__fn && this.__fn(e), Math.max(0, this.__simDone - now)); }; }
     postMessage(m, t) { this.__sent.push(performance.now()); super.postMessage(m, t); } set onmessage(fn) { this.__fn = fn; } get onmessage() { return this.__fn; } }; }, WM);
+if (process.env.CSS) await p.addInitScript(css => { document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.id = 'ablate'; st.textContent = css; document.head.appendChild(st); }); }, process.env.CSS);
 if (process.env.FLAT === 'off') await p.addInitScript(() => { window.__rsFlatLane = false; });
 await p.goto(url); await p.waitForFunction(() => !document.getElementById('veil'), null, { timeout: 60000 }); await p.waitForTimeout(4000);
 const res = await p.evaluate(({ dist, speed }) => new Promise(done => {

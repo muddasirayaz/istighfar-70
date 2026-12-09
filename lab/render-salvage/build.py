@@ -63,6 +63,11 @@ html .mottle, html .foxing, html .stain {{ mix-blend-mode: normal; }}
 html .mottle rect {{ filter: var(--rs-mottle); }}
 html .foxing {{ background: {grads}; }}
 html .stain {{ background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-a) 0%, transparent 70%), radial-gradient(ellipse 30% 20% at 10% 75%, var(--rs-b) 0%, transparent 60%); }}
+/* text effects (README 4c): the live Arabic under a verified carving is transparent, so its depth filter draws nothing -- dropped;
+   the translations' pressed filter becomes the same offset shadow as text-shadow (no offscreen surface per paragraph) */
+html.zw-hand-ok:not(.zw-plain) .ar, html.zw-hand-ok:not(.zw-plain) .section-title-ar, html.zw-hand-ok:not(.zw-plain) .zawiyah-ar,
+html.zw-hand-ok:not(.zw-plain) .main-subtitle, html.zw-hand-ok:not(.zw-plain) .bismillah {{ filter: none; }}
+html .transl, html .section-title-en, html .main-title {{ filter: none; text-shadow: .2px .3px .6px rgba(10,8,4,.10); }}
 }} /* print keeps the original blend stack: on paper the backdrop is not the page colour */
 </style>
 </head>"""
