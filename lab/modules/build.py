@@ -70,6 +70,11 @@ edit('key:sitting', 'r[s] = 1; zwPrune(); zwSave(); zwPaint(k + s);',
 edit('key:expose', '  var zwSaveCounts = saveCounts;', '  window.__zwSitting = zwSitting;   // lab: key\n'
      "  window.__zwSync = function () { try { var r = JSON.parse(localStorage.getItem(ZW_KEY)); if (r && typeof r === 'object' && r.d && r.w) zwRec = r; } catch (e) {} zwWasDone = zwDailyDone(); zwPaint(''); };   // lab: steady -- another tab's counts and record\n"
      '  var zwSaveCounts = saveCounts;')
+# ── steady: storage refused (private mode, full) is said once instead of being swallowed. (A merged per-write scheme was
+#    tried for simultaneous two-tab counting and rejected: localStorage is not consistent across tab processes, so it did not
+#    remove the loss; see lab/adaptive/README.md.) ──
+edit('steady:refused', 'function saveCounts() { try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch(e){} }',
+     "function saveCounts() { try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch(e){ if (window.__labRefused) window.__labRefused(e); } }   // lab: steady")
 edit('key:no-file-on-restore', 'if (!done || was) return;', "if (!done || was || window.__zwRestoring) return;   // lab: key -- taking back a reset is not a sitting")
 edit('key:restore', 'function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); saveCounts(); settleAll(); }',
      "function restore(snap) { Object.keys(snap).forEach(function (k) { if (snap[k]) counts[k] = snap[k]; else delete counts[k]; }); window.__zwRestoring = document.documentElement.hasAttribute('data-mod-key'); try { saveCounts(); } finally { window.__zwRestoring = false; } settleAll(); }")

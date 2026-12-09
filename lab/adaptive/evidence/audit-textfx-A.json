@@ -1,0 +1,98 @@
+{
+  "runs": 4,
+  "all_observed": {
+    "n": 72,
+    "p50": 588,
+    "p95": 1346,
+    "max": 1837,
+    "sum_ms": 47102
+  },
+  "carved": {
+    "n": 40,
+    "p50": 875,
+    "p95": 1534,
+    "max": 1837,
+    "sum_ms": 31325
+  },
+  "left_viewport": {
+    "n": 32,
+    "p50": 323,
+    "p95": 1055,
+    "max": 1632,
+    "sum_ms": 15777
+  },
+  "unresolved": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "sum_ms": 0
+  },
+  "legacy_includes_unresolved": {
+    "n": 40,
+    "p50": 875,
+    "p95": 1534,
+    "max": 1837,
+    "sum_ms": 31325
+  },
+  "sum_observed_element_ms_per_run": 11775.5,
+  "episodes_starting_after_landing": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "max": null,
+    "sum_ms": 0
+  },
+  "per_run": [
+    {
+      "label": "wk-A-1",
+      "all_observed": {
+        "n": 15,
+        "p50": 724,
+        "p95": 1837,
+        "max": 1837,
+        "sum_ms": 10901
+      },
+      "unresolved": 0
+    },
+    {
+      "label": "wk-A-2",
+      "all_observed": {
+        "n": 18,
+        "p50": 709,
+        "p95": 1534,
+        "max": 1534,
+        "sum_ms": 12117
+      },
+      "unresolved": 0
+    },
+    {
+      "label": "wk-A-3",
+      "all_observed": {
+        "n": 19,
+        "p50": 512,
+        "p95": 1292,
+        "max": 1292,
+        "sum_ms": 11911
+      },
+      "unresolved": 0
+    },
+    {
+      "label": "wk-A-4",
+      "all_observed": {
+        "n": 20,
+        "p50": 513,
+        "p95": 1632,
+        "max": 1632,
+        "sum_ms": 12173
+      },
+      "unresolved": 0
+    }
+  ],
+  "limitations": [
+    "DOM proxy, not pixels",
+    "element-ms can overlap, not wall-clock time",
+    "sampling gaps and episodes spanning landing cannot be reconstructed from these traces",
+    "left/open durations are exposure observations, not time-to-ready estimates"
+  ]
+}

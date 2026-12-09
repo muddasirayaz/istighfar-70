@@ -1,0 +1,12 @@
+{
+  "blocks": 177,
+  "token_occurrences": 5064,
+  "unique_tokens": 1930,
+  "exact_unique_matches": 1930,
+  "exact_occurrence_matches": 5064,
+  "missing": [],
+  "glyphs": 396,
+  "dictionary_entries": 3267,
+  "units_per_em": 2048,
+  "limitations": "Raw regex, not canonical tokenizer; does not verify headings, context, kashida, punctuation, poetry, line breaking or glyph positions."
+}

@@ -21,4 +21,12 @@
     if (window.__zwSync) window.__zwSync();   // so a later tap here does not file the other tab's sitting again
   });
   addEventListener('storage', function (e) { if (on() && e.key === 'lab-rs-awraad_zawiya_v1' && window.__zwSync) window.__zwSync(); });
+  // ── storage refused (private mode, full): say so once; the counts stay for this visit ──
+  var told = false;
+  window.__labRefused = function () {
+    if (told || !on()) return; told = true;
+    var n = document.createElement('div'); n.className = 'lab-refused'; n.setAttribute('role', 'status');
+    n.textContent = 'Counts cannot be saved on this device right now. They will stay until this page is closed.';
+    document.body.appendChild(n); setTimeout(function () { n.classList.add('out'); }, 9000); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 9800);
+  };
 })();

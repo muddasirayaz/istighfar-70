@@ -38,6 +38,9 @@ html .foxing { background: radial-gradient(ellipse 4px 3px at 12% 8%, var(--rs-a
     radial-gradient(ellipse 4px 3px at 28% 55%, var(--rs-a), transparent),
     radial-gradient(ellipse 3px 4px at 73% 38%, var(--rs-b), transparent); }
 html .stain { background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-a) 0%, transparent 70%), radial-gradient(ellipse 30% 20% at 10% 75%, var(--rs-b) 0%, transparent 60%); }
+/* compatibility (README 4e): the toolbar's colours are color-mix only; without color-mix (Safari < 16.2, older WebViews)
+   they are dropped and the toolbar turns transparent. :where() keeps these below the book's rules wherever color-mix works. */
+:where(.toolbar) { background: var(--paper-light); border-bottom: .5px solid rgba(150, 120, 70, .12); }
 /* text effects (README 4c): the live Arabic under a verified carving is transparent, so its depth filter draws nothing -- dropped;
    the translations' pressed filter becomes the same offset shadow as text-shadow (no offscreen surface per paragraph) */
 html.zw-hand-ok:not(.zw-plain) .ar, html.zw-hand-ok:not(.zw-plain) .section-title-ar, html.zw-hand-ok:not(.zw-plain) .zawiyah-ar,
@@ -121,10 +124,13 @@ html[data-mod-ring].zw-still .zw-warm {
 html[data-mod-ring][data-theme="dark"].zw-still .zw-warm {
   background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
     rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%, rgba(0,0,0,.55) 185%); }
+/* the book's silence button: 'Begin Silence' (67 px) was clipped by its 56 px circle; it now wraps inside it */
+html[data-mod-ring] .muraqabah-btn { white-space: normal; line-height: 1.2; padding: 0 3px; }
 html[data-mod-ring] .muraqabah-time.lab-said { display: block; max-width: 30ch; margin: .9rem auto 0; font: 400 .8rem/1.45 var(--font-body); letter-spacing: .03em;
   color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; text-wrap: balance; }
 /* the lectern's silence page: the same lamp, lowered toward the edges while the ring runs */
 html[data-mod-ring] .lec-silence.lec-running {
+  background: radial-gradient(circle at 50% 46%, var(--paper-light) 0%, var(--paper) 60%, var(--paper-edge) 100%);   /* without color-mix */
   background: radial-gradient(circle at 50% 46%, var(--paper-light) 0%, var(--paper) 60%, color-mix(in srgb, var(--paper) 58%, #140c05) 100%); }
 @media (forced-colors: active) { html[data-mod-ring].zw-still .zw-warm, html[data-mod-ring] .lec-silence.lec-running { background: none; } }
 @media print { html[data-mod-ring] .muraqabah-time.lab-said { display: none; } }
@@ -140,14 +146,14 @@ html[data-mod-key] .lab-key { display: flex; flex-direction: column; align-items
 html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
 .lab-key .kr, .lkm .kr { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .5; }
 .lab-key .ks, .lkm .ks { fill: transparent; stroke: var(--gold); stroke-width: 1.1; stroke-opacity: .35; transition: fill .8s ease, stroke-opacity .8s ease; }
-.lab-key .ks.on { fill: color-mix(in srgb, var(--gold) 16%, transparent); stroke-opacity: 1; }
+.lab-key .ks.on { fill: rgba(150, 120, 70, .16); fill: color-mix(in srgb, var(--gold) 16%, transparent); stroke-opacity: 1; }
 .lab-key .kc, .lkm .kc { fill: transparent; stroke: var(--gold); stroke-width: .9; transition: fill .8s ease; }
 .lab-key .kd, .lkm .kd { fill: var(--gold); opacity: .35; transition: opacity .8s ease; }
 .lab-key.kept .kc { fill: var(--gold); } .lab-key.kept .kd { fill: var(--paper); opacity: 1; }
 .lab-key-cap { margin: 0; font: italic 400 .95rem/1.3 var(--font-display); color: var(--ink-soft); }
 /* the moment a sitting is kept */
 .lkm { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-  padding: 2rem 1.4rem; text-align: center; background: color-mix(in srgb, var(--paper) 95%, transparent); color: var(--ink);
+  padding: 2rem 1.4rem; text-align: center; background: var(--paper); background: color-mix(in srgb, var(--paper) 95%, transparent); color: var(--ink);
   animation: lkm-in .5s ease forwards; cursor: pointer; }
 .lkm.out { animation: lkm-out .6s ease forwards; }   /* still catches taps while it fades */
 @keyframes lkm-in { from { opacity: 0; } } @keyframes lkm-out { to { opacity: 0; } }
@@ -173,29 +179,35 @@ html[data-mod-key] .lab-key svg { width: 54px; height: 54px; }
 <style id="mod-ui">
 /* Lab sheet: three switches and an hour preview. Uses the page's own tokens and type. */
 .lab-sheet { position: fixed; z-index: 60; inset: auto 0 0 0; margin: 0 auto; max-width: 26rem; padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
-  background: var(--paper-light); color: var(--ink); border: .5px solid color-mix(in srgb, var(--gold) 40%, transparent); border-bottom: 0;
+  background: var(--paper-light); color: var(--ink); border: .5px solid rgba(150, 120, 70, .4); border: .5px solid color-mix(in srgb, var(--gold) 40%, transparent); border-bottom: 0;
   border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif);
   max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
 .lab-sheet[hidden] { display: none; }
 .lab-sheet h2 { margin: 0 0 .2rem; font: 600 .72rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .lab-sheet p.lab-note { margin: 0 0 .7rem; font-size: .78rem; color: var(--ink-soft); }
-.lab-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 44px; border-top: .5px solid color-mix(in srgb, var(--gold) 22%, transparent); }
+.lab-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 44px; border-top: .5px solid rgba(150, 120, 70, .22); border-top: .5px solid color-mix(in srgb, var(--gold) 22%, transparent); }
 .lab-row label { flex: 1; }
 .lab-row small { display: block; color: var(--ink-soft); font-size: .74rem; }
 .lab-row input[type=checkbox] { width: 1.3rem; height: 1.3rem; accent-color: var(--gold); }
 .lab-hours { display: flex; flex-wrap: wrap; gap: .35rem; padding: .5rem 0 .2rem; }
-.lab-hours button, .lab-close { min-height: 44px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; border: .5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+.lab-hours button, .lab-close { min-height: 44px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; border: .5px solid rgba(150, 120, 70, .55); border: .5px solid color-mix(in srgb, var(--gold) 55%, transparent);
   background: transparent; color: var(--ink); font: inherit; }
-.lab-hours button[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: var(--gold); }
+.lab-hours button[aria-pressed="true"] { background: rgba(150, 120, 70, .22); background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: var(--gold); }
 .lab-close { float: right; margin: -.3rem -.3rem 0 0; }
 /* the Lab button floats at the bottom corner, so the book's toolbar keeps its own width; hidden in the counting room and the silence */
 .lab-fab { position: fixed; z-index: 55; left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  min-width: 44px; min-height: 44px; padding: 0 .7rem; border-radius: 999px; border: .5px solid color-mix(in srgb, var(--gold) 60%, transparent);
-  background: color-mix(in srgb, var(--paper-light) 88%, transparent); color: var(--ink); font: 600 .62rem/1 var(--font-body, system-ui, sans-serif);
+  min-width: 44px; min-height: 44px; padding: 0 .7rem; border-radius: 999px; border: .5px solid rgba(150, 120, 70, .6); border: .5px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: var(--paper-light); background: color-mix(in srgb, var(--paper-light) 88%, transparent); color: var(--ink); font: 600 .62rem/1 var(--font-body, system-ui, sans-serif);
   letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; }
 .lab-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 html.focus-open .lab-fab, html.zw-still .lab-fab { display: none; }
-@media print { .lab-fab, .lab-sheet { display: none !important; } }
+.lab-refused { position: fixed; z-index: 62; left: 50%; transform: translateX(-50%); bottom: calc(64px + env(safe-area-inset-bottom, 0px)); max-width: min(92vw, 26rem);
+  padding: .7rem 1rem; border-radius: 10px; background: var(--paper-light); color: var(--ink); border: .5px solid var(--gold); box-shadow: 0 4px 18px rgba(0,0,0,.18);
+  font: 400 .82rem/1.4 var(--font-body, system-ui, sans-serif); text-align: center; transition: opacity .6s ease; }
+.lab-refused.out { opacity: 0; }
+.lab-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(0, 0, 0, .12); }
+.lab-scrim[hidden] { display: none; }
+@media print { .lab-fab, .lab-sheet, .lab-refused, .lab-scrim { display: none !important; } }
 
 </style>
 </head><body>
@@ -3745,7 +3757,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   try { counts = JSON.parse(localStorage.getItem(COUNT_KEY)) || {}; } catch(e) { counts = {}; }
 
   function save() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch(e){} }
-  function saveCounts() { try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch(e){} }
+  function saveCounts() { try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch(e){ if (window.__labRefused) window.__labRefused(e); } }   // lab: steady
 
   function apply() {
     document.documentElement.setAttribute('data-theme', prefs.theme === 'auto' ? '' : prefs.theme);
@@ -7695,6 +7707,14 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     if (window.__zwSync) window.__zwSync();   // so a later tap here does not file the other tab's sitting again
   });
   addEventListener('storage', function (e) { if (on() && e.key === 'lab-rs-awraad_zawiya_v1' && window.__zwSync) window.__zwSync(); });
+  // ── storage refused (private mode, full): say so once; the counts stay for this visit ──
+  var told = false;
+  window.__labRefused = function () {
+    if (told || !on()) return; told = true;
+    var n = document.createElement('div'); n.className = 'lab-refused'; n.setAttribute('role', 'status');
+    n.textContent = 'Counts cannot be saved on this device right now. They will stay until this page is closed.';
+    document.body.appendChild(n); setTimeout(function () { n.classList.add('out'); }, 9000); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 9800);
+  };
 })();
 
 </script>
@@ -7739,6 +7759,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     return { st: st, kept: kept };
   }
   function paint() {
+    window.__labKeyPaints = (window.__labKeyPaints || 0) + 1;   // lab instrumentation: repaint calls
     var done = DAILY.map(function (k) { var c = cs(k); return !!c && Z.n(c) >= c.target; });
     done.forEach(function (d, i) { sq[i].classList.toggle('on', d); });
     var s = sitting(), when = s.st ? WHEN[s.st[1]] : '';
@@ -7780,7 +7801,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   var KEY = 'lab-rs-mods', H = document.documentElement, btn = document.createElement('button');
   btn.type = 'button'; btn.id = 'lab-btn'; btn.className = 'lab-fab'; btn.textContent = 'Lab'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Lab features');
   document.body.appendChild(btn);
-  var MODS = [['light', 'Lighting', 'Paper, ink and gold take the hour’s light'], ['lectern', 'Lectern', 'The counting room as a page on a stand'], ['ring', 'Silence ring', 'Three minutes, kept through a reload; the lamp lowered around the silence'], ['steady', 'Steady counting', 'A held key counts once; other tabs stay in step'], ['open', 'Opening', 'The emblem draws itself and the basmala is written: about three seconds (next open)'], ['key', 'Sitting key', 'A twelve-pointed key for each kept sitting']];
+  var scrim = document.createElement('div'); scrim.className = 'lab-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true'); document.body.appendChild(scrim);
+  var MODS = [['light', 'Lighting', 'Paper, ink and gold take the hour’s light'], ['lectern', 'Lectern', 'The counting room as a page on a stand'], ['ring', 'Silence ring', 'Three minutes, kept through a reload; the lamp lowered around the silence'], ['steady', 'Steady counting', 'A held key counts once; other tabs stay in step'], ['open', 'Opening', 'The emblem draws itself, the basmala is written and lit: about seven seconds (next open)'], ['key', 'Sitting key', 'A twelve-pointed key for each kept sitting']];
   var HOURS = [['', 'Now'], ['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']];
   var sheet = document.createElement('div'); sheet.className = 'lab-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Lab features');
   sheet.innerHTML = '<button type="button" class="lab-close">Done</button><h2>Lab</h2><p class="lab-note">Experimental features on a copy of the book. Your real counts are not touched.</p>' +
@@ -7805,10 +7827,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     var b = e.target.closest('.lab-hours button'); if (b) { window.__labHour = b.getAttribute('data-hour') || null; if (window.__zwLightNow) window.__zwLightNow(); sync(); return; }
     if (e.target.closest('.lab-close')) close();
   });
-  function open() { sync(); sheet.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = sheet.querySelector('input'); if (f) f.focus(); }
-  function close() { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  function open() { sync(); sheet.hidden = false; scrim.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = sheet.querySelector('input'); if (f) f.focus(); }
+  function close() { sheet.hidden = true; scrim.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+  scrim.addEventListener('click', function () { close(); });
   sheet.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return; var f = [].filter.call(sheet.querySelectorAll('button, input'), function (x) { return !x.disabled; }); if (!f.length) return;
     var i = f.indexOf(document.activeElement), j = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1); e.preventDefault(); f[j].focus();

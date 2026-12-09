@@ -22,6 +22,7 @@
     return { st: st, kept: kept };
   }
   function paint() {
+    window.__labKeyPaints = (window.__labKeyPaints || 0) + 1;   // lab instrumentation: repaint calls
     var done = DAILY.map(function (k) { var c = cs(k); return !!c && Z.n(c) >= c.target; });
     done.forEach(function (d, i) { sq[i].classList.toggle('on', d); });
     var s = sitting(), when = s.st ? WHEN[s.st[1]] : '';
