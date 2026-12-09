@@ -1,0 +1,63 @@
+"""Build weekly-awraad/lab-modules.html: the render-salvage lab copy of the original + three switchable modules
+(lighting, lectern, silence ring) and a small Lab sheet to turn them on and off and to preview each hour's light.
+Every edit to the original is an exact, counted replacement; module code lives in its own <style>/<script> blocks.
+Run from the repo root: python3 lab/modules/build.py"""
+import hashlib, json, subprocess, sys, tempfile, os
+sys.path.insert(0, os.path.dirname(__file__)); import light
+tmp = tempfile.mktemp(suffix='.html')
+subprocess.run([sys.executable, 'lab/render-salvage/build.py', '--out', tmp], check=True, capture_output=True)
+s = open(tmp, encoding='utf-8').read(); os.remove(tmp); BASE = s
+src = subprocess.run(['git', 'cat-file', 'blob', 'e5f67b5aa30757c0f604fd4f13ea0a20714db4ef'], capture_output=True, check=True).stdout.decode('utf-8')
+EDITS = []
+def edit(tag, old, new, n=1):
+    global s
+    c = s.count(old); assert c == n, f'{tag}: expected {n} got {c}'
+    s = s.replace(old, new); EDITS.append((tag, old, new, n))
+def read(name): return open(os.path.join(os.path.dirname(__file__), name), encoding='utf-8').read()
+
+# ── switches: on by default; the Lab sheet keeps the reader's choice on this device (lab key only) ──
+edit('mods:boot', '<script>try{var p=JSON.parse(localStorage.getItem("lab-rs-raqq_prefs_v1"))',
+     '<script>(function(){var m={light:1,lectern:1,ring:1};try{var s=JSON.parse(localStorage.getItem("lab-rs-mods")||"{}");for(var k in m)if(k in s)m[k]=s[k]}catch(e){}'
+     'for(var k in m)if(m[k])document.documentElement.setAttribute("data-mod-"+k,"")})();</script>'
+     '<script>try{var p=JSON.parse(localStorage.getItem("lab-rs-raqq_prefs_v1"))')
+# ── the hour can be previewed from the Lab sheet (the page's own clock otherwise) ──
+edit('light:preview', 'var ph = zwPhase(new Date()), p = ph.p,', 'var ph = window.__labHour ? { p: window.__labHour, f: .5 } : zwPhase(new Date()), p = ph.p,')
+edit('light:expose', 'zwLight(); setInterval(zwLight, 2 * 60 * 1000);', 'zwLight(); setInterval(zwLight, 2 * 60 * 1000); window.__zwLightNow = function () { zwNow = \'\'; zwLight(); };')
+# ── the Lab button in the reader's own toolbar ──
+edit('ui:lab-btn', '      <span id="mode-label">Auto</span>\n    </button>\n',
+     '      <span id="mode-label">Auto</span>\n    </button>\n    <button type="button" class="tb" id="lab-btn" aria-haspopup="dialog" aria-label="Lab features">Lab</button>\n')
+# ── lectern: hooks into the book's own counting room (no change to how counting works) ──
+edit('lectern:guards', "e.target.closest('.focus-close')", "e.target.closest('.focus-close, .lec-btn')", n=3)
+edit('lectern:open-event', "    showDialog(focusEl, from);\n    focusEl.focus({ preventScroll: true });\n    keepAwake();\n  }\n",
+     "    showDialog(focusEl, from);\n    focusEl.focus({ preventScroll: true });\n    keepAwake();\n    document.dispatchEvent(new CustomEvent('zw:focus', { detail: c }));   // lab: lectern\n  }\n")
+edit('lectern:close-event', "    root.classList.remove('focus-open');\n    hideDialog(focusEl);\n  }\n",
+     "    root.classList.remove('focus-open');\n    hideDialog(focusEl);\n    document.dispatchEvent(new CustomEvent('zw:focus-close'));   // lab: lectern\n  }\n"
+     "  window.__zwCount = { open: openFocus, close: closeFocus, minus: minusOne, n: getN, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern\n")
+# ── silence ring: the book's three minutes survive a reload (wall-clock end kept under a lab key) ──
+edit('ring:save', "      end = Date.now() + SPAN; btn.textContent = 'End';",
+     "      end = Date.now() + SPAN; try { if (document.documentElement.hasAttribute('data-mod-ring')) localStorage.setItem('lab-rs-silence-end', String(end)); } catch (e) {}   // lab: ring\n      btn.textContent = 'End';")
+edit('ring:clear', "      clearInterval(iv); iv = 0; end = 0; rest();",
+     "      clearInterval(iv); iv = 0; end = 0; rest(); try { localStorage.removeItem('lab-rs-silence-end'); } catch (e) {}   // lab: ring")
+edit('ring:resume', "    window.__zw && (window.__zw.silence = function () { return end ? Math.round((end - Date.now()) / 1000) : 0; });\n",
+     "    window.__zw && (window.__zw.silence = function () { return end ? Math.round((end - Date.now()) / 1000) : 0; });\n"
+     "    try { var se = +localStorage.getItem('lab-rs-silence-end');   // lab: ring -- a silence begun before a reload goes on to its end\n"
+     "      if (se > Date.now() && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');\n"
+     "        document.documentElement.classList.add('zw-still'); awake(); tick(); iv = setInterval(tick, 1000); } else if (se) localStorage.removeItem('lab-rs-silence-end'); } catch (e) {}\n")
+# ── lighting: generated, gated colours for dawn, dusk and night in both themes (day is the original) ──
+out, rep, ok, Ltok, Dtok = light.build(src); assert ok, 'lighting gates failed'
+edit('light:ambient', '</filter>\n  <rect width="100%" height="100%" filter="url(#m)"/>',
+     '</filter>' + light.filters(out) + '\n  <rect width="100%" height="100%" filter="url(#m)"/>')
+edit('css:modules', '</head>', '<style id="mod-light">\n' + light.css(out, Ltok, Dtok) + '\n</style>\n<style id="mod-lectern">\n' + read('lectern.css') + '\n</style>\n<style id="mod-ui">\n' + read('ui.css') + '\n</style>\n</head>')
+edit('js:modules', '</body>', '<script id="mod-lectern-js">\n' + read('lectern.js') + '\n</script>\n<script id="mod-ui-js">\n' + read('ui.js') + '\n</script>\n</body>')
+edit('title', '<title>Lab · render · ', '<title>Lab · modules · ')
+open('weekly-awraad/lab-modules.html', 'w', encoding='utf-8').write(s)
+json.dump(rep, open('lab/modules/light-report.json', 'w'), indent=1)
+# --check: undo every module edit (last first) and require the render-salvage page byte for byte
+if '--check' in sys.argv:
+    u = s
+    for tag, old, new, n in reversed(EDITS):
+        assert u.count(new) == n, f'undo {tag}: expected {n} got {u.count(new)}'
+        u = u.replace(new, old)
+    print('module_edits', len(EDITS), 'identical_to_render_salvage_after_undo', u == BASE)
+    if u != BASE: sys.exit(1)
+print(len(EDITS), 'module edits;', len(s.encode()), 'bytes; sha256', hashlib.sha256(s.encode()).hexdigest()[:16])

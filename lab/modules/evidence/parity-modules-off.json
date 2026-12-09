@@ -1,0 +1,152 @@
+{
+ "chromium": {
+  "modules_off": {
+   "rs": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   },
+   "off": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   }
+  },
+  "pixels_rs_vs_modules_off": {
+   "top": {
+    "max": 26,
+    "px_gt8": 54
+   },
+   "focus": {
+    "max": 0,
+    "px_gt8": 0
+   }
+  },
+  "control_rs_vs_rs": {
+   "top": {
+    "max": 26,
+    "px_gt8": 108
+   },
+   "focus": {
+    "max": 0,
+    "px_gt8": 0
+   }
+  }
+ },
+ "webkit": {
+  "modules_off": {
+   "rs": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   },
+   "off": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   }
+  },
+  "pixels_rs_vs_modules_off": {
+   "top": {
+    "max": 22,
+    "px_gt8": 105
+   },
+   "focus": {
+    "max": 38,
+    "px_gt8": 632
+   }
+  },
+  "control_rs_vs_rs": {
+   "top": {
+    "max": 26,
+    "px_gt8": 107
+   },
+   "focus": {
+    "max": 38,
+    "px_gt8": 317
+   }
+  }
+ },
+ "firefox": {
+  "modules_off": {
+   "rs": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   },
+   "off": {
+    "attrs": [],
+    "focus": {
+     "lectern": false,
+     "frame": false,
+     "n": 5
+    },
+    "afterReload": {
+     "left": 0,
+     "key": null
+    },
+    "errs": []
+   }
+  },
+  "pixels_rs_vs_modules_off": {
+   "top": {
+    "max": 24,
+    "px_gt8": 71
+   },
+   "focus": {
+    "max": 0,
+    "px_gt8": 0
+   }
+  },
+  "control_rs_vs_rs": {
+   "top": {
+    "max": 27,
+    "px_gt8": 34
+   },
+   "focus": {
+    "max": 0,
+    "px_gt8": 0
+   }
+  }
+ }
+}

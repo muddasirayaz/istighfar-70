@@ -1,0 +1,776 @@
+[
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ink on paper",
+  "ratio": 12.54,
+  "day": 12.9,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ink on paper-light",
+  "ratio": 13.94,
+  "day": 14.32,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ink-soft on paper",
+  "ratio": 5.91,
+  "day": 5.99,
+  "need": 5.69,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ink-mid on paper",
+  "ratio": 5.46,
+  "day": 5.51,
+  "need": 5.21,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ink-faint on paper",
+  "ratio": 4.78,
+  "day": 4.78,
+  "need": 4.5,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "gold-dark on paper",
+  "ratio": 5.14,
+  "day": 5.14,
+  "need": 4.84,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "gold on paper",
+  "ratio": 3.38,
+  "day": 3.33,
+  "need": 3.03,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "ruling on paper",
+  "ratio": 3.52,
+  "day": 3.43,
+  "need": 3.13,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "lapis on paper",
+  "ratio": 7.44,
+  "day": 7.79,
+  "need": 7.0,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ink on paper",
+  "ratio": 12.9,
+  "day": 12.9,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ink on paper-light",
+  "ratio": 14.32,
+  "day": 14.32,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ink-soft on paper",
+  "ratio": 5.99,
+  "day": 5.99,
+  "need": 5.69,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ink-mid on paper",
+  "ratio": 5.51,
+  "day": 5.51,
+  "need": 5.21,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ink-faint on paper",
+  "ratio": 4.78,
+  "day": 4.78,
+  "need": 4.5,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "gold-dark on paper",
+  "ratio": 5.14,
+  "day": 5.14,
+  "need": 4.84,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "gold on paper",
+  "ratio": 3.33,
+  "day": 3.33,
+  "need": 3.03,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "ruling on paper",
+  "ratio": 3.43,
+  "day": 3.43,
+  "need": 3.13,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "light",
+  "hour": "day",
+  "role": "lapis on paper",
+  "ratio": 7.79,
+  "day": 7.79,
+  "need": 7.0,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ink on paper",
+  "ratio": 12.77,
+  "day": 12.9,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ink on paper-light",
+  "ratio": 14.16,
+  "day": 14.32,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ink-soft on paper",
+  "ratio": 5.91,
+  "day": 5.99,
+  "need": 5.69,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ink-mid on paper",
+  "ratio": 5.44,
+  "day": 5.51,
+  "need": 5.21,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ink-faint on paper",
+  "ratio": 4.75,
+  "day": 4.78,
+  "need": 4.5,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "gold-dark on paper",
+  "ratio": 5.08,
+  "day": 5.14,
+  "need": 4.84,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "gold on paper",
+  "ratio": 3.28,
+  "day": 3.33,
+  "need": 3.03,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "ruling on paper",
+  "ratio": 3.3,
+  "day": 3.43,
+  "need": 3.13,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "lapis on paper",
+  "ratio": 7.86,
+  "day": 7.79,
+  "need": 7.0,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ink on paper",
+  "ratio": 11.21,
+  "day": 12.9,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ink on paper-light",
+  "ratio": 12.43,
+  "day": 14.32,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ink-soft on paper",
+  "ratio": 5.76,
+  "day": 5.99,
+  "need": 5.69,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ink-mid on paper",
+  "ratio": 5.31,
+  "day": 5.51,
+  "need": 5.21,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ink-faint on paper",
+  "ratio": 4.65,
+  "day": 4.78,
+  "need": 4.5,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "gold-dark on paper",
+  "ratio": 4.99,
+  "day": 5.14,
+  "need": 4.84,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "gold on paper",
+  "ratio": 3.31,
+  "day": 3.33,
+  "need": 3.03,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "ruling on paper",
+  "ratio": 3.28,
+  "day": 3.43,
+  "need": 3.13,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "lapis on paper",
+  "ratio": 7.43,
+  "day": 7.79,
+  "need": 7.0,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "light",
+  "hour": "dawn",
+  "role": "paper vs day dE00",
+  "ratio": 10.7,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ },
+ {
+  "theme": "light",
+  "hour": "dusk",
+  "role": "paper vs day dE00",
+  "ratio": 5.5,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ },
+ {
+  "theme": "light",
+  "hour": "night",
+  "role": "paper vs day dE00",
+  "ratio": 7.8,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink on paper",
+  "ratio": 12.66,
+  "day": 12.69,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink on paper-light",
+  "ratio": 11.72,
+  "day": 11.72,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink-soft on paper",
+  "ratio": 7.03,
+  "day": 7.11,
+  "need": 7.0,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink-mid on paper",
+  "ratio": 5.91,
+  "day": 5.97,
+  "need": 5.67,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink-faint on paper",
+  "ratio": 5.25,
+  "day": 5.31,
+  "need": 5.01,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "gold-dark on paper",
+  "ratio": 3.34,
+  "day": 3.4,
+  "need": 3.1,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "gold on paper",
+  "ratio": 7.39,
+  "day": 7.6,
+  "need": 7.0,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ruling on paper",
+  "ratio": 3.62,
+  "day": 3.78,
+  "need": 3.48,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "lapis on paper",
+  "ratio": 3.51,
+  "day": 3.41,
+  "need": 3.11,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ink on paper",
+  "ratio": 12.69,
+  "day": 12.69,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ink on paper-light",
+  "ratio": 11.72,
+  "day": 11.72,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ink-soft on paper",
+  "ratio": 7.11,
+  "day": 7.11,
+  "need": 7.0,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ink-mid on paper",
+  "ratio": 5.97,
+  "day": 5.97,
+  "need": 5.67,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ink-faint on paper",
+  "ratio": 5.31,
+  "day": 5.31,
+  "need": 5.01,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "gold-dark on paper",
+  "ratio": 3.4,
+  "day": 3.4,
+  "need": 3.1,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "gold on paper",
+  "ratio": 7.6,
+  "day": 7.6,
+  "need": 7.0,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "ruling on paper",
+  "ratio": 3.78,
+  "day": 3.78,
+  "need": 3.48,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "dark",
+  "hour": "day",
+  "role": "lapis on paper",
+  "ratio": 3.41,
+  "day": 3.41,
+  "need": 3.11,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink on paper",
+  "ratio": 12.73,
+  "day": 12.69,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink on paper-light",
+  "ratio": 11.74,
+  "day": 11.72,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink-soft on paper",
+  "ratio": 7.11,
+  "day": 7.11,
+  "need": 7.0,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink-mid on paper",
+  "ratio": 6.02,
+  "day": 5.97,
+  "need": 5.67,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink-faint on paper",
+  "ratio": 5.34,
+  "day": 5.31,
+  "need": 5.01,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "gold-dark on paper",
+  "ratio": 3.44,
+  "day": 3.4,
+  "need": 3.1,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "gold on paper",
+  "ratio": 7.71,
+  "day": 7.6,
+  "need": 7.0,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ruling on paper",
+  "ratio": 3.9,
+  "day": 3.78,
+  "need": 3.48,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "lapis on paper",
+  "ratio": 3.33,
+  "day": 3.41,
+  "need": 3.11,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink on paper",
+  "ratio": 12.59,
+  "day": 12.69,
+  "need": 7.0,
+  "passed": true,
+  "why": "body & Arabic"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink on paper-light",
+  "ratio": 11.62,
+  "day": 11.72,
+  "need": 7.0,
+  "passed": true,
+  "why": "body on light paper"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink-soft on paper",
+  "ratio": 7.07,
+  "day": 7.11,
+  "need": 7.0,
+  "passed": true,
+  "why": "transliteration"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink-mid on paper",
+  "ratio": 5.91,
+  "day": 5.97,
+  "need": 5.67,
+  "passed": true,
+  "why": "secondary"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink-faint on paper",
+  "ratio": 5.31,
+  "day": 5.31,
+  "need": 5.01,
+  "passed": true,
+  "why": "faint labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "gold-dark on paper",
+  "ratio": 3.41,
+  "day": 3.4,
+  "need": 3.1,
+  "passed": true,
+  "why": "gilt text"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "gold on paper",
+  "ratio": 7.66,
+  "day": 7.6,
+  "need": 7.0,
+  "passed": true,
+  "why": "gold numerals (large)"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ruling on paper",
+  "ratio": 3.93,
+  "day": 3.78,
+  "need": 3.48,
+  "passed": true,
+  "why": "rubric rule"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "lapis on paper",
+  "ratio": 3.27,
+  "day": 3.41,
+  "need": 3.11,
+  "passed": true,
+  "why": "lapis labels"
+ },
+ {
+  "theme": "dark",
+  "hour": "dawn",
+  "role": "ink vs day dE00",
+  "ratio": 9.8,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ },
+ {
+  "theme": "dark",
+  "hour": "dusk",
+  "role": "ink vs day dE00",
+  "ratio": 5.3,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ },
+ {
+  "theme": "dark",
+  "hour": "night",
+  "role": "ink vs day dE00",
+  "ratio": 7.0,
+  "need": 4.0,
+  "passed": true,
+  "why": "the hour must be seen"
+ }
+]

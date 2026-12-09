@@ -1,0 +1,38 @@
+{
+ "open": {
+  "lectern": true,
+  "head": "Daily Wird · Istighfār · 1 of 4",
+  "frame": true,
+  "hidden": false
+ },
+ "after37": {
+  "n": 37,
+  "off": "63",
+  "lit": 1
+ },
+ "afterUndo": 36,
+ "done": {
+  "n": 100,
+  "next": true,
+  "label": "Next · Tahlīl"
+ },
+ "second": "Daily Wird · Tahlīl · 2 of 4",
+ "views": 3,
+ "salawat": {
+  "head": "Daily Wird · Ṣalawāt · 3 of 4",
+  "next": "Next · Silence",
+  "hidden": false
+ },
+ "silenceOpen": true,
+ "silence": {
+  "left": 178,
+  "btn": "End",
+  "off": 99.44444444444444
+ },
+ "afterReload": {
+  "left": 173,
+  "btn": "End",
+  "still": true
+ },
+ "errors": []
+}

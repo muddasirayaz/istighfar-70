@@ -1,0 +1,18 @@
+/* Lab sheet: three switches and an hour preview. Uses the page's own tokens and type. */
+.lab-sheet { position: fixed; z-index: 60; inset: auto 0 0 0; margin: 0 auto; max-width: 26rem; padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: var(--paper-light); color: var(--ink); border: .5px solid color-mix(in srgb, var(--gold) 40%, transparent); border-bottom: 0;
+  border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); font: 400 .9rem/1.4 var(--font-body, system-ui, sans-serif); }
+.lab-sheet[hidden] { display: none; }
+.lab-sheet h2 { margin: 0 0 .2rem; font: 600 .72rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.lab-sheet p.lab-note { margin: 0 0 .7rem; font-size: .78rem; color: var(--ink-soft); }
+.lab-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 44px; border-top: .5px solid color-mix(in srgb, var(--gold) 22%, transparent); }
+.lab-row label { flex: 1; }
+.lab-row small { display: block; color: var(--ink-soft); font-size: .74rem; }
+.lab-row input[type=checkbox] { width: 1.3rem; height: 1.3rem; accent-color: var(--gold); }
+.lab-hours { display: flex; flex-wrap: wrap; gap: .35rem; padding: .5rem 0 .2rem; }
+.lab-hours button, .lab-close { min-height: 44px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; border: .5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: transparent; color: var(--ink); font: inherit; }
+.lab-hours button[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: var(--gold); }
+.lab-close { float: right; margin: -.3rem -.3rem 0 0; }
+/* lighting: the page's own surface follows the relit paper (the opening veil keeps its colour) */
+html[data-mod-light] { transition: background-color .8s ease; }
