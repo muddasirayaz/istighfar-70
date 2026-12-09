@@ -16,7 +16,7 @@
     var acts = document.createElement('div'); acts.className = 'lec-acts';
     acts.innerHTML = '<button type="button" class="lec-btn lec-undo">Undo</button><button type="button" class="lec-btn lec-next" hidden>Next</button>';
     room.appendChild(acts); undo = acts.querySelector('.lec-undo'); next = acts.querySelector('.lec-next');
-    undo.addEventListener('click', function (e) { e.stopPropagation(); if (cur) Z.minus(cur); });
+    undo.addEventListener('click', function (e) { e.stopPropagation(); if (cur && undo.getAttribute('aria-disabled') !== 'true') Z.minus(cur); });
     next.addEventListener('click', function (e) { e.stopPropagation(); goNext(); });
     ro = new ResizeObserver(draw); ro.observe(room);
   }
@@ -35,7 +35,7 @@
       var p = fill.getPointAtLength(k / cur.target * fill.getTotalLength());
       marks.push([k, el('circle', { class: 'mark', cx: p.x, cy: p.y, r: 3.2 }, frame)]);
     });
-    paint(Z.n(cur), true);
+    if (cur) paint(Z.n(cur));
   }
   function paint(n) {
     if (!cur || !fill) return; var f = Math.max(0, Math.min(1, n / cur.target));
@@ -44,7 +44,7 @@
     var done = n >= cur.target; room.classList.toggle('lec-done', done);
     var di = DAILY.indexOf(cur.key); next.hidden = !(done && di >= 0);
     next.textContent = di >= 0 && di < DAILY.length - 1 ? 'Next · ' + NAMES[DAILY[di + 1]] : 'Next · Silence';
-    undo.disabled = n <= 0;
+    undo.setAttribute('aria-disabled', String(n <= 0));
   }
   function label(c) { var di = DAILY.indexOf(c.key); return di >= 0 ? 'Daily Wird · ' + NAMES[c.key] + ' · ' + (di + 1) + ' of 4' : (c.label || 'Counting'); }
   document.addEventListener('zw:focus', function (e) {
@@ -61,9 +61,8 @@
   function find(key) { return Z.list().filter(function (c) { return c.key === key; })[0]; }
   function goNext() {
     var di = DAILY.indexOf(cur && cur.key); if (di < 0) return;
-    var from = document.querySelector('[data-key="' + cur.key + '"]');
-    if (di < DAILY.length - 1) { var nc = find(DAILY[di + 1]); if (!nc) return; Z.close(); Z.open(nc, from); }
-    else { Z.close(); silence(from); }
+    if (di < DAILY.length - 1) { var nc = find(DAILY[di + 1]); if (!nc) return; Z.close(); Z.open(nc, document.querySelector('[data-key="' + nc.key + '"]')); }
+    else { Z.close(); silence(document.getElementById('muraq-btn')); }
   }
   // ── the silence page: the book's own button and timer; a large ring reads the time left ──
   var sp = null, arc = null, sbtn = null, siv = 0;
@@ -77,7 +76,10 @@
       document.body.appendChild(sp); arc = sp.querySelector('.arc'); sbtn = sp.querySelector('.lec-sbtn');
       sbtn.addEventListener('click', function () { mb.click(); tick(); });
       sp.querySelector('.lec-close').addEventListener('click', closeSilence);
-      sp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeSilence(); } });
+      sp.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); closeSilence(); return; }
+        if (e.key === 'Tab') { var f = [sp.querySelector('.lec-close'), sbtn], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+      });
     }
     sp._from = from; sp.hidden = false; tick(); clearInterval(siv); siv = setInterval(tick, 1000); sbtn.focus({ preventScroll: true });
   }
@@ -87,5 +89,11 @@
     sbtn.textContent = left > 0 ? 'End' : (mb && /Complete/.test(mb.textContent) ? 'Complete' : 'Begin Silence');
   }
   function closeSilence() { if (!sp) return; sp.hidden = true; clearInterval(siv); if (sp._from && sp._from.focus) sp._from.focus({ preventScroll: true }); }
-  document.addEventListener('lab:mods', function () { var f = Z.el(); if (f && !on()) f.classList.remove('lectern'); });
+  function teardown() {
+    if (view) { var k = view.c.views.indexOf(view); if (k >= 0) view.c.views.splice(k, 1); view = null; }
+    if (ro) ro.disconnect(); [frame, probe, head, undo && undo.parentNode].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    if (sp && !sp.hidden) closeSilence();
+    if (room) room.classList.remove('lectern', 'lec-done'); room = frame = probe = head = undo = next = fill = ro = null; marks = [];
+  }
+  document.addEventListener('lab:mods', function () { if (!on()) teardown(); });   // switched on again: the next opening is a lectern
 })();

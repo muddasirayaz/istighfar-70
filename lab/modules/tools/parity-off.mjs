@@ -10,7 +10,7 @@ for (const [k, url] of Object.entries(urls)) {
   await p.goto(url); await p.waitForFunction(() => !document.getElementById('veil'), null, { timeout: 60000 }); await p.waitForTimeout(4000);
   const r = { errs };
   r.attrs = await p.evaluate(() => [...document.documentElement.attributes].map(a => a.name).filter(n => n.startsWith('data-mod')));
-  r.tb = await p.evaluate(() => { const t = document.getElementById('mode-label').closest('[role="toolbar"], nav, header, .toolbar') || document.getElementById('mode-label').parentElement.parentElement; const q = t.getBoundingClientRect(); return [q.left, q.top, q.width, q.height]; });
+  r.tb = await p.evaluate(() => { const t = document.getElementById('lab-btn'); if (!t) return [0, 0, 0, 0]; const q = t.getBoundingClientRect(); return [q.left, q.top, q.width, q.height]; });   // the floating Lab button is masked
   await p.screenshot({ path: `${out}/${eng}-${k}-top.png` });
   await p.evaluate(() => { const b = document.querySelector('[data-key="istighfar"]').closest('.wird-entry, .passage').querySelector('.tasbih-expand'); b.scrollIntoView(); b.click(); });
   await p.waitForTimeout(900);

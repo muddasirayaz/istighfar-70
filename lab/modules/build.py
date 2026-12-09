@@ -25,16 +25,14 @@ edit('mods:boot', '<script>try{var p=JSON.parse(localStorage.getItem("lab-rs-raq
 # ── the hour can be previewed from the Lab sheet (the page's own clock otherwise) ──
 edit('light:preview', 'var ph = zwPhase(new Date()), p = ph.p,', 'var ph = window.__labHour ? { p: window.__labHour, f: .5 } : zwPhase(new Date()), p = ph.p,')
 edit('light:expose', 'zwLight(); setInterval(zwLight, 2 * 60 * 1000);', 'zwLight(); setInterval(zwLight, 2 * 60 * 1000); window.__zwLightNow = function () { zwNow = \'\'; zwLight(); };')
-# ── the Lab button in the reader's own toolbar ──
-edit('ui:lab-btn', '      <span id="mode-label">Auto</span>\n    </button>\n',
-     '      <span id="mode-label">Auto</span>\n    </button>\n    <button type="button" class="tb" id="lab-btn" aria-haspopup="dialog" aria-label="Lab features">Lab</button>\n')
+# (the Lab button is made by ui.js and floats: the book's toolbar is not edited)
 # ── lectern: hooks into the book's own counting room (no change to how counting works) ──
 edit('lectern:guards', "e.target.closest('.focus-close')", "e.target.closest('.focus-close, .lec-btn')", n=3)
 edit('lectern:open-event', "    showDialog(focusEl, from);\n    focusEl.focus({ preventScroll: true });\n    keepAwake();\n  }\n",
      "    showDialog(focusEl, from);\n    focusEl.focus({ preventScroll: true });\n    keepAwake();\n    document.dispatchEvent(new CustomEvent('zw:focus', { detail: c }));   // lab: lectern\n  }\n")
 edit('lectern:close-event', "    root.classList.remove('focus-open');\n    hideDialog(focusEl);\n  }\n",
      "    root.classList.remove('focus-open');\n    hideDialog(focusEl);\n    document.dispatchEvent(new CustomEvent('zw:focus-close'));   // lab: lectern\n  }\n"
-     "  window.__zwCount = { open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern, steady\n")
+     "  window.__zwCount = { open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, sync: function (c, n) { n = Math.max(0, Math.min(c.target, n)); var o = getN(c); if (n === o) return; if (n) counts[c.key] = n; else delete counts[c.key]; c.views.forEach(function (v) { v.update(o, n, { sync: true }); }); }, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern, steady\n")
 # ── silence ring: the book's three minutes survive a reload (wall-clock end kept under a lab key) ──
 edit('ring:save', "      end = Date.now() + SPAN; btn.textContent = 'End';",
      "      end = Date.now() + SPAN; try { if (document.documentElement.hasAttribute('data-mod-ring')) localStorage.setItem('lab-rs-silence-end', String(end)); } catch (e) {}   // lab: ring\n      btn.textContent = 'End';")
@@ -43,7 +41,7 @@ edit('ring:clear', "      clearInterval(iv); iv = 0; end = 0; rest();",
 edit('ring:resume', "    window.__zw && (window.__zw.silence = function () { return end ? Math.round((end - Date.now()) / 1000) : 0; });\n",
      "    window.__zw && (window.__zw.silence = function () { return end ? Math.round((end - Date.now()) / 1000) : 0; });\n"
      "    try { var se = +localStorage.getItem('lab-rs-silence-end');   // lab: ring -- a silence begun before a reload goes on to its end\n"
-     "      if (se > Date.now() && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');\n"
+     "      if (se > Date.now() && se - Date.now() <= SPAN + 2000 && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');\n"
      "        document.documentElement.classList.add('zw-still'); awake(); tick(); iv = setInterval(tick, 1000); }\n"
      "      else if (se) { if (Date.now() - se < 216e5 && document.documentElement.hasAttribute('data-mod-ring')) window.__labSilenceAway = se; localStorage.removeItem('lab-rs-silence-end'); } } catch (e) {}\n")
 # ── lighting: generated, gated colours for dawn, dusk and night in both themes (day is the original) ──

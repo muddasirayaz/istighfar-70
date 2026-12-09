@@ -11,7 +11,8 @@ html[data-mod-ring].zw-still .zw-warm {
 html[data-mod-ring][data-theme="dark"].zw-still .zw-warm {
   background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
     rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%, rgba(0,0,0,.55) 185%); }
-html[data-mod-ring] .muraqabah-time.lab-said { display: block; color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+html[data-mod-ring] .muraqabah-time.lab-said { display: block; max-width: 30ch; margin: .9rem auto 0; font: 400 .8rem/1.45 var(--font-body); letter-spacing: .03em;
+  color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; text-wrap: balance; }
 /* the lectern's silence page: the same lamp, lowered toward the edges while the ring runs */
 html[data-mod-ring] .lec-silence.lec-running {
   background: radial-gradient(circle at 50% 46%, var(--paper-light) 0%, var(--paper) 60%, color-mix(in srgb, var(--paper) 58%, #140c05) 100%); }

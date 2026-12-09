@@ -6,8 +6,10 @@
   var H = document.documentElement, btn = document.getElementById('muraq-btn'), time = document.getElementById('muraq-time'); if (!btn || !time) return;
   var on = function () { return H.hasAttribute('data-mod-ring'); }, IDLE = time.textContent, sec = btn.closest('.muraqabah') || btn.parentNode, state = '', back = 0;
   function hhmm(t) { try { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
-  function say(msg) { clearTimeout(back); time.setAttribute('role', 'status'); time.textContent = msg; time.classList.add('lab-said'); }
-  function quiet() { clearTimeout(back); time.textContent = IDLE; time.classList.remove('lab-said'); time.removeAttribute('role'); }
+  function say(msg) { clearTimeout(back); time.textContent = msg; time.classList.add('lab-said'); if (state === 'run') pool(); }
+  function quiet() { clearTimeout(back); time.textContent = IDLE; time.classList.remove('lab-said'); }
+  // the status role is there before anything is said, so the first line is announced
+  function roles() { if (on()) time.setAttribute('role', 'status'); else time.removeAttribute('role'); }
   // the pool is laid where the silence stands, and follows it if the page is moved (rarely: eyes are closed)
   var raf = 0;
   function pool() { raf = 0; var r = sec.getBoundingClientRect(), s = H.style;
@@ -16,9 +18,9 @@
   function poolSoon() { if (!raf && state === 'run') raf = requestAnimationFrame(pool); }
   addEventListener('scroll', poolSoon, { passive: true }); addEventListener('resize', poolSoon);
   function read() {
-    if (!on()) { if (state || time.classList.contains('lab-said')) { state = ''; quiet(); } return; }
+    roles(); if (!on()) { if (state || time.classList.contains('lab-said')) { state = ''; quiet(); } return; }
     var left = window.__zw && window.__zw.silence ? window.__zw.silence() : 0, done = /Complete/.test(btn.textContent);
-    if (left > 0) { if (state !== 'run') { state = 'run'; pool(); say('Silence · until ' + hhmm(Date.now() + left * 1000)); } }
+    if (left > 0) { if (state !== 'run') { state = 'run'; say('Silence · until ' + hhmm(Date.now() + left * 1000)); } }
     else if (done) { if (state !== 'done') { state = 'done'; say('Silence complete · ' + hhmm(Date.now())); } }
     else if (state === 'run') { state = ''; say('Silence ended early'); back = setTimeout(function () { if (!state) quiet(); }, 6000); }
     else if (state === 'done') { state = ''; quiet(); }

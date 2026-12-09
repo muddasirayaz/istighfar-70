@@ -27,10 +27,10 @@
  "silence": {
   "left": 178,
   "btn": "End",
-  "off": 98.88888888888889
+  "off": 99.44444444444444
  },
  "afterReload": {
-  "left": 173,
+  "left": 174,
   "btn": "End",
   "still": true
  },

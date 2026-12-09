@@ -2,35 +2,39 @@
    fills around it as the count goes; three marks for the rounds of 33. Original room, strand, Arabic carving untouched. */
 html[data-mod-lectern] .focus.lectern { background: radial-gradient(ellipse 120% 90% at 50% 38%, var(--paper-light), var(--paper) 70%); }
 html[data-mod-lectern] .focus.lectern::before { display: none; }
-.lec-probe { position: absolute; pointer-events: none; visibility: hidden;
+html[data-mod-lectern] .lec-probe { position: absolute; pointer-events: none; visibility: hidden;
   inset: calc(60px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
-.lec-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-.lec-frame .rule { fill: none; stroke: var(--gold); stroke-width: .75; opacity: .55; }
-.lec-frame .rule.inner { stroke: var(--ruling); stroke-width: .6; opacity: .5; }
-.lec-frame .fill { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: butt; transition: stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1); }
-.lec-frame .mark { fill: var(--paper); stroke: var(--gold); stroke-width: .9; }
-.lec-frame .mark.lit { fill: var(--gold); }
-.focus.lectern.lec-done .lec-frame .fill { stroke: var(--gold-light, var(--gold)); }
-.lec-head { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: max(26px, calc(env(safe-area-inset-left, 0px) + 16px)); right: 72px; z-index: 2;
+html[data-mod-lectern] .lec-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+html[data-mod-lectern] .lec-frame .rule { fill: none; stroke: var(--gold); stroke-width: .75; opacity: .55; }
+html[data-mod-lectern] .lec-frame .rule.inner { stroke: var(--ruling); stroke-width: .6; opacity: .5; }
+html[data-mod-lectern] .lec-frame .fill { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: butt; transition: stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1); }
+html[data-mod-lectern] .lec-frame .mark { fill: var(--paper); stroke: var(--gold); stroke-width: .9; }
+html[data-mod-lectern] .lec-frame .mark.lit { fill: var(--gold); }
+html[data-mod-lectern] .focus.lectern.lec-done .lec-frame .fill { stroke: var(--gold-light, var(--gold)); }
+html[data-mod-lectern] .lec-head { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: max(26px, calc(env(safe-area-inset-left, 0px) + 16px)); right: 72px; z-index: 2;
   margin: 0; font: 600 .66rem/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); text-align: left; pointer-events: none; }
-.lec-acts { position: absolute; left: 0; right: 0; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; justify-content: space-between; padding: 0 max(32px, calc(env(safe-area-inset-left, 0px) + 22px)); pointer-events: none; }
-.lec-btn { pointer-events: auto; min-height: 44px; min-width: 44px; padding: 0 1.05rem; border-radius: 999px; border: .5px solid var(--gold); background: var(--paper);
+html[data-mod-lectern] .lec-acts { position: absolute; left: 0; right: 0; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; justify-content: space-between; padding: 0 max(32px, calc(env(safe-area-inset-left, 0px) + 22px)); pointer-events: none; }
+html[data-mod-lectern] .lec-btn { pointer-events: auto; min-height: 44px; min-width: 44px; padding: 0 1.05rem; border-radius: 999px; border: .5px solid var(--gold); background: var(--paper);
   color: var(--ink); font: 500 .8rem/1 var(--font-body); letter-spacing: .04em; cursor: pointer; }
-.lec-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.lec-next[hidden] { display: none; }
-.focus.lectern.lec-done .lec-next { background: var(--gold); color: var(--paper); border-color: var(--gold); }
+html[data-mod-lectern] .lec-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html[data-mod-lectern] .lec-next[hidden] { display: none; }
+/* the full count: Next in paper on deep gold (light theme), dark paper on gold (dark theme): both AA or better at every hour */
+html[data-mod-lectern] .focus.lectern.lec-done .lec-next { background: var(--gold-dark); color: var(--paper); border-color: var(--gold-dark); }
+html[data-mod-lectern][data-theme="dark"] .focus.lectern.lec-done .lec-next { background: var(--gold); border-color: var(--gold); }
+@media (prefers-color-scheme: dark) { html[data-mod-lectern]:not([data-theme="light"]) .focus.lectern.lec-done .lec-next { background: var(--gold); border-color: var(--gold); } }
+html[data-mod-lectern] .lec-undo[aria-disabled="true"] { opacity: .5; cursor: default; }
 html[data-mod-lectern] .focus.lectern .focus-hint { margin-bottom: 64px; }
 @media (prefers-reduced-motion: reduce) { .lec-frame .fill { transition: none; } }
 @media (forced-colors: active) { .lec-frame .rule, .lec-frame .fill { stroke: CanvasText; } .lec-frame .mark { fill: Canvas; stroke: CanvasText; } }
 /* the silence, as the lectern's last page: the original button, around it a large ring */
-.lec-silence { position: fixed; inset: 0; z-index: 56; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
+html[data-mod-lectern] .lec-silence { position: fixed; inset: 0; z-index: 56; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
   background: radial-gradient(ellipse 120% 90% at 50% 40%, var(--paper-light), var(--paper) 70%); color: var(--ink); padding: 2rem 1.4rem; }
-.lec-silence[hidden] { display: none; }
-.lec-silence h2 { margin: 0; font: 600 .7rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
-.lec-silence p { margin: 0; max-width: 30ch; font: italic 400 1rem/1.5 var(--font-body); color: var(--ink-soft); }
-.lec-ring { width: min(68vw, 300px); height: auto; }
-.lec-ring .track { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .45; }
-.lec-ring .arc { fill: none; stroke: var(--gold); stroke-width: 2.2; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s linear; }
+html[data-mod-lectern] .lec-silence[hidden] { display: none; }
+html[data-mod-lectern] .lec-silence h2 { margin: 0; font: 600 .7rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+html[data-mod-lectern] .lec-silence p { margin: 0; max-width: 30ch; font: italic 400 1rem/1.5 var(--font-body); color: var(--ink-soft); }
+html[data-mod-lectern] .lec-ring { width: min(68vw, 300px); height: auto; }
+html[data-mod-lectern] .lec-ring .track { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .45; }
+html[data-mod-lectern] .lec-ring .arc { fill: none; stroke: var(--gold); stroke-width: 2.2; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s linear; }
 @media (prefers-reduced-motion: reduce) { .lec-ring .arc { transition: none; } }
-.lec-silence .lec-btn { min-width: 9rem; }
-.lec-silence .lec-close { position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }
+html[data-mod-lectern] .lec-silence .lec-btn { min-width: 9rem; }
+html[data-mod-lectern] .lec-silence .lec-close { position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }

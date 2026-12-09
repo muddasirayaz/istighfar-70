@@ -3,13 +3,13 @@
 **Experimental lab copy. Not deployed. `weekly-awraad/index.html` and `main` are untouched.**
 Page: `weekly-awraad/lab-modules.html` (built, never hand-edited). Base: `lab/render-salvage` at `e4e6c9c` (merged), which is the original (blob `e5f67b5`) plus the measured rendering fixes, now including the WebKit fixed-SVG fix (render-salvage README §4b).
 
-The owner chose three features from C01 to bring onto the original page: **Lighting**, **Lectern** and **Silence ring**. Each is a switch (with a fourth, Steady counting, from Harvest II) in a **Lab** sheet (the "Lab" button in the reader's own toolbar). All three are on by default. The choice is kept on this device under a lab key (`lab-rs-mods`). With all switches off, the page is the render-salvage page.
+The owner chose three features from C01 to bring onto the original page: **Lighting**, **Lectern** and **Silence ring**. Each is a switch (with a fourth, Steady counting, from Harvest II) in a **Lab** sheet, opened by a small floating **Lab** button at the bottom-left corner. The button is hidden in the counting room and during the silence; the book's toolbar is not edited. All three are on by default. The choice is kept on this device under a lab key (`lab-rs-mods`). With all switches off, the page is the render-salvage page.
 
 | Module | What the reader sees | How it is built |
 |---|---|---|
 | Lighting | The paper and inks take the hour's light: dawn (12000 K), day (the original, unchanged), dusk (3300 K), night lamp (2400 K), in both themes. The Lab sheet can preview each hour. | `light.py` applies C01's model (Planckian CCT, partial adaptation, exposure), relit relative to day so that day equals the original exactly. Per hour it solves a text exposure so that every text role keeps AAA if day had it, otherwise ≥ max(AA, day − 0.3). The paper must differ from day by ΔE00 ≥ 4. Output is CSS keyed on `html[data-mod-light][data-hour][data-theme]`, plus the paper's pre-blended ambient layers for that hour (below). |
 | Lectern | The book's own counting room becomes a lectern. Its frame is a double-ruled jadwal that gilds clockwise with each count, with marks lit at 33/66/99. A header reads "Daily Wird · Istighfār · 1 of 4". **Undo** is always there. **Next** appears when the count is full and chains Istighfār → Tahlīl → Ṣalawāt → Silence. | `lectern.js` adds a view to the room's existing counter views. Counting itself is the original's, unchanged. Hooks: two `CustomEvent`s and `window.__zwCount`. |
-| Silence ring | The three minutes show as a large draining ring, and a silence begun before a reload goes on to its end. | Wall-clock end kept under `lab-rs-silence-end`. The ring is driven by the original's own timer and proxies its button. |
+| Silence ring | The three minutes show as a large ring that closes as they pass (as the book's own ring does), and a silence begun before a reload goes on to its end. | Wall-clock end kept under `lab-rs-silence-end`. The ring is driven by the original's own timer and proxies its button. |
 
 ## Harvest II (also from C01; what the original lacked)
 The original already has the hour's light direction from the sun, relief in the carving, toast-undo, a colophon and reading-place resume. These were not harvested. Added:
@@ -23,8 +23,30 @@ The original already has the hour's light direction from the sun, relief in the 
 | The colophon names the light | Lighting | One line under the book's credit: "Paper and inks as read by dusk light, as under the warm sky after Maghrib (3300 K)…". |
 | Lighting steps aside | Lighting | Under forced colours or `prefers-contrast: more`, lighting is not applied. The Lab sheet disables the switch and says why (C01's explicit fallback). |
 
-## Edits (14, each an exact counted replacement; `python3 lab/modules/build.py --check` undoes them, last first, and requires the render-salvage page byte for byte)
-`mods:boot`, `light:preview`, `light:expose`, `ui:lab-btn`, `lectern:guards`(×3), `lectern:open-event`, `lectern:close-event`, `ring:save`, `ring:clear`, `ring:resume`, `light:ambient`, `css:modules`, `js:modules`, `title`. The module code lives in its own `<style id="mod-*">` and `<script id="mod-*-js">` blocks.
+## Independent review of `0d8c7a5` and fixes (`a7f0508` → this commit)
+A fresh reviewer (no part in the build) found 13 defects and 1 suspected; all fixed, each re-tested with the reviewer's repro (`tools/review-fixes-test.mjs`, evidence `review-fixes-*.json`, PASS in Chromium, WebKit, Firefox).
+
+| # | Finding | Fix | Re-test |
+|---|---|---|---|
+| 1 H | Two tabs: fast taps lost (each sync wrote back, echoing old values) | A synced count is shown through the book's views **without** being written back (`__zwCount.sync`) | 10 taps at 120 ms with B busy 1.5 s: A=B=stored=10; then 10 fast: 20/20/20 |
+| 2 H | The real book's counts leaked in (`/raqq_counts_v1$/`) | Exact lab key only | Real key written in another tab: lab unchanged |
+| 3 H | Status lines in the 2.6rem display face; line outside the pool | Small body type (12.8 px), pool measured after the line is written | 1 line, inside the pool |
+| 4 M | Undo at 0 dropped focus; held Space then over-counted | Undo uses `aria-disabled` (keeps focus); the held-key guard covers the whole open room | focus stays on Undo; held Space with focus on body: 1 |
+| 5 M | Next (full count) 3.3:1 | Light: paper on deep gold; dark: dark paper on gold | 4.99–5.14 light, 7.39–7.71 dark, every hour |
+| 6 M | Silence page leaked focus | Tab cycles inside it | Tab ×4 stays on Close/Begin |
+| 7 M | Lectern off without reload left it half on; ResizeObserver threw | Full teardown on switch-off; all CSS scoped to the switch; null guard | no frame/head/actions, no errors after resize |
+| 8 L-M | Hour change: centre and margins changed at different times | One cut (no background transition) | transition 0 s |
+| 9 L | Focus after Next returned to the previous counter | Returns to the counter now open | Escape after Next → Tahlīl |
+| 10 L | Held Enter on Begin Silence toggled 10× | Guard covers the silence buttons | Chromium trusted repeat: running (control without guard: stopped) |
+| 11 L | Resumed end not capped | Accept only ≤ 3 min + 2 s away | +1 h: not resumed, key cleared; +2 min: resumes |
+| 12 L | Lab button overflowed the toolbar (also with switches off) | Floating button; toolbar not edited (13 edits now) | toolbar 358/358 at 390 and 288/288 at 320, same as render salvage |
+| 13 L | Lab sheet: Tab escaped, `aria-expanded` missing; README said the ring drains | Tab trapped, `aria-expanded="false"` at load; README corrected | PASS |
+| S | `role=status` added with the text | Role present from load while the switch is on | `status` at load |
+
+Not ours, reported: "BEGIN SILEN" clipped (also on render salvage, i.e. inherited).
+
+## Edits (13, each an exact counted replacement; `python3 lab/modules/build.py --check` undoes them, last first, and requires the render-salvage page byte for byte)
+`mods:boot`, `light:preview`, `light:expose`, `lectern:guards`(×3), `lectern:open-event`, `lectern:close-event`, `ring:save`, `ring:clear`, `ring:resume`, `light:ambient`, `css:modules`, `js:modules`, `title`. The module code lives in its own `<style id="mod-*">` and `<script id="mod-*-js">` blocks.
 
 ## Tests actually run (local, 2026-12-08/09; Playwright, 390×844)
 | Gate | Result |

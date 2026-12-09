@@ -64,38 +64,42 @@ html[data-mod-light][data-hour="night"][data-theme="dark"] { --paper:#110E0B; --
    fills around it as the count goes; three marks for the rounds of 33. Original room, strand, Arabic carving untouched. */
 html[data-mod-lectern] .focus.lectern { background: radial-gradient(ellipse 120% 90% at 50% 38%, var(--paper-light), var(--paper) 70%); }
 html[data-mod-lectern] .focus.lectern::before { display: none; }
-.lec-probe { position: absolute; pointer-events: none; visibility: hidden;
+html[data-mod-lectern] .lec-probe { position: absolute; pointer-events: none; visibility: hidden;
   inset: calc(60px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
-.lec-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-.lec-frame .rule { fill: none; stroke: var(--gold); stroke-width: .75; opacity: .55; }
-.lec-frame .rule.inner { stroke: var(--ruling); stroke-width: .6; opacity: .5; }
-.lec-frame .fill { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: butt; transition: stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1); }
-.lec-frame .mark { fill: var(--paper); stroke: var(--gold); stroke-width: .9; }
-.lec-frame .mark.lit { fill: var(--gold); }
-.focus.lectern.lec-done .lec-frame .fill { stroke: var(--gold-light, var(--gold)); }
-.lec-head { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: max(26px, calc(env(safe-area-inset-left, 0px) + 16px)); right: 72px; z-index: 2;
+html[data-mod-lectern] .lec-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+html[data-mod-lectern] .lec-frame .rule { fill: none; stroke: var(--gold); stroke-width: .75; opacity: .55; }
+html[data-mod-lectern] .lec-frame .rule.inner { stroke: var(--ruling); stroke-width: .6; opacity: .5; }
+html[data-mod-lectern] .lec-frame .fill { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: butt; transition: stroke-dashoffset .35s cubic-bezier(.2,.8,.2,1); }
+html[data-mod-lectern] .lec-frame .mark { fill: var(--paper); stroke: var(--gold); stroke-width: .9; }
+html[data-mod-lectern] .lec-frame .mark.lit { fill: var(--gold); }
+html[data-mod-lectern] .focus.lectern.lec-done .lec-frame .fill { stroke: var(--gold-light, var(--gold)); }
+html[data-mod-lectern] .lec-head { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: max(26px, calc(env(safe-area-inset-left, 0px) + 16px)); right: 72px; z-index: 2;
   margin: 0; font: 600 .66rem/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); text-align: left; pointer-events: none; }
-.lec-acts { position: absolute; left: 0; right: 0; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; justify-content: space-between; padding: 0 max(32px, calc(env(safe-area-inset-left, 0px) + 22px)); pointer-events: none; }
-.lec-btn { pointer-events: auto; min-height: 44px; min-width: 44px; padding: 0 1.05rem; border-radius: 999px; border: .5px solid var(--gold); background: var(--paper);
+html[data-mod-lectern] .lec-acts { position: absolute; left: 0; right: 0; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; justify-content: space-between; padding: 0 max(32px, calc(env(safe-area-inset-left, 0px) + 22px)); pointer-events: none; }
+html[data-mod-lectern] .lec-btn { pointer-events: auto; min-height: 44px; min-width: 44px; padding: 0 1.05rem; border-radius: 999px; border: .5px solid var(--gold); background: var(--paper);
   color: var(--ink); font: 500 .8rem/1 var(--font-body); letter-spacing: .04em; cursor: pointer; }
-.lec-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.lec-next[hidden] { display: none; }
-.focus.lectern.lec-done .lec-next { background: var(--gold); color: var(--paper); border-color: var(--gold); }
+html[data-mod-lectern] .lec-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html[data-mod-lectern] .lec-next[hidden] { display: none; }
+/* the full count: Next in paper on deep gold (light theme), dark paper on gold (dark theme): both AA or better at every hour */
+html[data-mod-lectern] .focus.lectern.lec-done .lec-next { background: var(--gold-dark); color: var(--paper); border-color: var(--gold-dark); }
+html[data-mod-lectern][data-theme="dark"] .focus.lectern.lec-done .lec-next { background: var(--gold); border-color: var(--gold); }
+@media (prefers-color-scheme: dark) { html[data-mod-lectern]:not([data-theme="light"]) .focus.lectern.lec-done .lec-next { background: var(--gold); border-color: var(--gold); } }
+html[data-mod-lectern] .lec-undo[aria-disabled="true"] { opacity: .5; cursor: default; }
 html[data-mod-lectern] .focus.lectern .focus-hint { margin-bottom: 64px; }
 @media (prefers-reduced-motion: reduce) { .lec-frame .fill { transition: none; } }
 @media (forced-colors: active) { .lec-frame .rule, .lec-frame .fill { stroke: CanvasText; } .lec-frame .mark { fill: Canvas; stroke: CanvasText; } }
 /* the silence, as the lectern's last page: the original button, around it a large ring */
-.lec-silence { position: fixed; inset: 0; z-index: 56; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
+html[data-mod-lectern] .lec-silence { position: fixed; inset: 0; z-index: 56; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
   background: radial-gradient(ellipse 120% 90% at 50% 40%, var(--paper-light), var(--paper) 70%); color: var(--ink); padding: 2rem 1.4rem; }
-.lec-silence[hidden] { display: none; }
-.lec-silence h2 { margin: 0; font: 600 .7rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
-.lec-silence p { margin: 0; max-width: 30ch; font: italic 400 1rem/1.5 var(--font-body); color: var(--ink-soft); }
-.lec-ring { width: min(68vw, 300px); height: auto; }
-.lec-ring .track { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .45; }
-.lec-ring .arc { fill: none; stroke: var(--gold); stroke-width: 2.2; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s linear; }
+html[data-mod-lectern] .lec-silence[hidden] { display: none; }
+html[data-mod-lectern] .lec-silence h2 { margin: 0; font: 600 .7rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+html[data-mod-lectern] .lec-silence p { margin: 0; max-width: 30ch; font: italic 400 1rem/1.5 var(--font-body); color: var(--ink-soft); }
+html[data-mod-lectern] .lec-ring { width: min(68vw, 300px); height: auto; }
+html[data-mod-lectern] .lec-ring .track { fill: none; stroke: var(--gold); stroke-width: .6; opacity: .45; }
+html[data-mod-lectern] .lec-ring .arc { fill: none; stroke: var(--gold); stroke-width: 2.2; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1s linear; }
 @media (prefers-reduced-motion: reduce) { .lec-ring .arc { transition: none; } }
-.lec-silence .lec-btn { min-width: 9rem; }
-.lec-silence .lec-close { position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }
+html[data-mod-lectern] .lec-silence .lec-btn { min-width: 9rem; }
+html[data-mod-lectern] .lec-silence .lec-close { position: absolute; top: calc(8px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }
 
 </style>
 <style id="mod-ring">
@@ -112,7 +116,8 @@ html[data-mod-ring].zw-still .zw-warm {
 html[data-mod-ring][data-theme="dark"].zw-still .zw-warm {
   background: radial-gradient(ellipse var(--lab-pool-w, 170px) var(--lab-pool-h, 150px) at var(--lab-pool-x, 50%) var(--lab-pool-y, 50%),
     rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%, rgba(0,0,0,.55) 185%); }
-html[data-mod-ring] .muraqabah-time.lab-said { display: block; color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; }
+html[data-mod-ring] .muraqabah-time.lab-said { display: block; max-width: 30ch; margin: .9rem auto 0; font: 400 .8rem/1.45 var(--font-body); letter-spacing: .03em;
+  color: var(--ink-soft); font-variant-numeric: lining-nums tabular-nums; text-wrap: balance; }
 /* the lectern's silence page: the same lamp, lowered toward the edges while the ring runs */
 html[data-mod-ring] .lec-silence.lec-running {
   background: radial-gradient(circle at 50% 46%, var(--paper-light) 0%, var(--paper) 60%, color-mix(in srgb, var(--paper) 58%, #140c05) 100%); }
@@ -137,8 +142,14 @@ html[data-mod-ring] .lec-silence.lec-running {
   background: transparent; color: var(--ink); font: inherit; }
 .lab-hours button[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: var(--gold); }
 .lab-close { float: right; margin: -.3rem -.3rem 0 0; }
-/* lighting: the page's own surface follows the relit paper (the opening veil keeps its colour) */
-html[data-mod-light] { transition: background-color .8s ease; }
+/* the Lab button floats at the bottom corner, so the book's toolbar keeps its own width; hidden in the counting room and the silence */
+.lab-fab { position: fixed; z-index: 55; left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  min-width: 44px; min-height: 44px; padding: 0 .7rem; border-radius: 999px; border: .5px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--paper-light) 88%, transparent); color: var(--ink); font: 600 .62rem/1 var(--font-body, system-ui, sans-serif);
+  letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; }
+.lab-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html.focus-open .lab-fab, html.zw-still .lab-fab { display: none; }
+@media print { .lab-fab, .lab-sheet { display: none !important; } }
 
 </style>
 </head><body>
@@ -2033,7 +2044,6 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     <button type="button" class="tb tb-mode" id="mode-btn" aria-label="Appearance mode">
       <span id="mode-label">Auto</span>
     </button>
-    <button type="button" class="tb" id="lab-btn" aria-haspopup="dialog" aria-label="Lab features">Lab</button>
   </div>
 </nav>
 
@@ -4446,7 +4456,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     hideDialog(focusEl);
     document.dispatchEvent(new CustomEvent('zw:focus-close'));   // lab: lectern
   }
-  window.__zwCount = { open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern, steady
+  window.__zwCount = { open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, sync: function (c, n) { n = Math.max(0, Math.min(c.target, n)); var o = getN(c); if (n === o) return; if (n) counts[c.key] = n; else delete counts[c.key]; c.views.forEach(function (v) { v.update(o, n, { sync: true }); }); }, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern, steady
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && openDialog) {
       e.preventDefault();
@@ -7387,7 +7397,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     document.addEventListener('visibilitychange', function () { if (end && document.visibilityState === 'visible') { awake(); tick(); } });
     window.__zw && (window.__zw.silence = function () { return end ? Math.round((end - Date.now()) / 1000) : 0; });
     try { var se = +localStorage.getItem('lab-rs-silence-end');   // lab: ring -- a silence begun before a reload goes on to its end
-      if (se > Date.now() && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');
+      if (se > Date.now() && se - Date.now() <= SPAN + 2000 && document.documentElement.hasAttribute('data-mod-ring')) { end = se; btn.textContent = 'End'; btn.classList.add('running'); ring.classList.add('on');
         document.documentElement.classList.add('zw-still'); awake(); tick(); iv = setInterval(tick, 1000); }
       else if (se) { if (Date.now() - se < 216e5 && document.documentElement.hasAttribute('data-mod-ring')) window.__labSilenceAway = se; localStorage.removeItem('lab-rs-silence-end'); } } catch (e) {}
   })();
@@ -7424,7 +7434,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     var acts = document.createElement('div'); acts.className = 'lec-acts';
     acts.innerHTML = '<button type="button" class="lec-btn lec-undo">Undo</button><button type="button" class="lec-btn lec-next" hidden>Next</button>';
     room.appendChild(acts); undo = acts.querySelector('.lec-undo'); next = acts.querySelector('.lec-next');
-    undo.addEventListener('click', function (e) { e.stopPropagation(); if (cur) Z.minus(cur); });
+    undo.addEventListener('click', function (e) { e.stopPropagation(); if (cur && undo.getAttribute('aria-disabled') !== 'true') Z.minus(cur); });
     next.addEventListener('click', function (e) { e.stopPropagation(); goNext(); });
     ro = new ResizeObserver(draw); ro.observe(room);
   }
@@ -7443,7 +7453,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       var p = fill.getPointAtLength(k / cur.target * fill.getTotalLength());
       marks.push([k, el('circle', { class: 'mark', cx: p.x, cy: p.y, r: 3.2 }, frame)]);
     });
-    paint(Z.n(cur), true);
+    if (cur) paint(Z.n(cur));
   }
   function paint(n) {
     if (!cur || !fill) return; var f = Math.max(0, Math.min(1, n / cur.target));
@@ -7452,7 +7462,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     var done = n >= cur.target; room.classList.toggle('lec-done', done);
     var di = DAILY.indexOf(cur.key); next.hidden = !(done && di >= 0);
     next.textContent = di >= 0 && di < DAILY.length - 1 ? 'Next · ' + NAMES[DAILY[di + 1]] : 'Next · Silence';
-    undo.disabled = n <= 0;
+    undo.setAttribute('aria-disabled', String(n <= 0));
   }
   function label(c) { var di = DAILY.indexOf(c.key); return di >= 0 ? 'Daily Wird · ' + NAMES[c.key] + ' · ' + (di + 1) + ' of 4' : (c.label || 'Counting'); }
   document.addEventListener('zw:focus', function (e) {
@@ -7469,9 +7479,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   function find(key) { return Z.list().filter(function (c) { return c.key === key; })[0]; }
   function goNext() {
     var di = DAILY.indexOf(cur && cur.key); if (di < 0) return;
-    var from = document.querySelector('[data-key="' + cur.key + '"]');
-    if (di < DAILY.length - 1) { var nc = find(DAILY[di + 1]); if (!nc) return; Z.close(); Z.open(nc, from); }
-    else { Z.close(); silence(from); }
+    if (di < DAILY.length - 1) { var nc = find(DAILY[di + 1]); if (!nc) return; Z.close(); Z.open(nc, document.querySelector('[data-key="' + nc.key + '"]')); }
+    else { Z.close(); silence(document.getElementById('muraq-btn')); }
   }
   // ── the silence page: the book's own button and timer; a large ring reads the time left ──
   var sp = null, arc = null, sbtn = null, siv = 0;
@@ -7485,7 +7494,10 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       document.body.appendChild(sp); arc = sp.querySelector('.arc'); sbtn = sp.querySelector('.lec-sbtn');
       sbtn.addEventListener('click', function () { mb.click(); tick(); });
       sp.querySelector('.lec-close').addEventListener('click', closeSilence);
-      sp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeSilence(); } });
+      sp.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); closeSilence(); return; }
+        if (e.key === 'Tab') { var f = [sp.querySelector('.lec-close'), sbtn], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+      });
     }
     sp._from = from; sp.hidden = false; tick(); clearInterval(siv); siv = setInterval(tick, 1000); sbtn.focus({ preventScroll: true });
   }
@@ -7495,7 +7507,13 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     sbtn.textContent = left > 0 ? 'End' : (mb && /Complete/.test(mb.textContent) ? 'Complete' : 'Begin Silence');
   }
   function closeSilence() { if (!sp) return; sp.hidden = true; clearInterval(siv); if (sp._from && sp._from.focus) sp._from.focus({ preventScroll: true }); }
-  document.addEventListener('lab:mods', function () { var f = Z.el(); if (f && !on()) f.classList.remove('lectern'); });
+  function teardown() {
+    if (view) { var k = view.c.views.indexOf(view); if (k >= 0) view.c.views.splice(k, 1); view = null; }
+    if (ro) ro.disconnect(); [frame, probe, head, undo && undo.parentNode].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+    if (sp && !sp.hidden) closeSilence();
+    if (room) room.classList.remove('lectern', 'lec-done'); room = frame = probe = head = undo = next = fill = ro = null; marks = [];
+  }
+  document.addEventListener('lab:mods', function () { if (!on()) teardown(); });   // switched on again: the next opening is a lectern
 })();
 
 </script>
@@ -7508,8 +7526,10 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   var H = document.documentElement, btn = document.getElementById('muraq-btn'), time = document.getElementById('muraq-time'); if (!btn || !time) return;
   var on = function () { return H.hasAttribute('data-mod-ring'); }, IDLE = time.textContent, sec = btn.closest('.muraqabah') || btn.parentNode, state = '', back = 0;
   function hhmm(t) { try { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
-  function say(msg) { clearTimeout(back); time.setAttribute('role', 'status'); time.textContent = msg; time.classList.add('lab-said'); }
-  function quiet() { clearTimeout(back); time.textContent = IDLE; time.classList.remove('lab-said'); time.removeAttribute('role'); }
+  function say(msg) { clearTimeout(back); time.textContent = msg; time.classList.add('lab-said'); if (state === 'run') pool(); }
+  function quiet() { clearTimeout(back); time.textContent = IDLE; time.classList.remove('lab-said'); }
+  // the status role is there before anything is said, so the first line is announced
+  function roles() { if (on()) time.setAttribute('role', 'status'); else time.removeAttribute('role'); }
   // the pool is laid where the silence stands, and follows it if the page is moved (rarely: eyes are closed)
   var raf = 0;
   function pool() { raf = 0; var r = sec.getBoundingClientRect(), s = H.style;
@@ -7518,9 +7538,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   function poolSoon() { if (!raf && state === 'run') raf = requestAnimationFrame(pool); }
   addEventListener('scroll', poolSoon, { passive: true }); addEventListener('resize', poolSoon);
   function read() {
-    if (!on()) { if (state || time.classList.contains('lab-said')) { state = ''; quiet(); } return; }
+    roles(); if (!on()) { if (state || time.classList.contains('lab-said')) { state = ''; quiet(); } return; }
     var left = window.__zw && window.__zw.silence ? window.__zw.silence() : 0, done = /Complete/.test(btn.textContent);
-    if (left > 0) { if (state !== 'run') { state = 'run'; pool(); say('Silence · until ' + hhmm(Date.now() + left * 1000)); } }
+    if (left > 0) { if (state !== 'run') { state = 'run'; say('Silence · until ' + hhmm(Date.now() + left * 1000)); } }
     else if (done) { if (state !== 'done') { state = 'done'; say('Silence complete · ' + hhmm(Date.now())); } }
     else if (state === 'run') { state = ''; say('Silence ended early'); back = setTimeout(function () { if (!state) quiet(); }, 6000); }
     else if (state === 'done') { state = ''; quiet(); }
@@ -7536,21 +7556,24 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 <script id="mod-steady-js">
 /* Steady counting (from C01): a held key counts once. The book counted every auto-repeat of a held Space or Enter, and took back
    every repeat of a held Backspace or Delete (J02 baseline finding). A count made in another tab of this book also shows here.
-   Counting itself is the book's: the book's own setter is used, so its views, live line and seal follow. */
+   Counting itself is the book's: a synced count is shown through the book's own views, without being written back. */
 (function () {
   'use strict';
   var H = document.documentElement, on = function () { return H.hasAttribute('data-mod-steady'); };
-  var KEYS = { ' ': 1, 'Enter': 1, 'Backspace': 1, 'Delete': 1 };
+  var KEYS = { ' ': 1, 'Enter': 1, 'Backspace': 1, 'Delete': 1 }, KEY = 'lab-rs-raqq_counts_v1';
   // window, capture phase: before the book's own document listener and before a button's Enter activation
   addEventListener('keydown', function (e) {
     if (!e.repeat || !KEYS[e.key] || !on()) return;
-    var t = e.target; if (!t || !t.closest || !t.closest('.tasbih, .tashbih, .focus, .lec-acts')) return;
+    var t = e.target, Z = window.__zwCount, room = Z && Z.el && Z.el();
+    // inside the counting room the book counts wherever the focus is; elsewhere only on counters and the silence buttons
+    if (!(room && !room.hidden) && !(t && t.closest && t.closest('.tasbih, .tashbih, .focus, .lec-acts, .lec-silence, .zw-muraq-wrap'))) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
   addEventListener('storage', function (e) {
-    var Z = window.__zwCount; if (!on() || !e.key || !/raqq_counts_v1$/.test(e.key) || !Z || !Z.set) return;
+    var Z = window.__zwCount; if (!on() || e.key !== KEY || !Z || !Z.sync) return;   // this copy's own key only: never the real book's
     var v; try { v = JSON.parse(e.newValue || '{}') || {}; } catch (er) { return; }
-    Z.list().forEach(function (c) { var n = +v[c.key] || 0; if (n !== Z.n(c)) Z.set(c, n, { sync: true }); });
+    // shown here without writing back: a write would echo to the other tab and undo its newer taps
+    Z.list().forEach(function (c) { var n = +v[c.key] || 0; if (n !== Z.n(c)) Z.sync(c, n); });
   });
 })();
 
@@ -7575,10 +7598,12 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
 /* Lab sheet: turns each module on or off (kept on this device under a lab key) and previews the hour's light. */
 (function () {
   'use strict';
-  var KEY = 'lab-rs-mods', H = document.documentElement, btn = document.getElementById('lab-btn'); if (!btn) return;
+  var KEY = 'lab-rs-mods', H = document.documentElement, btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'lab-btn'; btn.className = 'lab-fab'; btn.textContent = 'Lab'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Lab features');
+  document.body.appendChild(btn);
   var MODS = [['light', 'Lighting', 'Paper, ink and gold take the hour’s light'], ['lectern', 'Lectern', 'The counting room as a page on a stand'], ['ring', 'Silence ring', 'Three minutes, kept through a reload; the lamp lowered around the silence'], ['steady', 'Steady counting', 'A held key counts once; other tabs stay in step']];
   var HOURS = [['', 'Now'], ['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']];
-  var sheet = document.createElement('div'); sheet.className = 'lab-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Lab features');
+  var sheet = document.createElement('div'); sheet.className = 'lab-sheet'; sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Lab features');
   sheet.innerHTML = '<button type="button" class="lab-close">Done</button><h2>Lab</h2><p class="lab-note">Experimental features on a copy of the book. Your real counts are not touched.</p>' +
     MODS.map(function (m) { return '<div class="lab-row"><label for="lab-' + m[0] + '">' + m[1] + '<small>' + m[2] + '</small></label><input type="checkbox" id="lab-' + m[0] + '" data-mod="' + m[0] + '"></div>'; }).join('') +
     '<div class="lab-row" style="display:block;padding-top:.5rem"><span>Light of the hour</span><div class="lab-hours" role="group" aria-label="Preview the light">' +
@@ -7605,6 +7630,10 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   function close() { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+  sheet.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return; var f = [].filter.call(sheet.querySelectorAll('button, input'), function (x) { return !x.disabled; }); if (!f.length) return;
+    var i = f.indexOf(document.activeElement), j = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1); e.preventDefault(); f[j].focus();
+  });
 })();
 
 </script>
