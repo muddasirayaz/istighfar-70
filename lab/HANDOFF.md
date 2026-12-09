@@ -1,3 +1,6 @@
+## Protected device-test reference — read first
+Owner wants the features of Living Manuscript device-test archive preserved. See latest DESIGN-LEDGER.md entry for exact hashes, Drive copy, feature inventory and limits. Do not replace or strip this experience during consolidation; preserve original full publication and verify coexistence. No new parallel lighting implementation.
+
 ## Current owner intent (superseding manuscript-first framing)
 The owner explicitly wants the experience to feel devotional. Manuscript aesthetics serve that objective; they do not replace it. Preserve approved opening emblem and immutable source; prioritize reverence, remembrance, contemplation and meaningful devotional interaction. See DESIGN-LEDGER.md. Do not revive rejected atlas.
 
