@@ -128,3 +128,21 @@ D beat A in every one of the four paired runs.
 - **Hidden-Arabic filters off:** 0 px differ in Chromium. WebKit stays within its own stability noise.
 - **Translations:** the difference is not the shadow but the text's own edge anti-aliasing, because a filtered element is rasterised differently. It is at most 22/255 in Chromium and 13/255 in WebKit, at glyph edges only, and indistinguishable at 3x zoom. The shadow alpha 0.10 matches WebKit best (184 channels over 8, vs 1522 at 0.14).
 - **Print** keeps the original filters.
+
+
+### 4d. Idle and tap (2026-12-09, Chromium, CPU throttled 4x)
+**Idle main thread with no input (`tools/idle-pos.mjs`).**
+- **Reading positions:** near zero, 1.6–3.1 ms per second (section head, middle of a section).
+- **Title page: 342 ms per second, with 60 style recalculations per second.** The cause (`tools/idle-anims.mjs`, `idle-only.mjs`, `idle-ablate.mjs`) is the drifting star (`star-drift`) and travelling gold numeral (`gold-travel`) of the four `content-visibility: auto` sections, about 175 ms/s each. The book's own sleep class is set on them, but the browser does not restyle skipped content, so the class never takes. The original book behaves the same.
+
+**Fix (`idle:sleep-pause`).** The book's own observer also pauses those animations directly when a section is unseen, and plays exactly those again when it returns. **Title page 342 → 2.6 ms/s, 0 recalculations.** The ornaments resume on sight (`tools/wake-check.mjs`: currentTime advances 1000 ms per second again). `check.py` undoes the edit.
+
+**Tap to frame in the counting room (`tools/tap-idle.mjs`, 40 taps):**
+
+| page | p50 | p95 | max |
+|---|---|---|---|
+| original | 10.2 ms | 40.8 ms | 42.7 ms |
+| render salvage | 10.2 | 28.3 | 39.2 |
+| modules | 11.9 | 36.5 | 36.8 |
+
+All under the 50 ms target. The modules (lectern frame and key views) add about 1.7 ms at p50. "Tap to frame" is the event time to the next animation frame, not to the screen.

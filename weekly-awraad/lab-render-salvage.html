@@ -7122,7 +7122,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   zwWarmEl = document.createElement('div'); zwWarmEl.className = 'zw-warm'; zwWarmEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(zwWarmEl);
   function zwWarm(depth) { if (!zwWarmEl) return; var v = Math.round(depth * 50) / 50; if (v === zwWarmV) return; zwWarmV = v; zwWarmEl.style.opacity = v; }
   if ('IntersectionObserver' in window) {
-    var zwSleep = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting); }); }, { rootMargin: '50% 0px 50% 0px' });
+    var zwSleep = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting);
+      try { if (!e.isIntersecting) { e.target.__zwHeld = e.target.getAnimations({ subtree: true }).filter(function (a) { return a.playState === 'running'; }); e.target.__zwHeld.forEach(function (a) { a.pause(); }); }   // lab: render salvage
+        else if (e.target.__zwHeld) { e.target.__zwHeld.forEach(function (a) { a.play(); }); e.target.__zwHeld = null; } } catch (er) {} }); }, { rootMargin: '50% 0px 50% 0px' });
     Array.prototype.forEach.call(document.querySelectorAll('.section, .tariqa-rosette'), function (el) { zwSleep.observe(el); });
   }
 

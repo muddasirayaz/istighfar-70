@@ -81,6 +81,14 @@ if not CONTROL:
         edit(f'webkit:fixed-svg-{k}', f'<svg class="{k}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">',
              f'<div class="{k}" aria-hidden="true"><svg class="paper-svg" xmlns="http://www.w3.org/2000/svg">')
         edit(f'webkit:fixed-svg-{k}-end', f'filter="url(#{u})"/>\n</svg>\n', f'filter="url(#{u})"/>\n</svg></div>\n')
+    # 2c. Idle: the book stills an off-screen section's drifting star and travelling gold numeral with a CSS class, but inside the
+    #     four content-visibility:auto sections the browser does not restyle skipped content, so the class never takes and those
+    #     ornaments (main-thread animations) tick unseen: ~85 ms of main thread per second on the title page (Chromium, measured).
+    #     The same observer now also pauses them directly, and plays exactly those again when the section comes back.
+    edit('idle:sleep-pause', "es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting); });",
+         "es.forEach(function (e) { e.target.classList.toggle('zw-asleep', !e.isIntersecting);\n"
+         "      try { if (!e.isIntersecting) { e.target.__zwHeld = e.target.getAnimations({ subtree: true }).filter(function (a) { return a.playState === 'running'; }); e.target.__zwHeld.forEach(function (a) { a.pause(); }); }   // lab: render salvage\n"
+         "        else if (e.target.__zwHeld) { e.target.__zwHeld.forEach(function (a) { a.play(); }); e.target.__zwHeld = null; } } catch (er) {} });")
     # 3a. Chromium churn: the carved passage's hidden live text (SR_ONLY) sits 1 px outside its box (margin:-1px) with a zero clip;
     #     inside the content-visibility sections Blink then reports it as off screen, the far observer lets the carving go, the
     #     live text returns, is carved again -- a loop that leaves on-screen Arabic blank about half the time (Chromium only;
