@@ -56,6 +56,27 @@ Four full-viewport fixed layers blend with `multiply` (light) or `soft-light` (d
 | Source | `check.py`: undoing the 13 edits gives the pinned original byte-for-byte; a one-mark mutation fails |
 | Runtime, 3 engines | 0 page errors, 0 failed and 0 external requests; storage keys mirror the original's four, all `lab-rs-`; axe violation set identical to the original (`label-content-name-mismatch` ×9, existing) |
 
+## 4. Blank Arabic after a fast fling (owner report, 2026-12-08)
+
+The Arabic is drawn by the page's own carving: its live text is hidden and each passage is drawn into a canvas, one passage at a time, with the relief computed in a worker. A passage on screen with no carving yet is blank; this is deliberate fail-closed behaviour and is kept.
+
+**Measurement.** 15,000 px fling at 5 px/ms on an iPhone 13 profile; every frame, each Arabic line on screen without its carving counts as blank (`tools/blank.mjs`). "Slow worker" means the worker's answers are delayed as a 4× slower worker would give them. Median of 2 runs, Chromium (`evidence/blank/`):
+
+| Page | Blank p50 / p95 / max (normal worker) | Same, slow worker | Still blank at the end |
+|---|---|---|---|
+| original | 266 / 533 / 650 ms | 666 / 1250 / 1250 ms | 2 |
+| + churn fix | 134 / 408 / 408 | 200 / 442 / 442 | 0 |
+| + churn fix + flat lane | 142 / **292 / 292** | 275 / **275 / 275** | 0 |
+
+**Two fixes.**
+1. **Churn fix (Chromium bug).** The hidden live text of a carved passage (`SR_ONLY`) sat 1 px outside its box (`margin:-1px`) with a zero clip. Inside the `content-visibility: auto` sections, Blink then reported it as off screen, so the page released the carving and the live text came back. The page then carved it again, and the cycle repeated every ~350 ms indefinitely, with the scroll position jumping ±70 px. Arabic stays blank about half the time at those places (seen at ~14,700 px). WebKit and Firefox do not loop (`tools/churn-wk.mjs`). The fix is `margin:0`: the box stays invisible and screen readers read it exactly as before.
+2. **Flat lane.** While the worker cuts one passage's relief, a passage already on the screen with no carving gets its stamp at once in flat ink. This is the original's own path for a block the reader is looking at; the relief then deepens it in the same canvas. Held during a hard fling, as the original holds the cut. Final carvings are identical to flat-lane-off (canvas hashes match for every passage near the landing, none left flat). Scroll latency is unchanged (p50 12.0 vs 12.6 ms, p95 24.5 vs 24.7).
+
+**WebKit, still open.** Playwright's WebKit shows blank intervals of 3.5–4.3 s (p50–p95) after a scripted fling, matching the owner's ~5 s, on both the original and the lab; the flat lane does not help.
+- **Not the cause:** the queue's own carving work, canvas calls, `handLines`, or the layout reads I instrumented.
+- **What is seen:** the main thread stalls 150–600 ms again and again while scrolling, with ~3 s stalls after the landing. An idle page does not stall, and forcing `content-visibility: visible` does not remove them (`tools/wk-gap*.mjs`).
+- **Next:** find what WebKit spends those stalls on (style or layout of the passage typography, the relief lighting layers, or the scroll handlers). This needs a profiler; the headless Linux build may also differ from iOS.
+
 ## Limits / not tested
 - **Theme switch:** for up to 0.6 s while the page's background animates from Day to Night, the pre-blended colours switch at once, so the margins differ from the original by up to 26/255. Accepted, not fixed.
 - **Headless engines only.** Chromium headless uses software compositing and throttles only the main thread. WebKit headless throttles requestAnimationFrame, so I could not measure speed there. iOS Safari is GPU-composited: the direction of the gain is expected [MED], its size is unknown until checked on the owner's iPhone.

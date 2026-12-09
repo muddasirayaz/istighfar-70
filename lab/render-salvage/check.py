@@ -8,10 +8,18 @@ s, n = re.subn(r'<style id="render-salvage">.*?</style>\n</head>', '</head>', s,
 s, n1 = re.subn(r'<filter id="g-l">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#g\)"/>)', r'\1', s, flags=re.S)
 s, n2 = re.subn(r'<filter id="m-l">.*?</filter><filter id="m-d">.*?</filter>\n  (<rect width="100%" height="100%" filter="url\(#m\)"/>)', r'\1', s, flags=re.S)
 assert (n, n1, n2) in ((1, 1, 1), (0, 0, 0)), (n, n1, n2)
+s = s.replace("var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:0;padding:0;", "var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;", 1)
+# flat lane (renderer edits) undone
+s = s.replace(" && (HAND_FLAT_ONLY || !prev.classList.contains('zw-flat'))) return;", ") return;", 1)
+s, f1 = re.subn(r"    if \(HAND_FLAT_ONLY\) \{[^\n]*// lab: flat lane\n", "", s)
+s, f2 = re.subn(r"    if \(window.__handStill\) return;( +)// __handStill: diagnosis only \(the page's cost without the cut\)\n    if \(handBusy\) \{ handFlatLane\(\); return; \}[^\n]*\n",
+                lambda m: "    if (handBusy || window.__handStill) return;                     // __handStill: diagnosis only (the page's cost without the cut)\n", s)
+s, f3 = re.subn(r"  // lab flat lane:.*?\n  }\n(?=  // the next thing on the page that is drawn)", "", s, flags=re.S)
+assert (f1, f2, f3) in ((1, 1, 1), (0, 0, 0)), (f1, f2, f3)
 s = s.replace('lab-rs-', '')
 s = s.replace('/* lab copy: no service worker (the production worker caches cache-first) */', "addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });")
 s = s.replace('<meta name="robots" content="noindex,nofollow">', '<link rel="manifest" href="manifest.webmanifest">', 1)
 s = re.sub(r'<title>Lab · render (control )?· ', '<title>', s, count=1)
 ok = s == src
-print({'render_edits': bool(n), 'identical_to_original_after_undo': ok, 'lab_bytes': len(lab.encode()), 'orig_bytes': len(src.encode())})
+print({'render_edits': bool(n), 'flat_lane': bool(f3), 'identical_to_original_after_undo': ok, 'lab_bytes': len(lab.encode()), 'orig_bytes': len(src.encode())})
 sys.exit(0 if ok else 1)

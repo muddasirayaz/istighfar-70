@@ -66,6 +66,49 @@ html .stain {{ background: radial-gradient(ellipse 40% 25% at 85% 20%, var(--rs-
 </style>
 </head>"""
     edit('css:render-salvage', '</head>', CSS)
+if not CONTROL:
+    # 3a. Chromium churn: the carved passage's hidden live text (SR_ONLY) sits 1 px outside its box (margin:-1px) with a zero clip;
+    #     inside the content-visibility sections Blink then reports it as off screen, the far observer lets the carving go, the
+    #     live text returns, is carved again -- a loop that leaves on-screen Arabic blank about half the time (Chromium only;
+    #     WebKit and Gecko do not loop). Margin 0: same invisible box, same accessibility, no loop.
+    edit('sr-only:margin',
+         "var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;';",
+         "var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;';")
+    # 3. Arabic flat lane: while the worker cuts one passage's relief, a passage already on the screen with no carving is set
+    #    at once in flat ink -- the same stamp the relief then deepens in the same canvas (the original's own path for a block the
+    #    reader is looking at). Fail-closed is unchanged: only the hand's verified stamp is shown, never the browser's text.
+    edit('flat:done-check',
+         "if ((!prev.classList.contains('zw-cut') || prev.getAttribute('data-ink-light') === HAND_LIGHT.key) && !handSharper(el)) return;",
+         "if ((!prev.classList.contains('zw-cut') || prev.getAttribute('data-ink-light') === HAND_LIGHT.key) && !handSharper(el) && (HAND_FLAT_ONLY || !prev.classList.contains('zw-flat'))) return;")
+    edit('flat:only',
+         "        window.__handFlatN = (window.__handFlatN || 0) + 1;\n      } catch (e) {}\n    }\n",
+         "        window.__handFlatN = (window.__handFlatN || 0) + 1;\n      } catch (e) {}\n    }\n"
+         "    if (HAND_FLAT_ONLY) { jobs.forEach(function (j) { delete HAND_BANDS[j.id]; }); delete HAND_JOBS[pid]; HAND_PENDING = false; return true; }   // lab: flat lane\n")
+    edit('flat:pump',
+         "    if (handBusy || window.__handStill) return;                     // __handStill: diagnosis only (the page's cost without the cut)\n",
+         "    if (window.__handStill) return;                                 // __handStill: diagnosis only (the page's cost without the cut)\n"
+         "    if (handBusy) { handFlatLane(); return; }                       // lab: the screen is not left blank behind the relief queue\n")
+    edit('flat:lane',
+         "  var handNear = new Set(), handBusy = false, handQ = [], handIO = null, handFar = null, handLive = 0;\n",
+         "  var handNear = new Set(), handBusy = false, handQ = [], handIO = null, handFar = null, handLive = 0;\n"
+         "  // lab flat lane: one on-screen, uncarved passage per task, nearest the reading line first; held during a hard fling, as the cut is\n"
+         "  var HAND_FLAT_ONLY = false, handFlatT = 0;\n"
+         "  function handFlatLane() {\n"
+         "    if (handFlatT || window.__rsFlatLane === false) return;\n"
+         "    handFlatT = setTimeout(function () {\n"
+         "      handFlatT = 0; if (!handBusy || (handFast() && handSpeed() > 1.5)) return;\n"
+         "      var mid = innerHeight * HAND_READ, best = null, bd = 1e9;\n"
+         "      handNear.forEach(function (el) { var w = el.previousElementSibling;\n"
+         "        if ((w && (w.classList.contains('ink-canvas-wrap') || w.classList.contains('zw-withheld'))) || !el.isConnected || el.offsetWidth <= 1) return;\n"
+         "        var r = el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;\n"
+         "        var d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = el; } });\n"
+         "      if (!best) return;\n"
+         "      var pend = HAND_PENDING; HAND_FLAT_ONLY = true;\n"
+         "      try { renderCalligraphicInkBatched(1, null, [best]); } catch (e) {}\n"
+         "      HAND_FLAT_ONLY = false; HAND_PENDING = pend; window.__rsFlatLaneN = (window.__rsFlatLaneN || 0) + 1;\n"
+         "      handFlatLane();\n"
+         "    }, 0);\n"
+         "  }\n")
 edit('title', '<title>', '<title>Lab · render control · ' if CONTROL else '<title>Lab · render · ')
 out = s.encode('utf-8')
 dest = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else 'weekly-awraad/lab-render-salvage.html'

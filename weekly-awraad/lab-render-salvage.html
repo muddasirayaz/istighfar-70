@@ -5368,7 +5368,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   });
 
   // ── The cut is made off the main thread when the browser allows it; the page stays still while a long passage is carved ──
-  var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;';
+  var SR_ONLY = 'position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;';
   var HAND_W = null, HAND_LIB = null, HAND_JOBS = {}, HAND_SEQ = 0, HAND_PENDING = false;
   function handHex(v, fb) { var m = /^#([0-9a-f]{6})$/i.exec((v || '').trim()); if (!m) return fb; var n = parseInt(m[1], 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function handWorker() {
@@ -5439,6 +5439,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
         window.__handFlatN = (window.__handFlatN || 0) + 1;
       } catch (e) {}
     }
+    if (HAND_FLAT_ONLY) { jobs.forEach(function (j) { delete HAND_BANDS[j.id]; }); delete HAND_JOBS[pid]; HAND_PENDING = false; return true; }   // lab: flat lane
     // each band's stamp is drawn and sent in its own task, so a long passage never holds the page still for the whole of it
     function take(job) { if (!job.a) job.a = af(job.oy, job.oy + job.h); return job; }
     var w = handWorker();
@@ -5730,6 +5731,24 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   // Only the walls near the reader are carved: passages are cut as they come within reach and let go when far behind.
   var HAND_SEL = '.ar, .section-title-ar, .zawiyah-ar, .main-subtitle';
   var handNear = new Set(), handBusy = false, handQ = [], handIO = null, handFar = null, handLive = 0;
+  // lab flat lane: one on-screen, uncarved passage per task, nearest the reading line first; held during a hard fling, as the cut is
+  var HAND_FLAT_ONLY = false, handFlatT = 0;
+  function handFlatLane() {
+    if (handFlatT || window.__rsFlatLane === false) return;
+    handFlatT = setTimeout(function () {
+      handFlatT = 0; if (!handBusy || (handFast() && handSpeed() > 1.5)) return;
+      var mid = innerHeight * HAND_READ, best = null, bd = 1e9;
+      handNear.forEach(function (el) { var w = el.previousElementSibling;
+        if ((w && (w.classList.contains('ink-canvas-wrap') || w.classList.contains('zw-withheld'))) || !el.isConnected || el.offsetWidth <= 1) return;
+        var r = el.getBoundingClientRect(); if (r.bottom <= 0 || r.top >= innerHeight) return;
+        var d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = el; } });
+      if (!best) return;
+      var pend = HAND_PENDING; HAND_FLAT_ONLY = true;
+      try { renderCalligraphicInkBatched(1, null, [best]); } catch (e) {}
+      HAND_FLAT_ONLY = false; HAND_PENDING = pend; window.__rsFlatLaneN = (window.__rsFlatLaneN || 0) + 1;
+      handFlatLane();
+    }, 0);
+  }
   // the next thing on the page that is drawn: a hidden layer (a translation the reader turned off) has no box, stands at 0, and
   // would report that nothing moved
   function handNext(el) {
@@ -5742,7 +5761,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     if (!(prev && prev.classList.contains('zw-withheld'))) el.style.cssText = '';   // a withheld passage stays closed to its note
   }
   function handPump() {
-    if (handBusy || window.__handStill) return;                     // __handStill: diagnosis only (the page's cost without the cut)
+    if (window.__handStill) return;                                 // __handStill: diagnosis only (the page's cost without the cut)
+    if (handBusy) { handFlatLane(); return; }                       // lab: the screen is not left blank behind the relief queue
     var mid = innerHeight * HAND_READ, best = -1, bd = 1e9;          // the block under the reading line first
     handQ = handQ.filter(function (el) { return handNear.has(el) && el.isConnected; });
     // while the page is flung hard (over 1.5 px/ms, faster than any skim), only what is on the screen or about to be (within half a
@@ -5831,7 +5851,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       var t1 = performance.now();
       var prev = el.previousElementSibling;
       if (prev && prev.classList.contains('ink-canvas-wrap')) {
-        if (prev.getAttribute('data-ink-theme') === (isDark ? 'dark' : 'light')) { if ((!prev.classList.contains('zw-cut') || prev.getAttribute('data-ink-light') === HAND_LIGHT.key) && !handSharper(el)) return; }
+        if (prev.getAttribute('data-ink-theme') === (isDark ? 'dark' : 'light')) { if ((!prev.classList.contains('zw-cut') || prev.getAttribute('data-ink-light') === HAND_LIGHT.key) && !handSharper(el) && (HAND_FLAT_ONLY || !prev.classList.contains('zw-flat'))) return; }
         else prev.remove();
       }
 
