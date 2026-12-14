@@ -7,6 +7,7 @@ function g(k){try{return ls&&ls.getItem(k)}catch(e){return null}}function s(k,v)
 try{var q=new URLSearchParams(location.search).get('effects');if(q==='lite'||q==='full')s('awraad-fx',q);else if(q==='auto'&&ls)ls.removeItem('awraad-fx')}catch(e){}
 o=g('awraad-fx');
 if(o==='lite')lite=1;else if(o!=='full'){var c=n.connection||{};
+ var ua=n.userAgent||'';if(/iP(hone|ad|od)/.test(ua)&&(!/Safari\//.test(ua)||/FBAN|FBAV|Instagram|Line\/|GSA\/|Snapchat|LinkedInApp|Twitter/.test(ua)))lite=1;
  if(n.deviceMemory&&n.deviceMemory<4)lite=1;
  if(c.saveData)lite=1;
  try{if(matchMedia('(prefers-reduced-data: reduce)').matches)lite=1}catch(e){}
@@ -1800,6 +1801,7 @@ body[data-hide-tl="true"] .transl { display: none; }
    (no fixed element lives inside a section: dialogs, toast and gloss hang from the body) */
 .section { will-change: transform; }
 @media print { .section { will-change: auto; } }
+html.fx-lite .section { will-change: auto; }   /* fewer layers held in memory on a modest or in-app browser */
 
 /* a finger finds every toolbar control: the touch area reaches 44 px around it, while the drawn control stays as small as it was */
 .tb { position: relative; }
@@ -5820,7 +5822,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     }
     return true;
   }
-  var HAND_DPR_CAP = document.documentElement.classList.contains('fx-lite') ? 2 : (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || (navigator.deviceMemory || 0) >= 6) ? 3 : 2;
+  // iPhone and iPad carve at 2x: at 3x each carving holds 2.25x the pixels, and iOS ends the page when its memory runs short
+  // (seen on the live book, Dec 14). Only a large-memory desktop or Android phone in full effects carves at 3x.
+  var HAND_DPR_CAP = (!document.documentElement.classList.contains('fx-lite') && !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && (navigator.deviceMemory || 0) >= 6) ? 3 : 2;
   var handTimes = [], HAND_READ = .4, handLaidOut = 0;
   function handRelaid() { handLaidOut = performance.now(); }
   addEventListener('resize', handRelaid, { passive: true });
@@ -5934,11 +5938,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       if (again && prev.getAttribute('data-ink-theme') === (j.isDark ? 'dark' : 'light') && el.isConnected && getThemeState() === j.isDark) {
         // the same words under a new hour's light: the cut is re-lit where it stands, with no change to the page's layout
         var old = prev.querySelector('canvas');
-        if (old && old.width === j.job.w && old.height === j.job.h) { var oc = old.getContext('2d'); oc.clearRect(0, 0, old.width, old.height); oc.drawImage(res.cv, 0, 0); prev.classList.remove('zw-flat'); prev.setAttribute('data-ink-light', j.job.light); again = 'done'; }
+        if (old && old.width === j.job.w && old.height === j.job.h) { var oc = old.getContext('2d'); oc.clearRect(0, 0, old.width, old.height); oc.drawImage(res.cv, 0, 0); handFree(res.cv); prev.classList.remove('zw-flat'); prev.setAttribute('data-ink-light', j.job.light); again = 'done'; }
         else { stale = prev; again = false; }       // a new size (sharper): replaced below, after the page is measured with it still in place
       }
       var ok = !again && el.isConnected && (!handIO || handNear.has(el)) && getThemeState() === j.isDark;
-      if (ok && j.lines.miss && j.lines.miss.length) { handWithheld(el, j.lines.miss); ok = false; if (stale) { stale.remove(); handLive--; stale = null; } }
+      if (ok && j.lines.miss && j.lines.miss.length) { handWithheld(el, j.lines.miss); ok = false; if (stale) { stale.remove(); handFree(stale); handLive--; stale = null; } }
       if (ok) {
         var canvas = res.cv;
         var px = j.lines.px || 0;
@@ -5984,10 +5988,10 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
             ghost.style.cssText += ';position:absolute;left:' + gl + 'px;top:' + gt + 'px;width:' + gw + 'px;margin:0;pointer-events:none;opacity:1;transition:opacity .2s ease;';
           }
         }
-        if (stale) { stale.remove(); handLive--; stale = null; }
+        if (stale) { stale.remove(); handFree(stale); handLive--; stale = null; }
         el.style.cssText = SR_ONLY;
         el.parentNode.insertBefore(wrap, el);
-        if (ghost) { void ghost.offsetWidth; ghost.style.opacity = '0'; setTimeout(function () { ghost.remove(); }, 260); handLive--; }
+        if (ghost) { void ghost.offsetWidth; ghost.style.opacity = '0'; setTimeout(function () { ghost.remove(); handFree(ghost); }, 260); handLive--; }
         var readY = innerHeight * HAND_READ, moved = nx ? nx.getBoundingClientRect().top - n0 : 0, keep = top0 < readY;
         // the passage being read is itself recut (the reading line falls inside it): the line keeps the same place in the passage,
         // as the reader's anchor does (zawiya.js zwAnchor), not the place of the block after it
@@ -5999,7 +6003,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       }
       // a re-cut that cannot take its place (the passage moved out of reach while it was cut, as a tall one does when the page is
       // laid out anew) leaves the carving that stands: a passage is never left blank for a cut that was not used
-      if (stale) { if (!el.isConnected) { stale.remove(); handLive--; } }
+      if (stale) { if (!el.isConnected) { stale.remove(); handFree(stale); handLive--; } }
     }
     if (!flat) { handBusy = false; handPump(); }
   }
@@ -6061,9 +6065,11 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     for (var n = el; n && n !== document.body; n = n.parentNode) for (var s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.getClientRects().length) return s;
     return null;
   }
+  // a canvas let go is emptied at once: WebKit keeps a dropped canvas's pixels until its garbage collection, which can come too late
+  function handFree(n) { if (!n) return; var cs = n.tagName === 'CANVAS' ? [n] : n.querySelectorAll('canvas'); for (var i = 0; i < cs.length; i++) { cs[i].width = 0; cs[i].height = 0; } }
   function handRelease(el) {
     var prev = el.previousElementSibling;
-    if (prev && prev.classList.contains('ink-canvas-wrap')) { prev.remove(); handLive--; }
+    if (prev && prev.classList.contains('ink-canvas-wrap')) { prev.remove(); handFree(prev); handLive--; }
     if (!(prev && prev.classList.contains('zw-withheld'))) el.style.cssText = '';   // a withheld passage stays closed to its note
   }
   function handPump() {
