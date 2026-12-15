@@ -238,6 +238,39 @@ html.focus-open .lab-fab, html.zw-still .lab-fab { display: none; }
 @media print { .lab-fab, .lab-sheet, .lab-refused, .lab-scrim { display: none !important; } }
 
 </style>
+<style id="mod-recite">
+/* Recite mode and go to page (owner, 2026-12-15). Uses the page's own tokens and type. */
+html[data-recite] .toc, html[data-recite] footer.colophon, html[data-recite] .tasbih-hint, html[data-recite] .lab-fab { display: none !important; }
+.recite-exit { position: fixed; z-index: 55; left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  min-width: 44px; min-height: 44px; padding: 0 .8rem; border-radius: 999px; border: .5px solid rgba(150, 120, 70, .6); border: .5px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: var(--paper-light); background: color-mix(in srgb, var(--paper-light) 88%, transparent); color: var(--ink); font: 600 .62rem/1 var(--font-body, system-ui, sans-serif);
+  letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; }
+.recite-count { position: fixed; z-index: 54; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 64px; height: 64px; padding: 0; border-radius: 50%; border: .5px solid rgba(150, 120, 70, .6); border: .5px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: var(--paper-light); color: var(--ink); box-shadow: 0 2px 12px rgba(0,0,0,.16); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.recite-exit[hidden], .recite-count[hidden] { display: none; }
+.recite-exit:focus-visible, .recite-count:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.recite-count svg { position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; transform: rotate(-90deg); pointer-events: none; }
+.recite-count circle { fill: none; stroke-width: 1.6; }
+.recite-count .rc-track { stroke: rgba(150, 120, 70, .25); stroke: color-mix(in srgb, var(--gold) 25%, transparent); }
+.recite-count .rc-fill { stroke: var(--gold); stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; transition: stroke-dashoffset .25s ease; }
+.recite-count .rc-n { font: 600 1.05rem/1 var(--font-body, system-ui, sans-serif); font-variant-numeric: tabular-nums; pointer-events: none; }
+.recite-count .rc-of { font: 600 .5rem/1 var(--font-body, system-ui, sans-serif); letter-spacing: .08em; color: var(--ink-faint); pointer-events: none; }
+html.focus-open :is(.recite-exit, .recite-count), html.zw-still :is(.recite-exit, .recite-count) { display: none !important; }
+.lab-goto { display: flex; align-items: center; gap: .4rem; flex: 0 0 auto; }
+.lab-goto input { width: 4.2rem; min-height: 44px; box-sizing: border-box; padding: 0 .5rem; border-radius: 8px; border: .5px solid rgba(150, 120, 70, .55); border: .5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: transparent; color: var(--ink); font: inherit; font-size: 1rem; text-align: center; }
+.lab-goto button { min-height: 44px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; border: .5px solid rgba(150, 120, 70, .55); border: .5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: transparent; color: var(--ink); font: inherit; }
+@media (prefers-reduced-motion: reduce) { .recite-count .rc-fill { transition: none; } }
+@media print { .recite-exit, .recite-count { display: none !important; } }
+/* small gold lettering reads at 4.5:1 or better on light paper (gold itself is about 3.3:1 there; the darker gold is about 5:1) */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) :is(.section-eyebrow, .tashbih-ring-label, .muraqabah-label, .muraqabah-btn, .ded-num, .colophon .source-link) { color: var(--gold-dark); } }
+:root[data-theme="light"] :is(.section-eyebrow, .tashbih-ring-label, .muraqabah-label, .muraqabah-btn, .ded-num, .colophon .source-link) { color: var(--gold-dark); }
+</style>
+<script id="recite-early">try{if(localStorage.getItem('awraad-recite')==='1')document.documentElement.setAttribute('data-recite','')}catch(e){}</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <script src="./state-v2.js"></script>
 <script src="./bounded-v3.js"></script>
@@ -4648,7 +4681,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     hideDialog(focusEl);
     document.dispatchEvent(new CustomEvent('zw:focus-close'));   // lab: lectern
   }
-  window.__zwCount = { committed: committedCounts, notice: toast, open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, sync: function () { return V.refresh(); }, list: function () { return counters; }, el: function () { return focusEl; } };   // lab: lectern, steady
+  window.__zwCount = { committed: committedCounts, notice: toast, open: openFocus, close: closeFocus, minus: minusOne, n: getN, set: setN, sync: function () { return V.refresh(); }, list: function () { return counters; }, el: function () { return focusEl; }, tap: tap, bind: bindCounting, sheet: openSheet };   // lab: lectern, steady
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && openDialog) {
       e.preventDefault();
@@ -7569,6 +7602,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     e.preventDefault(); zwGo(t, id, true);
   }, true);
   addEventListener('hashchange', function () { var id = location.hash.slice(1), t = id && document.getElementById(id); if (t) zwGo(t, id, false); });
+  window.__zwGo = zwGo;   // go to page (mod-recite)
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.tb')) return;
     if (typeof handRelaid === 'function') handRelaid();                                          // the page is about to be laid out anew
@@ -7995,6 +8029,168 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       show('A backup keeps your counts safe if this phone is lost or cleared.', 'Save backup', backup, 'bakAsk');
   }
   setTimeout(decide, 20000);
+})();
+</script>
+<script id="mod-recite-js">
+/* Recite mode and go to page (owner, 2026-12-15; the Nov 13 change rebuilt on V3.3).
+   Recite: the contents, colophon, hints and the Settings button step aside, the screen stays awake, and while the counter of the
+   passage being read is out of view a counter waits at the corner: a tap counts, a hold opens the book's own options. Counting is
+   the book's own (its tap, hold sheet and store); the corner counter is one more view of the same count. Sections with no counted
+   passage never show it. Go to page: Settings, the G key, or a ?p=N or #page-N link turns to that page of the book, by the
+   passages' own page marks. Nothing here touches the text. */
+(function () {
+  'use strict';
+  var H = document.documentElement, KEY = 'awraad-recite', Z = window.__zwCount, READ = 0.4;
+  // ── the book's own page marks: the first passage of each page ──
+  var first = {}, lo = Infinity, hi = -Infinity;
+  [].forEach.call(document.querySelectorAll('.passage-source'), function (s) {
+    var m = /pp?\.\s*(\d+)[a-z]?(?:\s*[–-]\s*(\d+))?/.exec(s.textContent), p = s.closest('.passage'); if (!m || !p) return;
+    var a = +m[1], b = m[2] ? +m[2] : a;
+    for (var n = a; n <= b; n++) if (!first[n]) first[n] = p;
+    if (a < lo) lo = a; if (b > hi) hi = b;
+  });
+  var hasPages = hi >= lo;
+  function find(n) {
+    if (!hasPages || !isFinite(n)) return null; n = Math.round(n); var k = Math.max(lo, Math.min(hi, n));
+    for (; k <= hi; k++) if (first[k]) return { n: k, el: first[k] };
+    return null;
+  }
+  function go(n, push) {
+    var t = find(n); if (!t) return false;
+    if (!t.el.id) t.el.id = 'page-' + t.n;
+    if (window.__zwGo) window.__zwGo(t.el, t.el.id, push); else t.el.scrollIntoView();
+    if (t.n !== Math.round(n) && Z && Z.notice) Z.notice('The book’s pages run from ' + lo + ' to ' + hi + '. Showing page ' + t.n + '.');
+    return true;
+  }
+  window.__awraadPage = { go: go, find: find, range: function () { return hasPages ? [lo, hi] : null; } };
+
+  // ── Settings rows ──
+  var sheet = document.querySelector('.lab-sheet'), fab = document.getElementById('lab-btn'), box = null, num = null;
+  if (sheet) {
+    var rr = document.createElement('div'); rr.className = 'lab-row';
+    rr.innerHTML = '<label for="recite-toggle">Recite mode<small>Only the text: contents and buttons step aside, the screen stays awake, and a counter waits at the corner when the passage’s own counter is out of view. Shortcut: R</small></label><input type="checkbox" id="recite-toggle">';
+    sheet.appendChild(rr); box = rr.querySelector('input');
+    if (hasPages) {
+      var gr = document.createElement('div'); gr.className = 'lab-row';
+      gr.innerHTML = '<label for="goto-page">Go to page<small>Pages ' + lo + ' to ' + hi + ' of the book. Shortcut: G</small></label><span class="lab-goto"><input type="number" id="goto-page" inputmode="numeric" min="' + lo + '" max="' + hi + '" step="1" enterkeyhint="go" aria-label="Page number"><button type="button" data-goto>Go</button></span>';
+      sheet.appendChild(gr); num = gr.querySelector('input');
+    }
+    box.addEventListener('change', function () { set(box.checked, true); });
+    var submit = function () {
+      var n = parseInt(num.value, 10); if (!(n > 0)) { num.focus(); return; }
+      var c = sheet.querySelector('.lab-close'); if (c && !sheet.hidden) c.click();
+      go(n, true);
+    };
+    if (num) {
+      sheet.querySelector('[data-goto]').addEventListener('click', submit);
+      num.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    }
+  }
+  function openGoto() {
+    if (!sheet || !num || !fab) return;
+    if (sheet.hidden) fab.click();
+    num.focus(); try { num.select(); } catch (e) {}
+  }
+
+  // ── recite ──
+  var exit = document.createElement('button'); exit.type = 'button'; exit.className = 'recite-exit'; exit.hidden = true;
+  exit.textContent = 'End recite'; exit.setAttribute('aria-label', 'End recite mode');
+  exit.addEventListener('click', function () { set(false, true); if (fab) fab.focus(); });
+  document.body.appendChild(exit);
+  function on() { return H.hasAttribute('data-recite'); }
+  function set(v, save) {
+    if (v) H.setAttribute('data-recite', ''); else H.removeAttribute('data-recite');
+    if (save) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {} }
+    if (box) box.checked = v; exit.hidden = !v; awake(); track();
+  }
+  // the screen stays awake while reciting (released when the page is hidden, asked for again when it returns)
+  var wl = null, wlBusy = false;
+  function awake() {
+    var want = on() && document.visibilityState === 'visible';
+    if (!want) { if (wl) { var w = wl; wl = null; w.release().catch(function () {}); } return; }
+    if (wl || wlBusy || !('wakeLock' in navigator)) return;
+    wlBusy = true;
+    navigator.wakeLock.request('screen').then(function (s) {
+      wl = s; s.addEventListener('release', function () { if (wl === s) wl = null; });
+      if (!on()) { wl = null; s.release().catch(function () {}); }
+    }).catch(function () {}).then(function () { wlBusy = false; });
+  }
+  document.addEventListener('visibilitychange', awake);
+  addEventListener('pointerdown', function () { if (on() && !wl) awake(); }, { passive: true, capture: true });   // a browser that wants a touch first
+
+  // ── the corner counter ──
+  var fl = document.createElement('button'); fl.type = 'button'; fl.className = 'recite-count'; fl.hidden = true;
+  fl.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle class="rc-track" cx="18" cy="18" r="16"/><circle class="rc-fill" cx="18" cy="18" r="16" pathLength="100"/></svg><span class="rc-n" aria-hidden="true"></span><span class="rc-of" aria-hidden="true"></span>';
+  document.body.appendChild(fl);
+  var rcN = fl.querySelector('.rc-n'), rcOf = fl.querySelector('.rc-of'), rcFill = fl.querySelector('.rc-fill'), cur = null;
+  function paint() {
+    if (!cur) return; var n = Z.n(cur), t = cur.target;
+    rcN.textContent = n; rcOf.textContent = 'of ' + t;
+    rcFill.style.strokeDashoffset = String(100 - Math.min(100, n / t * 100));
+    fl.classList.toggle('rc-done', n >= t);
+    fl.setAttribute('aria-label', cur.label + ': ' + n + ' of ' + t + '. Tap to count, hold for options');
+  }
+  var view = { settle: paint, update: paint, flash: function () {} };   // one more view of the book's count (no host: the gold stays on the page)
+  if (Z && Z.bind) Z.bind(fl, function () { return cur; }, null);
+  var units = null;
+  function list() {
+    if (units) return units; units = [];
+    if (!Z || !Z.list) return units;
+    Z.list().forEach(function (c) {
+      var h = null; for (var i = 0; i < c.views.length; i++) { var v = c.views[i]; if (v.host && !(v.host.closest && v.host.closest('.focus'))) { h = v.host; break; } }
+      var u = h && h.closest('.passage, .wird-entry'); if (u) units.push({ c: c, host: h, unit: u });
+    });
+    return units;
+  }
+  function pick() {
+    if (!on() || H.classList.contains('focus-open') || H.classList.contains('zw-still') || !Z || !Z.bind) return null;
+    var y = innerHeight * READ, vh = innerHeight, us = list();
+    for (var i = 0; i < us.length; i++) {
+      var r = us[i].unit.getBoundingClientRect(); if (!r.height || r.top > y || r.bottom < y) continue;
+      var hr = us[i].host.getBoundingClientRect(), seen = Math.min(hr.bottom, vh) - Math.max(hr.top, 0);
+      return hr.height && seen >= Math.min(24, hr.height / 2) ? null : us[i].c;
+    }
+    return null;
+  }
+  var raf = 0;
+  function track() {
+    raf = 0; var next = pick();
+    if (next !== cur) {
+      if (cur) { var i = cur.views.indexOf(view); if (i >= 0) cur.views.splice(i, 1); }
+      cur = next; if (cur) { cur.views.push(view); paint(); }
+    }
+    fl.hidden = !cur;
+  }
+  function soon() { if (!raf && (on() || cur)) raf = requestAnimationFrame(track); }
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon);
+  document.addEventListener('zw:focus', soon); document.addEventListener('zw:focus-close', soon);
+
+  // ── keys: R recite, G go to page (never while typing, in a dialog, or with a modifier) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    var t = e.target, k = e.key;
+    if (k !== 'g' && k !== 'G' && k !== 'r' && k !== 'R') return;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (H.classList.contains('focus-open') || H.classList.contains('zw-still') || document.querySelector('.sheet:not([hidden]), .focus:not([hidden])')) return;
+    if (k === 'g' || k === 'G') { if (!num) return; e.preventDefault(); openGoto(); }
+    else { e.preventDefault(); set(!on(), true); }
+  });
+
+  // ── start: the reader's own choice, then a page asked for by the link ──
+  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(saved === '1', false);
+  var linkedDone = false;
+  function linked() {
+    if (linkedDone) return; linkedDone = true;
+    var q = null; try { q = new URLSearchParams(location.search).get('p'); } catch (e) {}
+    var hm = /^#page-(\d+)$/.exec(location.hash), n = q !== null ? parseInt(q, 10) : hm ? +hm[1] : NaN;
+    if (!(n > 0)) return;
+    if (q !== null) { var t = find(n); if (t) { if (!t.el.id) t.el.id = 'page-' + t.n; try { history.replaceState(null, '', location.pathname + '#' + t.el.id); } catch (e) {} } }
+    go(n, false);
+  }
+  if (document.readyState === 'complete') setTimeout(linked, 0); else addEventListener('load', function () { setTimeout(linked, 0); });
+  // a #page-N link followed inside the open book (the book's own links go by element ids)
+  addEventListener('hashchange', function () { var m = /^#page-(\d+)$/.exec(location.hash); if (m && !document.getElementById(location.hash.slice(1))) go(+m[1], false); });
 })();
 </script>
 </body></html>
