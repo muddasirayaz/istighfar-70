@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Page not found</title>
+<style>
+  :root { --paper: #E6DACA; --ink: #1A1613; --faint: #615954; --gold: #635435; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #100F0D; --ink: #D1D2D4; --faint: #A39E99; --gold: #BA9E51; } }
+  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+  body { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
+    padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+    box-sizing: border-box; font: 400 1rem/1.5 Georgia, "Times New Roman", serif; text-align: center; }
+  main { max-width: 22rem; }
+  svg { width: 56px; height: 56px; color: var(--gold); }
+  h1 { margin: 1rem 0 .4rem; font: 400 1.6rem/1.2 Georgia, "Times New Roman", serif; }
+  p { margin: 0 0 1.4rem; color: var(--faint); }
+  a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--gold);
+    color: var(--ink); text-decoration: none; font: 600 .72rem/44px system-ui, -apple-system, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/><circle r="9"/></g></svg>
+  <h1>Page not found</h1>
+  <p id="why">This address does not lead to a page.</p>
+  <a id="back" href="/istighfar-70/">Go to the start</a>
+</main>
+<script>
+  // GitHub Pages serves this page for every unknown address on the site: send Weekly Awraad readers back to their book
+  (function () {
+    var m = /^(.*?\/weekly-awraad)(\/|$)/.exec(location.pathname);
+    if (!m) return;
+    document.title = 'Page not found · Weekly Awraad';
+    document.getElementById('why').textContent = 'This address is not part of Weekly Awraad.';
+    var a = document.getElementById('back'); a.href = m[1] + '/'; a.textContent = 'Open Weekly Awraad';
+  })();
+</script>
+</body>
+</html>
