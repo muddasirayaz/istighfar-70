@@ -2017,7 +2017,7 @@ html.zw-moving .section-num, html.zw-moving .muraqabah-btn::before, html.zw-movi
 .tasbih {
   appearance: none; -webkit-appearance: none; background: none; border: 0; margin: 0; padding: 0;
   color: inherit; font: inherit; cursor: pointer; border-radius: 10px;
-  touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .tasbih:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
@@ -5280,7 +5280,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     handBaytK(c, el, el.textContent, el.offsetWidth, fs, parseFloat(cs.lineHeight) || fs * 2.2);
   }
   var handPoemT = 0;
-  addEventListener('resize', function () { clearTimeout(handPoemT); handPoemT = setTimeout(handPoemPrime, 120); }, { passive: true });
+  addEventListener('resize', function () { if (window.visualViewport && visualViewport.scale > 1.01) return; clearTimeout(handPoemT); handPoemT = setTimeout(handPoemPrime, 120); }, { passive: true });
   function handBayt(ctx, B, W, seed, fs) {
     var miss = [], rows = [];
     var parts = B.h.map(function (t, i) {
@@ -5729,7 +5729,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       HAND_BANDS[job.id] = { parent: pid, y0: y0 }; jobs.push(job);
     }
     HAND_JOBS[pid] = { job: { w: cW, h: cH, light: HAND_LIGHT.key, etch: !!base.etch }, el: el, isDark: isDark, lines: lines, lh: lineHeight, W: W, H: H, topPad: topPad, mb: el.offsetWidth <= 1 && el.__zMB != null ? el.__zMB : (el.__zMB = cs.marginBottom),
-                       align: cs.textAlign || 'right', t0: performance.now(), left: jobs.length, cv: null };
+                       align: cs.textAlign || 'right', t0: performance.now(), left: jobs.length, cv: null, gen: handGen };
     HAND_PENDING = true;
     // a block the reader is already looking at (a jump has just landed on it) is not left blank while it is cut: its letters, laid
     // out exactly as the cut lays them (the same stamp), are set at once in flat ink in the cut's own canvas; the relief then deepens
@@ -5827,7 +5827,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   var HAND_DPR_CAP = (!document.documentElement.classList.contains('fx-lite') && !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && (navigator.deviceMemory || 0) >= 6) ? 3 : 2;
   var handTimes = [], HAND_READ = .4, handLaidOut = 0;
   function handRelaid() { handLaidOut = performance.now(); }
-  addEventListener('resize', handRelaid, { passive: true });
+  addEventListener('resize', function () { if (!(window.visualViewport && visualViewport.scale > 1.01)) handRelaid(); }, { passive: true });
   // sharpness without waiting: a passage is first cut at 2×, so the screen the reader comes to is carved quickly; once the reader
   // rests (no scroll for 1.2 s, nothing waiting), the passages in view are cut again at the screen's own density (up to HAND_DPR_CAP).
   // The canvas keeps its size, so nothing on the page moves; only the letters sharpen. At rest, once done, nothing runs.
@@ -5935,14 +5935,16 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       if (!flat) handTimes.push(Math.round(performance.now() - j.t0));
       var el = j.el, prev = el.previousElementSibling;
       var again = prev && prev.classList.contains('ink-canvas-wrap'), stale = null;
-      if (again && prev.getAttribute('data-ink-theme') === (j.isDark ? 'dark' : 'light') && el.isConnected && getThemeState() === j.isDark) {
+      var cur = j.gen === handGen;
+      if (again && cur && prev.getAttribute('data-ink-theme') === (j.isDark ? 'dark' : 'light') && el.isConnected && getThemeState() === j.isDark) {
         // the same words under a new hour's light: the cut is re-lit where it stands, with no change to the page's layout
         var old = prev.querySelector('canvas');
         if (old && old.width === j.job.w && old.height === j.job.h) { var oc = old.getContext('2d'); oc.clearRect(0, 0, old.width, old.height); oc.drawImage(res.cv, 0, 0); handFree(res.cv); prev.classList.remove('zw-flat'); prev.setAttribute('data-ink-light', j.job.light); again = 'done'; }
         else { stale = prev; again = false; }       // a new size (sharper): replaced below, after the page is measured with it still in place
       }
-      var ok = !again && el.isConnected && (!handIO || handNear.has(el)) && getThemeState() === j.isDark;
+      var ok = cur && !again && el.isConnected && (!handIO || handNear.has(el)) && getThemeState() === j.isDark;
       if (ok && j.lines.miss && j.lines.miss.length) { handWithheld(el, j.lines.miss); ok = false; if (stale) { stale.remove(); handFree(stale); handLive--; stale = null; } }
+      if (!ok && again !== 'done') { handFree(res.cv); if (!cur && el.isConnected && handNear.has(el) && handQ.indexOf(el) < 0 && !(el.previousElementSibling && el.previousElementSibling.classList.contains('ink-canvas-wrap'))) handQ.push(el); }
       if (ok) {
         var canvas = res.cv;
         var px = j.lines.px || 0;
@@ -6040,7 +6042,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   }
   // Only the walls near the reader are carved: passages are cut as they come within reach and let go when far behind.
   var HAND_SEL = '.ar, .section-title-ar, .zawiyah-ar, .main-subtitle';
-  var handNear = new Set(), handBusy = false, handQ = [], handIO = null, handFar = null, handLive = 0;
+  var handGen = 0, handNear = new Set(), handBusy = false, handQ = [], handIO = null, handFar = null, handLive = 0;
   // lab flat lane: one on-screen, uncarved passage per task, nearest the reading line first; held during a hard fling, as the cut is
   var HAND_FLAT_ONLY = false, handFlatT = 0;
   function handFlatLane() {
@@ -6132,6 +6134,16 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     }, { rootMargin: '350% 0px 350% 0px' });
     all.forEach(function (el) { handIO.observe(el); handFar.observe(el); });
   }
+  function handReflow() {
+    handGen++; handLow.clear();
+    Array.prototype.forEach.call(document.querySelectorAll(HAND_SEL), function (el) {
+      var p = el.previousElementSibling; if (p && p.classList.contains('ink-canvas-wrap')) handRelease(el);
+      el.__zPre = null; el.__zfull = el.__zup = el.__zlow = false; el.__zdpr = 0; el.__zMB = null; el.__zW = el.__zH = 0;
+    });
+    document.querySelectorAll('.gold-canvas-wrap').forEach(function (w) { w.remove(); handFree(w); });
+    document.querySelectorAll('.bismillah').forEach(function (el) { el.style.cssText = ''; el.__zGold = null; el.__zGW = el.__zGH = 0; });
+  }
+  window.__handReflow = function () { handReflow(); setTimeout(function () { if (handProbe()) { renderGoldLeaf(); handRefresh(); } }, 50); };
   function handRefresh() { handNear.forEach(function (el) { if (handQ.indexOf(el) < 0) handQ.push(el); }); handPump(); }
   window.__hand = { qword: function (w) { return HAND_Q ? handQWord(HAND_Q.w, w, false) : undefined; }, maddOk: handMaddOk, poem: function () { return handPoem; }, madd: handMaddRuns, maddPath: handMaddPath, qkashida: handKashida, qtext: handOutlineText, qwitness: function () { return HAND_WORDS.concat([].concat.apply([], HAND_PAIRS), ['ـ', '\u0627']); }, qsel: HAND_QSEL, q: HAND_QLOG, qhash: handHash, qayat: handAyat, qjazm: handJazm, qtable: function () { return typeof HAND_AYAT === 'undefined' ? {} : HAND_AYAT; }, next: handNext, sel: function () { return HAND_SEL; }, pin: function () { return handPinned() ? Math.round(1500 - (performance.now() - (HAND_PIN.last || performance.now()))) : 0; }, pinned: function () { return HAND_PIN && [HAND_PIN.el.className, HAND_PIN.el.textContent.trim().slice(0, 30), Math.round(HAND_PIN.top), Math.round(HAND_PIN.el.getBoundingClientRect().top)]; }, why: function () { return handWhy; }, ink: function () { return handInkGap; }, ok: function () { return HAND_OK; }, gap: function () { return handWidthGap; }, live: function () { return document.querySelectorAll('.ink-canvas-wrap').length; },
                     idle: function () { return !handBusy && !handQ.filter(function (el) { return handNear.has(el); }).length; }, low: function () { return [handLow.size, handBusy, handQ.length, handFast(), !!HAND_PIN, !!handSharpT]; }, times: function () { return handTimes.slice(); }, dpr: function () { return HAND_DPR_CAP; } };
@@ -6200,8 +6212,8 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       // a title-page line already drawn at first paint from the inlined outlines is cut at that drawing's own size and on its own
       // baseline (read from the drawing on the page), so the carving only deepens the letters the reader already sees
       var preG = null, preS = el.closest && el.closest('.title-page') && el.offsetWidth > 1 && el.querySelector('.zw-pre svg'), preV = preS && preS.viewBox && preS.viewBox.baseVal;
-      if (preV && preV.width) { var prR = preS.getBoundingClientRect(), elR = el.getBoundingClientRect(); if (prR.width > 0) { var prK = prR.width / preV.width; el.__zPre = { fs: prK * 2048, b: prR.top - elR.top - preV.y * prK, vw: innerWidth }; } }
-      if (el.__zPre && el.__zPre.vw === innerWidth) { fontSize = el.__zPre.fs; setTextCtx(hctx, fontSize, fontFamily, elTextAlign, elFontWeight); preG = el.__zPre.b; }   // a later cut (sharper, re-lit) keeps it
+      if (preV && preV.width) { var prR = preS.getBoundingClientRect(), elR = el.getBoundingClientRect(); if (prR.width > 0) { var prK = prR.width / preV.width; el.__zPre = { fs: prK * 2048, b: prR.top - elR.top - preV.y * prK, vw: document.documentElement.clientWidth }; } }
+      if (el.__zPre && el.__zPre.vw === document.documentElement.clientWidth) { fontSize = el.__zPre.fs; setTextCtx(hctx, fontSize, fontFamily, elTextAlign, elFontWeight); preG = el.__zPre.b; }   // a later cut (sharper, re-lit) keeps it
       if (preG == null && /\b(zawiyah-ar|main-subtitle|section-title-ar)\b/.test(el.className)) { var one = hctx.measureText(handJazm(handAyat(el, text).trim())).width;
         if (one > W - 3 && one * .7 <= W - 3) { fontSize *= (W - 3) / one * .995; setTextCtx(hctx, fontSize, fontFamily, elTextAlign, elFontWeight); } }
       var bayt = handBaytK(hctx, el, text, W, fontSize, lineHeight);
@@ -6573,9 +6585,9 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
       var W = el.offsetWidth, H = el.offsetHeight;
       if (!W || !H) return;
       var gPre = null, gPad = 0, gS = el.offsetWidth > 1 && el.querySelector('.zw-pre svg'), gV = gS && gS.viewBox && gS.viewBox.baseVal;
-      if (gV && gV.width) { var gR = gS.getBoundingClientRect(), gE = el.getBoundingClientRect(); if (gR.width > 0) { var gK = gR.width / gV.width; el.__zGold = { fs: gK * 2048, x: gR.left - gE.left + gR.width / 2, b: gR.top - gE.top - gV.y * gK, vw: innerWidth }; } }
+      if (gV && gV.width) { var gR = gS.getBoundingClientRect(), gE = el.getBoundingClientRect(); if (gR.width > 0) { var gK = gR.width / gV.width; el.__zGold = { fs: gK * 2048, x: gR.left - gE.left + gR.width / 2, b: gR.top - gE.top - gV.y * gK, vw: document.documentElement.clientWidth }; } }
       if (el.offsetWidth <= 1 && el.__zGW) { W = el.__zGW; H = el.__zGH; } else { el.__zGW = W; el.__zGH = H; }   // a re-lit leaf: the line's own box
-      if (el.__zGold && el.__zGold.vw === innerWidth && W > 1) { gPre = el.__zGold; gPad = Math.ceil(gPre.fs * .7); }
+      if (el.__zGold && el.__zGold.vw === document.documentElement.clientWidth && W > 1) { gPre = el.__zGold; gPad = Math.ceil(gPre.fs * .7); }
       W += 2 * gPad; H += 2 * gPad;
       var cW = Math.ceil(W * dpr), cH = Math.ceil(H * dpr);
 
@@ -6794,10 +6806,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   var origApply = apply;
   apply = function() {
     origApply();
-    document.querySelectorAll('.ink-canvas-wrap, .gold-canvas-wrap').forEach(function(w){ w.remove(); });
-    document.querySelectorAll('.ar, .section-title-ar, .zawiyah-ar, .main-subtitle, .bismillah').forEach(function(el){
-      el.style.cssText = '';
-    });
+    handReflow();
     setTimeout(function(){ if (handProbe()) { renderGoldLeaf(); handRefresh(); } }, 50);
   };
 
@@ -7459,7 +7468,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   // The reader's place across a turn of the device or a resized window: whenever the page is still, the reading point is kept (the
   // passage and how far into it); on a resize the book is laid out anew and recut, and the page is held at that point the while,
   // at the new reading line, by the pin the toolbar uses. The toolbar of a mobile browser coming and going is not a turn.
-  var zwPlace = null, zwPlaceT = 0, zwTurnT = 0, zwVW = innerWidth, zwVH = innerHeight;
+  var zwPlace = null, zwPlaceT = 0, zwTurnT = 0, zwVW = innerWidth, zwVH = innerHeight, zwLW = document.documentElement.clientWidth, zwFlowT = 0;
   function zwKeepPlace() {
     var since = performance.now() - zwTurnT; if (since < 1200) { clearTimeout(zwPlaceT); zwPlaceT = setTimeout(zwKeepPlace, 1250 - since); return; }   // after a turn has settled
     if (!HAND_PIN) { var a = zwAnchor(); if (a) zwPlace = [a[0], a[1], innerHeight]; }   // a held page is held for a reason: its place is the pin's
@@ -7507,9 +7516,14 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   }, { passive: true });
   setTimeout(zwKeepPlace, 1500);
   addEventListener('resize', function () {
+    if (window.visualViewport && visualViewport.scale > 1.01) return;                    // a pinch: the reader's lens over the page, not a new page
     if (innerWidth === zwVW && Math.abs(innerHeight - zwVH) < 160) return;
     zwVW = innerWidth; zwVH = innerHeight; zwTurnT = performance.now();
     if (zwPlace && zwPlace[0].isConnected) { handRelaid(); handPin(zwPlace[0], zwPlace[1] + (innerHeight - zwPlace[2]) * HAND_READ, 3500); }
+    clearTimeout(zwFlowT); zwFlowT = setTimeout(function () {   // a new width (a turn, a page zoom): every carving is cut again to it
+      var lw = document.documentElement.clientWidth; if (lw === zwLW || (window.visualViewport && visualViewport.scale > 1.01)) return;
+      zwLW = lw; if (window.__handReflow) window.__handReflow();
+    }, 200);
   }, { passive: true });
   function zwAnchor() {
     var y = innerHeight * HAND_READ, best = null, bh = 1e9, near = null, nd = 1e9;
