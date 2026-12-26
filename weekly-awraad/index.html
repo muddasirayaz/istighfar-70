@@ -2081,6 +2081,11 @@ html.zw-moving .section-num, html.zw-moving .muraqabah-btn::before, html.zw-movi
 .tasbih-tools { display: flex; justify-content: center; margin-top: .15rem; }
 .tasbih-expand { min-height: 44px; padding: 0 1.1rem; background: none; border: .5px solid var(--gold); border-radius: 22px; color: var(--ink-soft); font: 600 .68rem/1 var(--font-body); letter-spacing: .04em; cursor: pointer; }
 .tasbih-expand:hover { background: var(--gold-faint); color: var(--ink); }
+.zw-reset-row { display: flex; justify-content: center; margin: .4rem 0 .9rem; }
+.zw-reset-row[hidden] { display: none; }
+.zw-reset { min-height: 44px; padding: 0 1.1rem; background: none; border: .5px solid var(--gold); border-radius: 22px; color: var(--ink-soft); font: 600 .68rem/1 var(--font-body); letter-spacing: .04em; cursor: pointer; }
+@media (hover: hover) { .zw-reset:hover:not([disabled]) { background: var(--gold-faint); color: var(--ink); } }
+.zw-reset[disabled] { opacity: .45; cursor: default; }
 .tasbih-hint { margin: .3rem 0 .6rem; font: 400 .68rem/1.4 var(--font-body); color: var(--ink-faint); text-align: center; }
 .passage > .tasbih-hint { text-align: right; }
 .count-badge { font: 600 .68rem/1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-faint); }
@@ -2120,7 +2125,7 @@ html.zw-moving .section-num, html.zw-moving .muraqabah-btn::before, html.zw-movi
 .focus-hint { margin: 0; font: 400 .68rem/1.4 var(--font-body); color: var(--ink-faint); }
 body[data-hide-tr="true"] .focus-tr { display: none; }
 @media print {
-  .tasbih .strand, .tb-n, .tasbih-tools, .tasbih-hint, .count-badge, .sheet, .toast, .focus { display: none !important; }
+  .tasbih .strand, .tb-n, .tasbih-tools, .tasbih-hint, .zw-reset-row, .count-badge, .sheet, .toast, .focus { display: none !important; }
   .tasbih-print { display: inline; font: 600 11pt/1 var(--font-body); color: #000; }
   .tasbih-full { display: block; text-align: right; margin: .3rem 0 0; }
 }
@@ -4281,6 +4286,7 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
     return V.submit({kind:'delta',key:c.key,delta:1,context:V.context()},function (r) {
       var ch=r.changes[c.key];
       if (!ch) { if (getN(c)>=c.target) { haptic(false); flash(c); } return; }
+      if (ch.after === c.target && WIRD_KEYS.indexOf(c.key) >= 0 && wirdDone()) clearWirdSoon();
       if (ch.after === c.target) {
         haptic(true); flash(c);
         var hv = c.views.filter(function (x) { return x.host; }).pop();
@@ -4297,11 +4303,36 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
   }
   function resetOne(c) { return resetKeys([c.key],'Counter reset'); }
   function resetSection(c) { return resetKeys(counters.filter(function(o){return o.section===c.section;}).map(function(o){return o.key;}),'Section counters reset'); }
+  /* ── The Daily Wird is recited at two sittings a day. Once all three counters reach their targets the sitting is already
+     recorded, so the counters clear themselves a moment later for the next sitting (Undo on the toast). Every section with
+     counters also shows a Reset button, since holding a bead for options is easy to miss. ── */
+  var WIRD_KEYS = ['istighfar', 'tahlil', 'salawat'], WIRD_CLEAR_MS = 4000, wirdClearT = 0, resetRows = [];
+  function byKey(k) { return counters.filter(function (o) { return o.key === k; })[0]; }
+  function wirdDone() { return WIRD_KEYS.every(function (k) { var c = byKey(k); return !!c && getN(c) >= c.target; }); }
+  function clearWirdSoon() {
+    clearTimeout(wirdClearT);
+    wirdClearT = setTimeout(function () { wirdClearT = 0; if (wirdDone()) resetKeys(WIRD_KEYS, 'Wird complete. Counters cleared for your next sitting'); }, WIRD_CLEAR_MS);
+  }
+  function paintResets() {
+    resetRows.forEach(function (r) {
+      var any = r.keys.some(function (k) { var c = byKey(k); return !!c && getN(c) > 0; });
+      r.btn.disabled = !any;
+      if (!r.always) r.row.hidden = !any;
+    });
+  }
+  function addResetRow(after, keys, text, label, always) {
+    var row = document.createElement('div'); row.className = 'zw-reset-row';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'zw-reset'; btn.textContent = text;
+    btn.addEventListener('click', function () { resetKeys(keys, label); });
+    row.appendChild(btn); after.after(row);
+    resetRows.push({ row: row, btn: btn, keys: keys, always: always });
+  }
   // Publish the entire committed snapshot before updating any of its views.
   function committedCounts(values, receipt, visual) {
     var prev={};counters.forEach(function(c){prev[c.key]=getN(c);});
     counts={};counters.forEach(function(c){if(values[c.key])counts[c.key]=values[c.key];});
     counters.forEach(function(c){var n=getN(c);if(n!==prev[c.key])c.views.forEach(function(v){v.update(prev[c.key],n,visual&&receipt&&receipt.changes[c.key]?visual:{sync:!receipt});});});
+    paintResets();
     if(receipt&&receipt.kind==='delta'){var keys=Object.keys(receipt.changes);if(keys.length===1){var k=keys[0],c=counters.filter(function(x){return x.key===k;})[0];if(c){var n=getN(c);live.textContent=c.label+', '+n+' of '+c.target+(n>=c.target?', complete':'');}}}
   }
 
@@ -4741,6 +4772,25 @@ body[data-hide-tr="true"] .focus-tr { display: none; }
         var anchor = c.N === target ? btn.closest('.passage-label') : host.nextElementSibling;
         (anchor || host).after(hint);
       }
+    });
+    var lastUnit = {};
+    counters.forEach(function (c) {
+      var host = c.views[0] && c.views[0].host, unit = host && host.closest('.passage, .wird-entry');
+      if (unit && c.section) lastUnit[c.section] = { unit: unit, keys: (lastUnit[c.section] ? lastUnit[c.section].keys : []).concat(c.key) };
+    });
+    Object.keys(lastUnit).forEach(function (sec) {
+      var u = lastUnit[sec];
+      if (sec === 'daily-wird') addResetRow(u.unit, WIRD_KEYS.slice(), 'Reset count', 'Daily Wird counters reset', true);
+      else addResetRow(u.unit, u.keys, 'Reset counts in this section', 'Section counters reset', false);
+    });
+    paintResets();
+    // A sitting finished before this edition cleared itself (or the page closed during the pause): clear it once progress loads.
+    var cleared = false;
+    window.addEventListener('awraad:state-status', function () {
+      var st = V.status();
+      if (cleared || st.state !== 'ready' || st.revision === null) return;
+      cleared = true;
+      if (wirdDone()) resetKeys(WIRD_KEYS, 'Counters from your last sitting cleared');
     });
     return counters;
   };
