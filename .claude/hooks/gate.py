@@ -9,11 +9,34 @@
 Wired in .claude/settings.json. Needs python3 and node on PATH.
 """
 import json, os, re, shlex, subprocess, sys
+from html.parser import HTMLParser
 from shutil import which as shutil_which
 from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
-SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.S | re.I)
+
+
+class _Scripts(HTMLParser):
+    """Collect (type, body, has_src) for each top-level <script>. A real parser, so
+    markup inside attribute values (e.g. an iframe srcdoc) is never read as a script."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.found, self._cur = [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            a = dict(attrs)
+            self._cur = [(a.get("type") or "").strip().lower(), "", "src" in a]
+
+    def handle_data(self, data):
+        if self._cur is not None:
+            self._cur[1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._cur is not None:
+            self.found.append(tuple(self._cur))
+            self._cur = None
 
 
 def sh(cmd, cwd=ROOT, stdin=None, timeout=None):
@@ -60,10 +83,12 @@ def syntax(path):
             rc, out = sh(["bash", "-n", str(p)])
             return None if rc == 0 else out
         elif ext in (".html", ".htm"):
-            for n, (attrs, body) in enumerate(SCRIPT_RE.findall(p.read_text(encoding="utf-8")), 1):
-                if re.search(r"\bsrc\s*=", attrs) or not body.strip() or re.fullmatch(r"\s*(\{\{\s*[\w.]+\s*\}\}|__[A-Z0-9_]+__)\s*", body):
+            parser = _Scripts()
+            parser.feed(p.read_text(encoding="utf-8"))
+            parser.close()
+            for n, (t, body, has_src) in enumerate(parser.found, 1):
+                if has_src or not body.strip() or re.fullmatch(r"\s*(\{\{\s*[\w.]+\s*\}\}|__[A-Z0-9_]+__)\s*", body):
                     continue  # external, empty, or a template placeholder like {{JSONLD}} or __DATA__
-                t = (re.search(r"\btype\s*=\s*[\"']?([^\"'\s>]+)", attrs, re.I) or [None, ""])[1].lower()
                 if t in ("application/ld+json", "application/json", "importmap", "speculationrules"):
                     json.loads(body)
                 elif t in ("", "text/javascript", "application/javascript", "module"):
